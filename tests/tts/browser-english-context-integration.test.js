@@ -1,12 +1,13 @@
 // Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { createEnglishPhonemizer } from '../../src/tts/kokoro/english-phonemizer.js';
 
 const wasmBinary = readFileSync('extension/public/assets/phonemizer/english.wasm');
-const pronunciationData = readFileSync('extension/public/assets/phonemizer/pronunciations.bin');
+// Downloaded dictionaries compiled by node tooling/scripts/build-pronunciation-data.mjs; absent from a fresh checkout.
+const pronunciationData = existsSync('.cache/pronunciation/pronunciations.bin') ? readFileSync('.cache/pronunciation/pronunciations.bin') : null;
 
-describe.each(['en-us', 'en-gb', 'en'])('read context through the actual native phonemizer in %s', dialect => {
+describe.skipIf(!pronunciationData).each(['en-us', 'en-gb', 'en'])('read context through the actual native phonemizer in %s', dialect => {
   it('preserves contextual cache separation, perfect verbs and nominal permissions', async () => {
     const engine = await createEnglishPhonemizer({ wasmBinary, pronunciationData });
     try {

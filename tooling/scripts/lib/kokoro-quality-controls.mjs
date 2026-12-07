@@ -80,7 +80,7 @@ export async function qualitySourcePins(root) {
   const sources = [...(await Promise.all(['src/engines', 'src/tts/kokoro'].map(async path => (await readdir(resolve(root, path))).filter(name => name.endsWith('.js')).map(name => `${path}/${name}`)))).flat(),
     'src/tts/voices/voice-registry.js', 'src/lib/kokoro-multilingual.js', 'src/lib/voice-model.js', 'extension/public/native/kokoro-engine.wasm',
     'engines/native/kokoro-parallel.cpp', 'extension/public/native/kokoro-parallel.wasm', 'extension/public/native/kokoro-parallel.json',
-    'extension/public/assets/phonemizer/english.wasm', 'extension/public/assets/phonemizer/pronunciations.bin', 'tooling/scripts/lib/kokoro-quality-controls.mjs',
+    'extension/public/assets/phonemizer/english.wasm', '.cache/pronunciation/pronunciations.bin', 'tooling/scripts/lib/kokoro-quality-controls.mjs',
     'tooling/scripts/lib/kokoro-quality-candidate.mjs', 'tooling/scripts/lib/kokoro-legacy-quality.mjs', 'tooling/scripts/probe-kokoro-quality.mjs', 'tooling/scripts/probe-kokoro-registry.mjs'];
   sources.push('tooling/scripts/lib/kokoro-speech-acceptance.mjs', 'tooling/scripts/lib/browser-adapter.mjs', 'tooling/scripts/kokoro-asr-review.py');
   sources.push('tooling/config/voice-quality-protocol.json', 'tooling/scripts/voice-listening-reviews.mjs', 'tooling/scripts/verify-voice-quality.mjs', 'tooling/scripts/lib/voice-quality-assessment.mjs');

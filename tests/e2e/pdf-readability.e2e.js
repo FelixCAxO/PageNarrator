@@ -75,9 +75,11 @@ for (const skip of [true, false]) {
 
       // Silent playback exercises sequencing; use the production phonemizer on
       // the exact chunks sent to speech so Unicode input failures are visible.
+      // The packaged WASM with the dictionaries the extension downloads, compiled into .cache by the test setup.
       const phonemizer = await createEnglishPhonemizer({
         runtime: { getURL: name => path.join(extensionDir, name) },
         fetcher: async filename => new Response(await readFile(filename)),
+        pronunciationData: await readFile('.cache/pronunciation/pronunciations.bin'),
       });
       try {
         for (const { speechText } of starts) expect(await phonemizer.phonemizeText(speechText)).toBeTruthy();

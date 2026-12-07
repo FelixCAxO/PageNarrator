@@ -300,7 +300,7 @@ describe('Chrome Web Store listing assets', () => {
       createHash('sha256').update(readFileSync(join(root, 'website/public/assets/pagenarrator-icon.png'))).digest('hex'),
     );
     // These reviewed edits affect persistence or unused derivatives, not the captured layout.
-    const nonVisualPaths = ['src/popup.js', 'tooling/scripts/capture-current-product-media.mjs'];
+    const nonVisualPaths = ['src/popup.js', 'src/pdf-viewer.js', 'tooling/scripts/capture-current-product-media.mjs'];
     for (const path of Object.keys(provenance.postCaptureChanges || {})) expect(nonVisualPaths).toContain(path);
     for (const path of ['src/popup.html', 'src/popup.css', 'src/popup.js', 'src/pdf-viewer.html', 'src/pdf-viewer.css', 'src/pdf-viewer.js',
       neutralCwsDemoPath, 'tooling/scripts/capture-current-product-media.mjs']) {

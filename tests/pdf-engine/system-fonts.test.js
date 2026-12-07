@@ -52,7 +52,7 @@ describe('bounded local standard font substitution', () => {
   });
   it('never substitutes an embedded font even when BaseFont names an allowed system font', async () => {
     const value = await payload(simplePdf(show('A'), { font: '/Type /Font /Subtype /TrueType /BaseFont /ArialMT /Encoding /WinAnsiEncoding /FontDescriptor 6 0 R',
-      extra: ['<< /Type /FontDescriptor /FontFile2 7 0 R >>', stream(await loadAsset('standard_fonts/LiberationSans-Regular.ttf'))] }));
+      extra: ['<< /Type /FontDescriptor /FontFile2 7 0 R >>', stream(await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf'))] }));
     expect(value.fonts[0].localFaces).toBeUndefined(); expect(value.commands.find(command => command.op === 'text').glyphs[0].systemText).toBeUndefined();
   });
   it('rejects unsupported embedded FontFile3 data rather than substituting a standard face', async () => {

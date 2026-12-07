@@ -28,7 +28,7 @@ The catalog lives in `src/tts/voices/voice-registry.js`. `src/lib/kokoro-multili
 
 ## OmniVoice Voice Cloning
 
-Choose **Clean up background noise** to run Sidon locally on a recorded or imported clip. Cleanup trims quiet space at the start and end while keeping at least three seconds of audio. It requires WebGPU with fp16 and downloads about 493 MB on first use. Listen to the cleaned clip before saving or choose **Use original clip**. If cleanup fails, the original clip remains available.
+Choose **Clean up background noise** to reduce steady background noise and low rumble on a recorded or imported clip. PageNarrator's own spectral noise reduction runs instantly on the device, with no download or model; it does not remove music, voices or other changing sounds. Cleanup trims quiet space at the start and end while keeping at least three seconds of audio. Listen to the cleaned clip before saving or choose **Use original clip**. If cleanup fails, the original clip remains available.
 
 Open **Manage personal voices** and choose the recording language. Select **Record a clip** and read the displayed prompt in your normal voice. After recording, play back the clip and edit the filled-in transcript if you said something different. For an imported audio file, enter the words yourself. Use 3–10 seconds of clear speech. Audio files can be up to 20 MB. Save a named preset, preview it, then select **Use for reading**.
 

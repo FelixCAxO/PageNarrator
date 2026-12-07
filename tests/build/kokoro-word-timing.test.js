@@ -1,16 +1,17 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { createAlignedWordTimings } from '../../src/lib/speech-audio.js';
 import { createBrowserKokoroBackend } from '../../src/tts/kokoro/runtime.js';
 import { createEnglishPhonemizer } from '../../src/tts/kokoro/english-phonemizer.js';
 import { createKokoroTokenizer } from '../../src/tts/kokoro/tokenizer.js';
 import { Tensor } from '../../src/engines/browser-inference.js';
+import { kokoroTokenizerConfig, kokoroTokenizerJson } from '../helpers/kokoro-tokenizer-data.js';
 
-it('aligns batch and streaming words to the actual original US/UK pronunciation and token IDs', async () => {
-  const tokenizer = createKokoroTokenizer(JSON.parse(readFileSync('engines/vendor/pronunciation/kokoro-tokenizer.json')),
-    JSON.parse(readFileSync('engines/vendor/pronunciation/kokoro-tokenizer_config.json')));
+// Downloaded dictionaries compiled by node tooling/scripts/build-pronunciation-data.mjs; absent from a fresh checkout.
+it.skipIf(!existsSync('.cache/pronunciation/pronunciations.bin'))('aligns batch and streaming words to the actual original US/UK pronunciation and token IDs', async () => {
+  const tokenizer = createKokoroTokenizer(kokoroTokenizerJson, kokoroTokenizerConfig);
   const phonemizer = await createEnglishPhonemizer({ wasmBinary: readFileSync('extension/public/assets/phonemizer/english.wasm'),
-    pronunciationData: readFileSync('extension/public/assets/phonemizer/pronunciations.bin') });
+    pronunciationData: readFileSync('.cache/pronunciation/pronunciations.bin') });
   const inputs = [];
   const session = { run: async feeds => {
     inputs.push(new BigInt64Array(feeds.input_ids.data));

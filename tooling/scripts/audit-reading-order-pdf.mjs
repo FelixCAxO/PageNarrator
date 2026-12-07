@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, open, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { afmPath, fetchAdobeCore14 } from './lib/adobe-core14.mjs';
 import * as original from '../../src/pdf/pdf-engine.js';
 import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { configurePdfWorker, extractPdfTextFromData } from '../../src/lib/pdf-extraction.js';
@@ -17,7 +18,7 @@ const output = path.join(root, 'artifacts/reading-order-patterns', process.argv[
 const family = process.argv.find(value => value.startsWith('--family='))?.slice('--family='.length) || null;
 assert.ok(family === null || ['table', 'prose', 'sidenote'].includes(family), 'Unknown reading-order family');
 await mkdir(output, { recursive: true });
-const pinFiles = ['engines/native/pdf.wasm', 'engines/vendor/pdf-data/standard14_metrics/Helvetica.afm',
+const pinFiles = ['engines/native/pdf.wasm', 'tooling/metrics/adobe-core14/SOURCE.json',
   'tests/helpers/reading-order-patterns.js', 'tests/helpers/sidenote-reading-order-patterns.js', 'tests/helpers/pdf-test-generator.js', 'tooling/scripts/audit-reading-order-pdf.mjs'];
 async function visit(directory) {
   for (const entry of await readdir(path.join(root, directory), { withFileTypes: true })) {
@@ -29,7 +30,8 @@ await visit('src');
 const pins = async () => Object.fromEntries(await Promise.all(pinFiles.sort().map(async file => [file,
   createHash('sha256').update(await readFile(path.join(root, file))).digest('hex')])));
 const sourcePins = await pins();
-const afm = await readFile(path.join(root, 'engines/vendor/pdf-data/standard14_metrics/Helvetica.afm'), 'ascii');
+await fetchAdobeCore14();
+const afm = await readFile(afmPath('Helvetica'), 'ascii');
 const advances = new Map([...afm.matchAll(/^C (\d+) ; WX (\d+) ;/gm)].map(match => [Number(match[1]), Number(match[2])]));
 const measureText = (text, height) => [...text].reduce((width, char) => {
   assert.ok(advances.has(char.charCodeAt(0)), `Missing independent font metric for ${char}`);

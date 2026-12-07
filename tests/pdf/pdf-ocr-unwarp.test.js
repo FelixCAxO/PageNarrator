@@ -45,3 +45,15 @@ it('disables a failed model load and closes idempotently without blocking ordina
     expect(runtime.getURL).toHaveBeenCalledTimes(1);
   } finally { vi.unstubAllGlobals(); }
 });
+
+it('treats a grid within tolerance of the identity as a flat page and any larger move as a warp', async () => {
+  const { identityOcrGrid, isIdentityOcrGrid } = await import('../../src/lib/pdf-ocr-unwarp.js');
+  const grid = identityOcrGrid(31, 45);
+  expect(grid).toHaveLength(2 * 31 * 45);
+  expect([grid[0], grid[30], grid[31 * 45], grid[31 * 45 + 44 * 31]]).toEqual([-1, 1, -1, 1]);
+  expect(isIdentityOcrGrid(grid, 31, 45)).toBe(true);
+  const nudged = grid.slice(); nudged[700] += 0.015; expect(isIdentityOcrGrid(nudged, 31, 45)).toBe(true);
+  const warped = grid.slice(); warped[700] += 0.05; expect(isIdentityOcrGrid(warped, 31, 45)).toBe(false);
+  const broken = grid.slice(); broken[5] = NaN; expect(isIdentityOcrGrid(broken, 31, 45)).toBe(false);
+  expect(isIdentityOcrGrid(grid.subarray(1), 31, 45)).toBe(false);
+});

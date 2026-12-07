@@ -83,13 +83,12 @@ describe('original PDF aggregate resource limits', () => {
     const sources = [
       { data: symbolPdf({ format: 'type1', unicode: '00660069' }), code: [65], keyLength: 2 },
       { data: symbolPdf({ format: 'cff', unicode: '00660069' }), code: [65], keyLength: 2 },
-      // The pinned Helvetica AFM retains 315 glyph names in the bounded metric map.
-      { data: simple, code: [65], keyLength: 2, metricBytes: 24_276 },
+      { data: simple, code: [65], keyLength: 2 },
     ];
     for (const cff of [false, true]) sources.push({ data: simplePdf('BT /F1 12 Tf <0108> Tj ET', {
       font: '/Type /Font /Subtype /Type0 /BaseFont /OriginalCID /Encoding /Identity-H /DescendantFonts [6 0 R] /ToUnicode 9 0 R',
       extra: [`<< /Type /Font /Subtype /${cff ? 'CIDFontType0' : 'CIDFontType2'} /BaseFont /OriginalCID /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor 7 0 R /DW 1000 >>`,
-        `<< /Type /FontDescriptor /${cff ? 'FontFile3' : 'FontFile2'} 8 0 R >>`, stream(cff ? miniatureCidCff() : await loadAsset('standard_fonts/LiberationSans-Regular.ttf'), cff ? '/Subtype /CIDFontType0C' : ''),
+        `<< /Type /FontDescriptor /${cff ? 'FontFile3' : 'FontFile2'} 8 0 R >>`, stream(cff ? miniatureCidCff() : await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf'), cff ? '/Subtype /CIDFontType0C' : ''),
         stream('begincmap 1 beginbfchar <0108> <00660069> endbfchar endcmap')],
     }), code: [1, 8], keyLength: 4, cidBytes: 96 });
     sources.push({ data: simplePdf(show('A'), { font: '/Type /Font /Subtype /Type3 /FontMatrix [.001 0 0 .001 0 0] /FontBBox [0 0 600 700] /FirstChar 65 /Widths [600] /Encoding << /Differences [65 /A] >> /CharProcs << /A 6 0 R >> /ToUnicode 7 0 R',
@@ -109,7 +108,7 @@ describe('original PDF aggregate resource limits', () => {
       const data = simplePdf('BT /F1 12 Tf <0108> Tj ET', {
         font: '/Type /Font /Subtype /Type0 /BaseFont /OriginalCID /Encoding 10 0 R /DescendantFonts [6 0 R] /ToUnicode 9 0 R',
         extra: [`<< /Type /Font /Subtype /${cff ? 'CIDFontType0' : 'CIDFontType2'} /BaseFont /OriginalCID /FontDescriptor 7 0 R /W [264 [600] 7887 [500]] /W2 [264 [-1000 300 880] 7887 [-1000 250 880]] ${cff ? '' : '/CIDToGIDMap 11 0 R'} >>`,
-          `<< /Type /FontDescriptor /${cff ? 'FontFile3' : 'FontFile2'} 8 0 R >>`, stream(cff ? miniatureCidCff() : await loadAsset('standard_fonts/LiberationSans-Regular.ttf'), cff ? '/Subtype /CIDFontType0C' : ''),
+          `<< /Type /FontDescriptor /${cff ? 'FontFile3' : 'FontFile2'} 8 0 R >>`, stream(cff ? miniatureCidCff() : await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf'), cff ? '/Subtype /CIDFontType0C' : ''),
           stream('begincmap 1 beginbfchar <0108> <00660069> endbfchar endcmap'),
           stream('begincmap 2 begincidchar <0108> 264 <0109> 7887 endcidchar endcmap', '/UseCMap /Identity-V'), stream(new Uint8Array(530))],
       });

@@ -31,7 +31,7 @@ describe('normative Latin encoding facts', () => {
     expect(pdfLatinGlyphName('MacRomanEncoding', 0xf0)).toBe('.notdef'); expect(pdfLatinGlyphText('MacRomanEncoding', 0xf0)).toBe('');
   });
   it.each([['WinAnsiEncoding', '80e9c4', '\u20ac\u00e9\u00c4', ['Euro', 'eacute', 'Adieresis']], ['MacRomanEncoding', '808edb', '\u00c4\u00e9\u00a4', ['Adieresis', 'eacute', 'currency']]])('paints actual licensed CFF glyph IDs for %s without substituting .notdef', async (encoding, hex, text, names) => {
-    const value = await payload(originalPdf(encoding, hex)), source = parseCffFont(await loadAsset('standard_fonts/FoxitSerif.pfb')), metrics = readTrueTypeMetrics(value.fonts[0].bytes);
+    const value = await payload(originalPdf(encoding, hex)), source = parseCffFont(await loadAsset('standard_fonts/PageNarratorSerif-Roman.cff')), metrics = readTrueTypeMetrics(value.fonts[0].bytes);
     expect(value.items[0].str).toBe(text); const glyphs = value.commands.find(c => c.op === 'text').glyphs;
     expect(glyphs.map(glyph => glyph.renderText)).toEqual(names.map(name => String.fromCodePoint(privateGlyphCode(source.byName.get(name)))));
     for (const [i, glyph] of glyphs.entries()) { expect(metrics.glyphId(glyph.renderText.codePointAt(0))).toBe(source.byName.get(names[i])); expect(glyph.systemText).toBe([...text][i]); }
@@ -42,7 +42,7 @@ describe('normative Latin encoding facts', () => {
   });
   it('keeps nonbreaking and discretionary text semantics separate from the standard TrueType source glyph', async () => {
     const value = await payload(simplePdf('BT /F1 20 Tf <a0ad> Tj ET', { font: '/Type /Font /Subtype /TrueType /BaseFont /ArialMT /Encoding /WinAnsiEncoding' }));
-    const source = readTrueTypeMetrics(await loadAsset('standard_fonts/LiberationSans-Regular.ttf')), glyphs = value.commands.find(c => c.op === 'text').glyphs;
+    const source = readTrueTypeMetrics(await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf')), glyphs = value.commands.find(c => c.op === 'text').glyphs;
     expect(value.items[0].str).toBe('\u00a0-'); expect(glyphs.map(glyph => glyph.systemText)).toEqual([' ', '-']);
     expect(glyphs.map(glyph => glyph.renderText)).toEqual([' ', '-'].map(text => String.fromCodePoint(privateGlyphCode(source.glyphId(text.codePointAt(0))))));
   });

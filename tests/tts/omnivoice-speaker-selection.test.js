@@ -41,8 +41,8 @@ it('rejects incompatible embedding dimensions', () => {
 
 const speaker = { id: 'en-female-1', lang: 'en', text: 'A reference sentence.', gender: 'female', variation: 1,
   seed: 42, frames: 1, codes: [0, 1, 2, 3, 4, 5, 6, 7], hash: 'a'.repeat(64) };
-const source = { kind: 'recording', dataset: 'LibriTTS-R', readerId: '123', license: 'CC-BY-4.0',
-  language: 'en', attribution: 'LibriTTS-R contributors', url: 'https://www.openslr.org/141/', audioSha256: 'b'.repeat(64), encoderSha256: 'c'.repeat(64) };
+const source = { kind: 'recording', dataset: 'mozilla/common_voice_17_0', readerId: '123', license: 'CC0-1.0',
+  language: 'en', attribution: 'Mozilla Common Voice contributors', url: 'https://commonvoice.mozilla.org/', audioSha256: 'b'.repeat(64), encoderSha256: 'c'.repeat(64) };
 
 it('preserves measured playback pace and rejects speeds outside the runtime range', () => {
   expect(getOmniVoicePlaybackSpeed(speaker)).toBe(1);
@@ -97,20 +97,15 @@ it('retains measured input normalization without replacing the original recordin
     source: { ...normalized, encoderInputSha256: '' } })).toThrow('normalization metadata');
 });
 
-it('preserves the share-alike license on recorded references and rejects restricted licenses', () => {
-  const attributed = { ...source, dataset: 'JVNV', license: 'CC-BY-SA-4.0' };
-  expect(toOmniVoiceCatalogEntry({ ...speaker, durationSource: 'recording', source: attributed }).source).toEqual(attributed);
-  expect(() => toOmniVoiceCatalogEntry({ ...speaker, durationSource: 'recording',
-    source: { ...source, license: 'CC-BY-NC-ND-4.0' } })).toThrow('attribution');
+it('accepts only CC0 recordings so attribution and share-alike datasets cannot return', () => {
+  for (const license of ['CC-BY-4.0', 'CC-BY-SA-4.0', 'Apache-2.0', 'CC-BY-NC-ND-4.0'])
+    expect(() => toOmniVoiceCatalogEntry({ ...speaker, durationSource: 'recording', source: { ...source, license } }), license).toThrow('CC0');
 });
 
-it('keeps the Apache license on the existing AISHELL voices', () => {
-  const attributed = { ...source, dataset: 'AISHELL/AISHELL-3', license: 'Apache-2.0' };
-  expect(toOmniVoiceCatalogEntry({ ...speaker, durationSource: 'recording', source: attributed }).source).toEqual(attributed);
-});
-
-it('keeps the existing generated-reference format', () => {
+it('keeps the existing generated-reference format and the provenance of designed voices', () => {
   expect(toOmniVoiceCatalogEntry({ ...speaker, elapsedMs: 100 })).toEqual(speaker);
+  const designed = { kind: 'generated', generation: { modelRevision: 'r', lang: 'en', seed: 42, instruct: 'female' } };
+  expect(toOmniVoiceCatalogEntry({ ...speaker, source: designed })).toEqual({ ...speaker, source: designed });
 });
 
 it('retains a measured playback seed independently of the reference generation seed and slot', () => {

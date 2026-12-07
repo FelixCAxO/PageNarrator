@@ -1,3 +1,5 @@
+import { collapseDecorativeDotRuns } from './speech-punctuation.js';
+
 const SPOKEN_WORD_PATTERN = /[\p{L}\p{M}\p{N}]+(?:[.'\u2019\-\u00ad][\p{L}\p{M}\p{N}]+)*/gu;
 const CITATION_PATTERN = /\[\s*\d+(?:\s*(?:,|-|\u2013|\u2014)\s*\d+)*\s*\]/gu;
 const PARENTHETICAL_PATTERN = /\([^)]*\)/gu;
@@ -35,7 +37,7 @@ export function tokenizeSpokenWords(text, { includeNonSpoken = false } = {}) {
 }
 
 export function stripNonSpokenTokens(text) {
-  const value = String(text || '').replace(/(?<=\p{L})\s+[–—]\s+(?=\p{L})/gu, ', ');
+  const value = collapseDecorativeDotRuns(String(text || '')).replace(/(?<=\p{L})\s+[–—]\s+(?=\p{L})/gu, ', ');
   if (!value.trim()) return '';
 
   const ranges = getNonSpokenRanges(value, { includeStandalonePunctuation: true });

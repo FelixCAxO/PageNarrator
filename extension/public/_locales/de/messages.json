@@ -122,14 +122,6 @@
   "ui_34c2939b": {
     "message": "Hintergrundgeräusche werden entfernt…"
   },
-  "ui_cd4b50fc": {
-    "message": "Modell zur Geräuschentfernung wird geladen… $arg1$%",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      }
-    }
-  },
   "ui_db322cc7": {
     "message": "Der bereinigte Clip kann abgespielt oder gespeichert werden."
   },
@@ -174,11 +166,11 @@
   "ui_3c91213b": {
     "message": "Zum Vorlesen ausgewählt."
   },
-  "ui_1113ba39": {
-    "message": "Hörprobe wird vorbereitet…"
-  },
   "ui_e0513158": {
     "message": "Hörprobe ist bereit."
+  },
+  "ui_1113ba39": {
+    "message": "Hörprobe wird vorbereitet…"
   },
   "ui_24e89fdd": {
     "message": "Stimmvoreinstellung gelöscht."
@@ -347,6 +339,9 @@
         "content": "$1"
       }
     }
+  },
+  "ui_3e922f09": {
+    "message": "Erstellen Sie eine persönliche Sprachvoreinstellung in Voice-Einstellungen."
   },
   "ui_2c9ef2b2": {
     "message": "Wird vorgelesen: $arg1$",
@@ -836,9 +831,6 @@
       }
     }
   },
-  "ui_3e922f09": {
-    "message": "Erstellen Sie eine persönliche Sprachvoreinstellung in Voice-Einstellungen."
-  },
   "ui_b7e3509c": {
     "message": "Codeblöcke überspringen"
   },
@@ -940,8 +932,8 @@
   "ui_ad9033da": {
     "message": "OmniVoice Voice Cloning"
   },
-  "ui_e762d1dd": {
-    "message": "Zehn englische Stimmen. Andere Sprachen wechseln zu OmniVoice, wenn unterstützt. Erste Einrichtung: etwa 93 MB für CPU oder 326 MB für GPU. Jede weitere Stimme benötigt etwa 0,5 MB. Ihre gespeicherte Stimme bleibt erhalten."
+  "ui_19645774": {
+    "message": "Zehn englische Stimmen. Andere Sprachen wechseln zu OmniVoice, wenn unterstützt. Erste Einrichtung: etwa 98 MB für CPU oder 331 MB für GPU. Jede weitere Stimme benötigt etwa 0,5 MB. Ihre gespeicherte Stimme bleibt erhalten."
   },
   "ui_2c04fde6": {
     "message": "Stimmeinstellungen"
@@ -1048,6 +1040,9 @@
   "ui_1688a6f4": {
     "message": "Deckkraft des Wortes"
   },
+  "ui_0ec24245": {
+    "message": "Details"
+  },
   "ui_0583096b": {
     "message": "Transkript"
   },
@@ -1092,9 +1087,6 @@
   },
   "ui_048ca959": {
     "message": "Schritte zur Behebung"
-  },
-  "ui_0ec24245": {
-    "message": "Details"
   },
   "ui_4ff448da": {
     "message": "Vorlesen fortsetzen"
@@ -1276,8 +1268,8 @@
   "ui_905bc62f": {
     "message": "Originalclip verwenden"
   },
-  "ui_67b9602a": {
-    "message": "Optional. Läuft mit WebGPU auf diesem Gerät und lädt beim ersten Einsatz etwa 493 MB herunter."
+  "ui_191c50d2": {
+    "message": "Optional. Verringert gleichmäßiges Hintergrundrauschen auf diesem Gerät, ohne Download."
   },
   "ui_026775c1": {
     "message": "Name der Voreinstellung"
@@ -1440,5 +1432,8 @@
   },
   "ui_ce24479d": {
     "message": "Diese PDF-Datei konnte nicht geöffnet werden."
+  },
+  "ui_eeaf74e7": {
+    "message": "Dieses PDF benötigt einen einmaligen Download von Zeichendaten. Stellen Sie eine Internetverbindung her und öffnen Sie es erneut."
   }
 }

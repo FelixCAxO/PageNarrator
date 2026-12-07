@@ -110,13 +110,14 @@ describe('OmniVoice integration', () => {
     }
     for (let variation = 1; variation <= 10; variation += 1) {
       const selected = { ...voice, omniVoice: { ...voice.omniVoice, variation, tempo: 1.5 } };
-      expect(createOmniVoiceRequest('Hej!', selected)).toMatchObject({ speed: 1, seed: legacyPreset('sv', 'male', variation).seed });
+      const { speed, seed } = legacyPreset('sv', 'male', variation);
+      expect(createOmniVoiceRequest('Hej!', selected)).toMatchObject({ speed, seed });
     }
   });
   it('keeps Kokoro as the default and repairs invalid voice attributes', () => {
     expect(normalizePlaybackSettings()).toMatchObject({ ttsEngine: 'kokoro', omniVoice: DEFAULT_OMNIVOICE_SETTINGS });
     expect(normalizeOmniVoiceSettings({ gender: 'other', pitch: NaN, age: 7, variation: Infinity, whisper: 'false' })).toEqual(normalizeOmniVoiceSettings());
-    expect(createOmniVoiceRequest(' Hej! ', voice)).toEqual({ text: 'Hej!', lang: 'sv', instruct: 'male', speed: 1, speakerId:legacyPreset('sv','male',1).id, seed: playbackSeed, numStep: 24, whisper:true });
+    expect(createOmniVoiceRequest(' Hej! ', voice)).toEqual({ text: 'Hej!', lang: 'sv', instruct: 'male', speed: legacyPreset('sv','male',1).speed, speakerId:legacyPreset('sv','male',1).id, seed: playbackSeed, numStep: 24, whisper:true });
     expect(createOmniVoiceRequest('你好！', { ...voice, detectCode: 'zh' }).instruct).toBe(legacyPreset('zh', 'male', 1).genderCue ? '男' : '');
     expect(createOmniVoiceRequest('今日は晴れです。', { ...voice, detectCode: 'ja' }).instruct).toBe(legacyPreset('ja', 'male', 1).genderCue ? '男' : '');
     expect(createOmniVoiceRequest('こんにちは。', { ...voice, detectCode: 'ja' }).instruct).toBe(legacyPreset('ja', 'male', 1).genderCue ? 'male' : '');
@@ -293,7 +294,7 @@ describe('OmniVoice integration', () => {
     expect(loadRuntime).toHaveBeenCalledOnce();
     expect(onProgress).toHaveBeenCalledWith({ message: 'Audio check failed. Retrying with the same voice…' });
     expect(engine.synthesize).toHaveBeenNthCalledWith(1, expect.objectContaining({ seed: playbackSeed, numStep: 24 }));
-    expect(engine.synthesize).toHaveBeenNthCalledWith(2, expect.objectContaining({ seed: recoverySeed, speed: 1, numStep: 24,
+    expect(engine.synthesize).toHaveBeenNthCalledWith(2, expect.objectContaining({ seed: recoverySeed, speed: legacyPreset('sv', 'male', 1).speed, numStep: 24,
       speakerId: legacyPreset('sv', 'male', 1).id }));
     await expect(tts.generate('Nästa mening.', { voice })).resolves.not.toHaveProperty('voiceRecovery');
     expect(engine.synthesize).toHaveBeenLastCalledWith(expect.objectContaining({ seed: playbackSeed, numStep: 24, speakerId: legacyPreset('sv', 'male', 1).id }));

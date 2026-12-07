@@ -22,12 +22,20 @@
   ],
   "sourceSha256": {
     "native/kokoro-parallel.cpp": "c89bab166b0984672873cd6ef6ae9ea6ff61282bc2e57d626fdf4b0b59cbbe95",
-    "native/kokoro-engine.cpp": "d0cd2ff2260900d3cba2034f0062bd4be502bab0ca09e064cdedb76b0c898d00",
-    "native/ocr-engine.cpp": "a0f1e2e93345b68e9bb774821663940edfcd6ad57756420e1adbfa083d57e616",
-    "native/engine.cpp": "916a235940ba419dc5dcbe73eafafe286d4c2e386d04d53c0594eb9c169d7616"
+    "native/kokoro-engine.cpp": "9ddb0889e4d4a7f98c891fb4771cbf53b99d4be8bd885d2b8505360f47aaa198",
+    "native/speech-tensor-kernels.cpp": "403a68c38ac07c432ddb2bcfa9798decf101490d9c98fa905b7a84bf1dec0a09",
+    "native/engine.cpp": "916a235940ba419dc5dcbe73eafafe286d4c2e386d04d53c0594eb9c169d7616",
+    "native/speech-arithmetic.h": "dc94af979f165906fb7b8a6361766b7290f0553611adc8db45073d3c1bdb19ff",
+    "native/speech-independent-math.h": "2f2791fcc8f6b5374abb3071834dea25d52be860a711e81ae3fd458cd2a14490",
+    "native/speech-independent-constants.h": "c593a8264d4a9d06789d469b9e18d72742dad5b0e5d1497c1fe78efd43f14ce6",
+    "native/speech-independent-operators.h": "46ea004f542babb6b160a90d084386b9a785d80dc7fadb13b8a7d6941812b071",
+    "native/original-speech-fma.h": "5017ebc7073e64180c6d9b14a2a091a239f5af92e08575f4b947742a5e1edb1e",
+    "native/original-speech-transpose.h": "9261ab62262c26f8eee335853680a4f1b2895f568958f5b0d91c89d7ecd23197",
+    "tooling/scripts/build-kokoro-engine.mjs": "a7a06b0a5f19aeecd4676b979a09a1ef981e24339bfacb2cd39c5307bba69a31",
+    "tooling/scripts/build-kokoro-parallel.mjs": "a31c2f9aea35cbc4f5358a57cc8aa569020f1464ca9735cfc41490f61f160551"
   },
-  "originalWasmSha256": "e3503ab6131f842091ee726dcbc58822872ce564139528efeac1e4ed160b033d",
-  "wasmSha256": "57e13e6de7cdf98892e251fbb232a6fc72094dd870e086e08f9c2857a094d866",
+  "originalWasmSha256": "63a8a88bdc38c5dcfbbc524ae4da9e8cd521540be85a30a7ad3f868d25ebdec7",
+  "wasmSha256": "6a0af52c968f8e762cf182c074fb040476d92bd5d1a40774830c5f08af6e1352",
   "imports": [
     {
       "module": "env",

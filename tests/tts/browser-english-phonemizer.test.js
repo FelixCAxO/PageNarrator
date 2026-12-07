@@ -1,12 +1,14 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { createEnglishPhonemizer } from '../../src/tts/kokoro/english-phonemizer.js';
 import { normalizeEnglishText, englishInteger } from '../../src/tts/kokoro/normalizer.js';
 import { KOKORO_PHONEMES } from '../../src/tts/kokoro/phoneme-vocabulary.js';
-import { arpaToPhones, compilePronunciations } from '../../tooling/scripts/build-pronunciation-data.mjs';
+import { arpaToPhones, compilePronunciations, loadPronunciationData, PRONUNCIATION_SOURCES, PRONUNCIATION_TABLE } from '../../src/tts/kokoro/pronunciation-data.js';
 
 const bytes = readFileSync('extension/public/assets/phonemizer/english.wasm');
-const dictionary = readFileSync('extension/public/assets/phonemizer/pronunciations.bin');
+// Downloaded dictionaries compiled by node tooling/scripts/build-pronunciation-data.mjs; absent from a fresh checkout.
+const cached = file => existsSync(`.cache/pronunciation/${file}`) ? readFileSync(`.cache/pronunciation/${file}`) : null;
+const dictionary = cached('pronunciations.bin');
 const create = (data = dictionary) => createEnglishPhonemizer({ wasmBinary: bytes, pronunciationData: data });
 
 describe('original English normalizer', () => {
@@ -61,7 +63,7 @@ describe('original English normalizer', () => {
   });
 });
 
-describe('licensed static dictionaries and independent native code', () => {
+describe('pronunciation dictionary conversion', () => {
   it('distinguishes stressed US vowels and rejects incompatible lexical phones', () => {
     expect(arpaToPhones(['W', 'AH1', 'N'])).toBe('wˈʌn');
     expect(arpaToPhones(['AH0', 'ER0'])).toBe('əɚ');
@@ -70,6 +72,38 @@ describe('licensed static dictionaries and independent native code', () => {
     expect(result.counts).toEqual({ us: 1, uk: 1, variants: 2 });
     expect(result.excluded).toHaveLength(1);
   });
+  it('downloads only the pinned dictionaries and rejects altered bytes', async () => {
+    const requested = [];
+    const fetcher = async url => { requested.push(url); return new Response('altered'); };
+    await expect(loadPronunciationData({ fetcher, cacheStorage: null })).rejects.toThrow();
+    expect(requested.sort()).toEqual(PRONUNCIATION_SOURCES.map(file => file.url).sort());
+    expect(requested.every(url => url.startsWith('https://raw.githubusercontent.com/') && /\/[0-9a-f]{40}\//.test(url))).toBe(true);
+  });
+  it.skipIf(!dictionary)('compiles the downloaded dictionaries into the qualified table and reports progress', async () => {
+    const events = [];
+    const fetcher = async url => new Response(cached(PRONUNCIATION_SOURCES.find(file => file.url === url).path));
+    const bytes = await loadPronunciationData({ fetcher, cacheStorage: null, onProgress: event => events.push(event) });
+    expect(Buffer.from(bytes).equals(dictionary)).toBe(true);
+    expect(events.filter(event => event.status === 'done').map(event => event.file).sort()).toEqual(['cmudict.dict', 'en_UK.txt']);
+  });
+  it.skipIf(!dictionary)('caches the compiled table so later loads need neither the network nor a compile', async () => {
+    const entries = new Map(), cacheStorage = { open: async () => ({
+      match: async url => entries.has(url) ? new Response(entries.get(url)) : undefined,
+      put: async (url, response) => { entries.set(String(url), new Uint8Array(await response.arrayBuffer())); },
+      delete: async url => entries.delete(url) }) };
+    const fetcher = async url => new Response(cached(PRONUNCIATION_SOURCES.find(file => file.url === url).path));
+    expect(Buffer.from(await loadPronunciationData({ fetcher, cacheStorage })).equals(dictionary)).toBe(true);
+    expect([...entries.keys()].sort()).toEqual([...PRONUNCIATION_SOURCES.map(file => file.url), PRONUNCIATION_TABLE.url].sort());
+    const offline = async () => { throw new Error('offline'); };
+    const started = performance.now(), again = await loadPronunciationData({ fetcher: offline, cacheStorage });
+    expect(Buffer.from(again).equals(dictionary)).toBe(true);
+    expect(performance.now() - started).toBeLessThan(400);
+    entries.get(PRONUNCIATION_TABLE.url)[40] ^= 1; // a damaged table is rebuilt from the cached sources
+    expect(Buffer.from(await loadPronunciationData({ fetcher: offline, cacheStorage })).equals(dictionary)).toBe(true);
+  });
+});
+
+describe.skipIf(!dictionary)('downloaded dictionaries and independent native code', () => {
   it('uses actual retained US and UK records and returns only model-supported phone IDs', async () => {
     const engine = await create();
     expect(engine.pronounceWord('one')).toBe('wˈʌn');

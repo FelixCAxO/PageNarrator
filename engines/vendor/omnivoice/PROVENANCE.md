@@ -14,23 +14,25 @@ by k2-fsa/OmniVoice, revision `08be0b4ccbac3e13e374e86fbfead4b4cac343e2`:
 - `omnivoice/models/omnivoice.py`: style/text token delimiters, conditional and
   unconditional inputs, classifier-free guidance, shifted diffusion schedule,
   greedy class prediction and confidence/Gumbel position selection.
-- `omnivoice/utils/duration.py`: Unicode script weights and short-text boost.
 - `omnivoice/models/omnivoice.py` (`_resolve_instruct`): select Chinese style tags and full-width comma separators for text containing Han characters, otherwise English tags and comma-space separators.
 - `docs/languages.md`: all 646 language IDs, names and ISO 639-3 aliases, bundled in
-  `src/tts/omnivoice/languages.js`. The duration bridge uses the full Unicode
-  script weights from `omnivoice/utils/duration.py`.
+  `src/tts/omnivoice/languages.js`.
 - License: Apache-2.0; Copyright 2026 Xiaomi Corp. (author: Han Zhu).
 - Source: https://github.com/k2-fsa/OmniVoice/tree/08be0b4ccbac3e13e374e86fbfead4b4cac343e2
 
 The earlier runtime was inspected during integration. No audited
 clean-room process is claimed.
+
+The target length is not adapted. Since 2026-11-18 `src/tts/omnivoice/duration.js` holds PageNarrator's own
+estimate, fitted to CC0 recordings ([OmniVoice duration](../../../docs/omnivoice-duration.md)); the upstream
+script weights, one-second reference and short-text boost it replaced remain only in git history.
 The licensed reference's attribution is retained in the new runtime header,
 this provenance file, and the packaged third-party notices.
 
-Continuous narration uses 831 generated speaker references across 32 languages. OmniVoice generated each card from a fixed parent reference; the catalog retains the generated codec tokens directly. Card metadata records the parent reference hash, generation settings and token hash, with attribution retained in the metadata and packaged notices. See [cards and scores](../../../docs/omnivoice-fixed-voices.md#cards-and-scores). Playback always resolves the selected preset from `speaker-data.js`, within the selected language, independent of document text, position, worker lifetime or retry sampling seed. Changing language selects its own fixed reference set. The reference-audio mask includes the fixed prompt, while unconditional input and audio decoding contain only new target tokens. Prompt tokens are never modified or decoded as part of the new output. The per-preset playback index retains the selected seed, refinement step count, conditioning cue, guidance scale, speed and optional pronunciation variant; references without overrides retain the documented defaults. Personal voice import decodes a local file to 24 kHz mono, pads to a 1920-sample boundary, and encodes the reference once in a dedicated worker. The personal preset stores the transcript, reference codes, language and hash locally. It reuses the same synthesis path as a built-in reference. A conservative signal check rejects non-finite samples, constant output, severe clipping and obvious broadband static before playback. On failure the worker reloads and retries once with the next sampling seed and the same explicit speaker ID/reference. Further sections return to the selected sampling seed. `voiceRecovery` records selected and retry seeds; failure after one retry stops reading. Signal checks do not qualify pronunciation, naturalness, cross-device identity or overall language quality. Native listening remains separate from ASR, DNSMOS and WavLM screening.
+Continuous narration uses 617 generated speaker references across 32 languages. OmniVoice generated each card from a fixed parent reference derived from a CC0 recording, or designed it from a gender cue with no recording; the catalog retains the generated codec tokens directly. Card metadata records the parent reference hash (when there is one), generation settings and token hash, with CC0 credits retained in the metadata and packaged notices. See [cards and scores](../../../docs/omnivoice-fixed-voices.md#cards-and-scores). Playback always resolves the selected preset from `speaker-data.js`, within the selected language, independent of document text, position, worker lifetime or retry sampling seed. Changing language selects its own fixed reference set. The reference-audio mask includes the fixed prompt, while unconditional input and audio decoding contain only new target tokens. Prompt tokens are never modified or decoded as part of the new output. The per-preset playback index retains the selected seed, refinement step count, conditioning cue, guidance scale, speed and optional pronunciation variant; references without overrides retain the documented defaults. Personal voice import decodes a local file to 24 kHz mono, pads to a 1920-sample boundary, and encodes the reference once in a dedicated worker. The personal preset stores the transcript, reference codes, language and hash locally. It reuses the same synthesis path as a built-in reference. A conservative signal check rejects non-finite samples, constant output, severe clipping and obvious broadband static before playback. On failure the worker reloads and retries once with the next sampling seed and the same explicit speaker ID/reference. Further sections return to the selected sampling seed. `voiceRecovery` records selected and retry seeds; failure after one retry stops reading. Signal checks do not qualify pronunciation, naturalness, cross-device identity or overall language quality. Native listening remains separate from ASR, DNSMOS and WavLM screening.
 
-Browser choices: expose all 646 languages from the pinned upstream language catalog; use a one-second
-Latin duration reference (25 code frames) with upstream Unicode script weights, deterministic seeded position noise,
+Browser choices: expose all 646 languages from the pinned upstream language catalog; take each target length
+from the selected voice's own card or recording with the fitted estimate, deterministic seeded position noise,
 and full bidirectional sequence recomputation on every diffusion pass. All KV
 slots are overwritten each pass; prefix states are not reused between steps.
 The main speech graph and neural audio decoder use PageNarrator's original
@@ -58,8 +60,7 @@ float16 `[1,8,L,128]`. It returns float16 `audio_logits [1,8,L,1025]`.
 The decoder maps int64 `audio_codes [1,8,T]` to float32
 `audio_values [1,1,samples]` at 24 kHz. Real decoding produces 960 samples per
 code frame (25 Hz). The bundle's `frame_rate: 75` metadata is inconsistent with
-its decoder; duration estimation follows the actual 25-Hz decoder and the
-licensed inference reference's 25-frame fallback instead.
+its decoder; duration estimation follows the actual 25-Hz decoder.
 The vocabulary's MASK class is 1024 and is never decoded as an audio code.
 
 Microsoft ONNX Runtime Web `1.31.1`, MIT, remains an

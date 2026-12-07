@@ -52,6 +52,7 @@ Use both ZIPs from the worktree's `source/releases/`. To rebuild a distributed s
 - Keep downloaded speech weights outside both ZIPs. Include the model attribution and speaker-source notices, and link to the terms that apply in release documentation. [Voice licenses](third-party-voice-licenses.md#experimental-omnivoice).
 - Check clean-install, webpage, selected-text, PDF, 3× speed, highlights, cleanup, pauses, and resume.
 - On a clean install, missing voice files download from Hugging Face only after Prepare voice or Read. Test failure/retry, restart, offline reuse of the same cached voice/mode, and a required download after cache clearing. Model requests must contain no narration text. Packaged English OCR must work offline.
+- From 1.0.6, Kokoro's pronunciation dictionaries and the Adobe PDF character data a PDF needs come from `raw.githubusercontent.com` at pinned commits. Requests must carry no page or PDF content, and a cached dictionary or CMap must not be requested again offline.
 - Confirm no licensing or payment network request.
 
 ## Website
@@ -59,6 +60,7 @@ Use both ZIPs from the worktree's `source/releases/`. To rebuild a distributed s
 - Use `npm run deploy:website`. It builds the reader-facing site in ignored `artifacts/website/` and deploys that filtered directory. Do not upload raw `website/public`: it contains local capture fixtures.
 - Verify current Pages build settings before publishing. Git builds must use the same filtered output.
 - Keep the GitHub ZIP installation path until Store publication. After approval, use the verified listing URL and update availability checks.
+- The 1.0.6 site sources name GitHub (`raw.githubusercontent.com`) beside Hugging Face on the privacy and terms pages and link the v1.0.6 assets. Deploy them only after the v1.0.6 GitHub release is published: until then the download links return 404 and the live site still describes 1.0.5, which does not contact GitHub.
 - Run `npm run smoke:production` for pages, sitemap, redirects, links, assets, and a missing route that must return HTTP 404 with `404.html`.
 - Check desktop and mobile pages. `npm run test:benchmarks` checks layout at 320, 375, 768, and 1366 px.
 - Verify `/pricing`, `/activate`, and `/refund` redirect to `/chrome-extension`.

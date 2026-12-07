@@ -5,14 +5,15 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createEnglishPhonemizer } from '../../src/tts/kokoro/english-phonemizer.js';
 import { KOKORO_PHONE_BY_ID, KOKORO_PHONEMES } from '../../src/tts/kokoro/phoneme-vocabulary.js';
-import { arpaToPhones } from './build-pronunciation-data.mjs';
+import { arpaToPhones, PRONUNCIATION_SOURCES } from '../../src/tts/kokoro/pronunciation-data.js';
 
 const root = resolve(fileURLToPath(new URL('../../', import.meta.url))), hash = bytes => createHash('sha256').update(bytes).digest('hex');
-const metadata = JSON.parse(await readFile(resolve(root, 'engines/vendor/pronunciation/sources.json'))), sourceBytes = new Map();
-for (const source of metadata.sources) for (const file of source.files) {
-  const bytes = await readFile(resolve(root, 'engines/vendor/pronunciation', source.id, file.path));
-  if (bytes.length !== file.bytes || hash(bytes) !== file.sha256) throw new Error(`Source pin failed: ${source.id}/${file.path}.`);
-  sourceBytes.set(`${source.id}/${file.path}`, bytes);
+// Run node tooling/scripts/build-pronunciation-data.mjs first; it downloads the pinned dictionaries into .cache.
+const sourceBytes = new Map();
+for (const file of PRONUNCIATION_SOURCES) {
+  const bytes = await readFile(resolve(root, '.cache/pronunciation', file.path));
+  if (bytes.length !== file.bytes || hash(bytes) !== file.sha256) throw new Error(`Source pin failed: ${file.path}.`);
+  sourceBytes.set(file.id, bytes);
 }
 const dictionaries = [new Map(), new Map()], rawWords = [new Set(), new Set()];
 function add(dialect, rawWord, phones) {
@@ -22,17 +23,17 @@ function add(dialect, rawWord, phones) {
   if (!dictionaries[dialect].has(word)) dictionaries[dialect].set(word, new Set());
   dictionaries[dialect].get(word).add(phones);
 }
-for (const line of sourceBytes.get('cmudict/cmudict.dict').toString('utf8').split(/\r?\n/)) {
+for (const line of sourceBytes.get('cmudict').toString('utf8').split(/\r?\n/)) {
   if (!line.trim()) continue;
   const [rawWord, ...phones] = line.split('#')[0].trim().split(/\s+/);
   add(0, rawWord.replace(/\(\d+\)$/, ''), arpaToPhones(phones));
 }
-for (const line of sourceBytes.get('ipa-dict/data/en_UK.txt').toString('utf8').split(/\r?\n/)) {
+for (const line of sourceBytes.get('ipa-dict').toString('utf8').split(/\r?\n/)) {
   if (!line) continue;
   const [word, rawPhones] = line.split('\t');
   for (const phones of rawPhones.split(/,\s*/)) add(1, word, phones.replace(/^\/|\/$/g, '').trim());
 }
-const data = await readFile(resolve(root, 'extension/public/assets/phonemizer/pronunciations.bin')), wasm = await readFile(resolve(root, 'extension/public/assets/phonemizer/english.wasm'));
+const data = await readFile(resolve(root, '.cache/pronunciation/pronunciations.bin')), wasm = await readFile(resolve(root, 'extension/public/assets/phonemizer/english.wasm'));
 const module = await WebAssembly.compile(wasm);
 if (WebAssembly.Module.imports(module).length) throw new Error('Executable phonemizer imports are forbidden.');
 const native = (await WebAssembly.instantiate(module)).exports, base = Number(native.__heap_base.value), input = (base + data.length + 15) & ~15, output = input + 256;
@@ -58,12 +59,12 @@ for (let i = 0; i < counts[0] + counts[1]; i++) {
     variantsVerified++; position += 2 + length;
   }
 }
-const excluded = JSON.parse(await readFile(resolve(root, 'engines/vendor/pronunciation/excluded.json')));
+const excluded = JSON.parse(await readFile(resolve(root, '.cache/pronunciation/excluded.json')));
 for (const entry of excluded) if (!rawWords[entry.source === 'cmudict' ? 0 : 1].has(entry.word)) throw new Error(`Excluded record is not attributable to its declared source: ${entry.word}.`);
 const fixtureBytes = await readFile(resolve(root, 'tests/fixtures/english-pronunciation-heldout.json'));
 if (hash(fixtureBytes) !== 'c96b5dcb5aecf01ef75728a7f37755653a76d707c1815c048c45b1976049a2db') throw new Error('Frozen manual pronunciation fixture changed.');
 const fixture = JSON.parse(fixtureBytes), phonemizer = await createEnglishPhonemizer({ wasmBinary: wasm, pronunciationData: data });
-const report = { sourceAssociation: { status: 'pass', words: counts, variantsVerified, excludedAttributed: excluded.length, dataSha256: hash(data), wasmSha256: hash(wasm), sourcePins: metadata },
+const report = { sourceAssociation: { status: 'pass', words: counts, variantsVerified, excludedAttributed: excluded.length, dataSha256: hash(data), wasmSha256: hash(wasm), sourcePins: PRONUNCIATION_SOURCES },
   scope: fixture.scope, fixtureStatus: process.argv.includes('--regression') ? 'Previously evaluated corpus used for OOV regression; no longer untouched held-out acceptance' : 'Initial frozen evaluation; do not tune rules against this corpus and continue calling it held-out',
   frozenFixtureSha256: hash(fixtureBytes), humanListening: 'pending', cases: [] };
 try {

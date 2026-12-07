@@ -17,11 +17,11 @@ async function payload(bytes) { const core = await createPdfDocumentCore(bytes, 
 describe('exact declared Arial Black substitution', () => {
   it('uses existing licensed bold glyphs while retaining source PDF advances and an explicit warning', async () => {
     const actual = await payload(data()), command = actual.commands.find(command => command.op === 'text');
-    const metrics = readTrueTypeMetrics(await loadAsset('standard_fonts/LiberationSans-Bold.ttf'));
+    const metrics = readTrueTypeMetrics(await loadAsset('standard_fonts/PageNarratorSans-Bold.ttf'));
     expect(command.glyphs.map(glyph => glyph.renderText)).toEqual([86, 119].map(code => String.fromCodePoint(privateGlyphCode(metrics.glyphId(code)))));
     expect(command.glyphs.map(glyph => glyph.systemText)).toEqual(['V', 'w']);
     expect(actual.items[0].str).toBe('Vw'); expect(actual.items[0].width).toBeCloseTo(34.44, 9); expect(command.glyphs[1].x).toBeCloseTo(.778, 9);
-    expect(actual.inspection.decodingWarnings).toContainEqual({ filter: 'FontSubstitution', sourceFont: 'ArialBlack', replacement: 'LiberationSans-Bold.ttf' });
+    expect(actual.inspection.decodingWarnings).toContainEqual({ filter: 'FontSubstitution', sourceFont: 'ArialBlack', replacement: 'PageNarratorSans-Bold.ttf' });
     expect(actual.fonts[0].localFaces).toEqual(['Arial Black', 'Arial-Black']); expect(pdfLocalFontNames('ArialBlack')).toEqual(['Arial Black', 'Arial-Black']);
     expect(actual.fonts[0].requiresLocalFace).toBeUndefined();
   });
@@ -43,16 +43,16 @@ describe('exact declared Arial Black substitution', () => {
     await expect(payload(data({ widths: '/FirstChar 86 /LastChar 86 /Widths [/invalid]' }))).rejects.toMatchObject({ code: 'pdf_corrupt' });
     await expect(payload(data({ widths: '/FirstChar 86 /LastChar 86 /Widths [778]' }))).rejects.toMatchObject({ code: 'pdf_unsupported', message: expect.stringContaining('declared PDF width') });
   });
-  it('uses the licensed substitute outlines for explicit stroke mode without changing source widths', async () => {
+  it('uses the original substitute outlines for explicit stroke mode without changing source widths', async () => {
     const actual = await payload(data({ mode: 1 }));
     expect(actual.items[0].str).toBe('Vw'); expect(actual.items[0].width).toBeCloseTo(34.44, 9);
     const command = actual.commands.find(command => command.op === 'text');
     expect(command.paintMode).toBe(1); expect(command.glyphs.every(glyph => glyph.outline.length > 0)).toBe(true);
-    expect(command.glyphs[0].fontMatrix).toEqual([1 / 2048, 0, 0, 1 / 2048, 0, 0]);
-    expect(actual.inspection.decodingWarnings).toContainEqual({ filter: 'FontSubstitution', sourceFont: 'ArialBlack', replacement: 'LiberationSans-Bold.ttf' });
+    expect(command.glyphs[0].fontMatrix).toEqual([1 / 1000, 0, 0, 1 / 1000, 0, 0]);
+    expect(actual.inspection.decodingWarnings).toContainEqual({ filter: 'FontSubstitution', sourceFont: 'ArialBlack', replacement: 'PageNarratorSans-Bold.ttf' });
   });
   it('never overrides an embedded program based on its alias', async () => {
-    const bytes = await loadAsset('standard_fonts/LiberationSans-Italic.ttf'), actual = await payload(data({ embedded: bytes, angle: '-11', flags: 96, descriptorName: 'Other' }));
+    const bytes = await loadAsset('standard_fonts/PageNarratorSans-Italic.ttf'), actual = await payload(data({ embedded: bytes, angle: '-11', flags: 96, descriptorName: 'Other' }));
     expect(actual.fonts[0].localFaces).toBeUndefined(); expect(actual.inspection.decodingWarnings.some(warning => warning.filter === 'FontSubstitution')).toBe(false);
     expect(actual.commands.find(command => command.op === 'text').glyphs[0].renderText).toBe(String.fromCodePoint(privateGlyphCode(readTrueTypeMetrics(bytes).glyphId(86))));
   });

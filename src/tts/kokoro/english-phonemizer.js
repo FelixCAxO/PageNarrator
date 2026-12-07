@@ -2,6 +2,7 @@
 import { KOKORO_PHONE_BY_ID, KOKORO_PHONEMES } from './phoneme-vocabulary.js';
 import { normalizeEnglishText, spellEnglishLetters } from './normalizer.js';
 import { contextualEnglishPhones } from './english-context.js';
+import { loadPronunciationData } from './pronunciation-data.js';
 
 const ENCODER = new TextEncoder();
 /** @typedef {{ memory: WebAssembly.Memory, __heap_base: WebAssembly.Global,
@@ -37,14 +38,14 @@ function validatePhones(phones) {
 /** Native engine is deliberately injectable so source/data validation and CPU probes need no extension.
  * @param {any} [options] */
 export async function createEnglishPhonemizer({ runtime = globalThis.chrome?.runtime, fetcher = globalThis.fetch?.bind(globalThis),
-  wasmBinary = null, pronunciationData = null } = {}) {
+  wasmBinary = null, pronunciationData = null, cacheStorage = globalThis.caches, signal = null, onProgress = () => {} } = {}) {
   const bytes = async (/** @type {string} */ file) => {
     if (!runtime?.getURL || !fetcher) throw new Error('English phonemizer needs packaged local assets.');
     const response = await fetcher(runtime.getURL(`assets/phonemizer/${file}`));
     if (!response.ok) throw new Error(`Could not load English phonemizer ${file} (${response.status}).`);
     return new Uint8Array(await response.arrayBuffer());
   };
-  const [wasm, data] = await Promise.all([wasmBinary ?? bytes('english.wasm'), pronunciationData ?? bytes('pronunciations.bin')]);
+  const [wasm, data] = await Promise.all([wasmBinary ?? bytes('english.wasm'), pronunciationData ?? loadPronunciationData({ fetcher, cacheStorage, signal, onProgress })]);
   const module = await WebAssembly.compile(wasm);
   if (WebAssembly.Module.imports(module).length) throw new Error('English phonemizer must not import an executable runtime.');
   const instance = await WebAssembly.instantiate(module);

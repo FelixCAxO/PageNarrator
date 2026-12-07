@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { readdir, readFile } from 'node:fs/promises';
 import { parseCmapData, cmapCid, cmapUnicode, decodeCmapBytes, cmapResourceBytes } from '../../src/pdf/cmap-data.js';
 import { loadPredefinedCmap } from '../../src/pdf/cmap-loader.js';
 import { PREDEFINED_CMAP_NAMES } from '../../src/pdf/cmap-names.js';
@@ -39,8 +40,11 @@ describe('original bounded CMap record execution', () => {
     expect(decodeCmapBytes(gb, Uint8Array.of(0x82, 0x30, 0x81, 0x30, 0x81, 0x40)).map(item => item.codeLength)).toEqual([4, 2]);
     await expect(loadPredefinedCmap('../unsafe', loadAsset)).rejects.toThrow(/not supported/);
   });
-  it('independently verifies retained source hashes through the static manifest', async () => {
+  it('pins every Adobe resource by hash and keeps none in the repository', async () => {
     const manifest = JSON.parse(await readFile('engines/vendor/pdf-cmaps/manifest.json'));
-    expect(manifest.executableCode).toBe(false); expect(manifest.files.filter(file => file.role === 'character-map')).toHaveLength(168);
+    expect(manifest.executableCode).toBe(false); expect(manifest.files).toHaveLength(168);
+    expect(manifest.files.every(file => file.role === 'character-map' && /^https:\/\/raw\.githubusercontent\.com\/adobe-type-tools\/[a-z-]+\/[0-9a-f]{40}\//.test(file.source))).toBe(true);
+    expect((await readdir('engines/vendor/pdf-cmaps')).sort()).toEqual(['README.md', 'manifest.json']);
+    for (const file of manifest.files) expect(createHash('sha256').update(await loadAsset(`../pdf-cmaps/${file.path}`)).digest('hex'), file.path).toBe(file.sha256);
   });
 });

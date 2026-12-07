@@ -3,12 +3,15 @@
 // New browser implementation; see engines/vendor/omnivoice/PROVENANCE.md.
 
 import { getOmniVoiceLanguage } from './languages.js';
+import { estimateOmniVoiceFrames, normalizeSpokenText } from './duration.js';
 import * as browserInference from '../../engines/browser-inference.js';
 import { assertOmniVoiceAudio } from './audio-quality.js';
 import { prepareOmniVoiceGraph } from './rmsnorm-correction.js';
 import { getOmniVoiceSpeakerReference } from './speakers.js';
 import { preparePersonalVoiceSpeaker } from './personal-reference.js';
 import { renderOmniVoiceWhisper } from './whisper.js';
+
+export { estimateOmniVoiceFrames };
 
 const MAIN = 'omnivoice-main-kv-fp16-b1.onnx';
 const DECODER = 'omnivoice-decoder-webgpu.onnx';
@@ -23,78 +26,6 @@ const HALF = Float32Array.from({ length: 65536 }, (_, bits) => {
   return sign * (exponent === 31 ? (fraction ? NaN : Infinity)
     : exponent ? 2 ** (exponent - 15) * (1 + fraction / 1024) : fraction * 2 ** -24);
 });
-
-const SCRIPT_WEIGHTS = [
-  [0x58F, 1],
-  [0x8FF, 1.5],
-  [0xDFF, 1.8],
-  [0xEFF, 1.5],
-  [0x109F, 1.8],
-  [0x10FF, 1],
-  [0x11FF, 2.5],
-  [0x139F, 3],
-  [0x177F, 1],
-  [0x17FF, 1.8],
-  [0x18FF, 1],
-  [0x1C7F, 1.8],
-  [0x1CBF, 1],
-  [0x1CFF, 1.8],
-  [0x1EFF, 1],
-  [0x30FF, 2.2],
-  [0x312F, 3],
-  [0x318F, 2.5],
-  [0xA4CF, 3],
-  [0xA7FF, 1],
-  [0xA82F, 1.8],
-  [0xA87F, 1],
-  [0xA95F, 1.8],
-  [0xA97F, 2.5],
-  [0xAAFF, 1.8],
-  [0xAB2F, 3],
-  [0xABBF, 1],
-  [0xABFF, 1.8],
-  [0xD7AF, 2.5],
-  [0xFAFF, 3],
-  [0xFDFF, 1.5],
-  [0xFE6F, 1],
-  [0xFEFF, 1.5],
-  [0xFFEF, 1],
-];
-
-/** @param {string} char */
-function characterWeight(char) {
-  const code = char.codePointAt(0) ?? 0;
-  if (code === 0x640 || /\p{M}/u.test(char)) return 0;
-  if (/\p{P}|\p{S}/u.test(char)) return 0.5;
-  if (/\p{Z}|\s/u.test(char)) return 0.2;
-  if (/\p{N}/u.test(char)) return 3.5;
-  return SCRIPT_WEIGHTS.find(([end]) => code <= end)?.[1] ?? (code > 0x20000 ? 3 : 1);
-}
-
-/** @param {string} text @param {string} [lang] @param {string|null} [pronunciationVariant] */
-function normalizeSpokenText(text, lang, pronunciationVariant = null) {
-  // Mathematical letter styling is visual; retain other compatibility characters such as superscripts.
-  const normalized = text.replace(/[\u{1D400}-\u{1D7FF}]/gu, char => char.normalize('NFKC')).normalize('NFC');
-  // These written forms share the Cantonese reading nei5.
-  if (lang === 'yue' && pronunciationVariant === 'yue-nei5') return normalized.replaceAll('您', '你');
-  // The space-prefixed title-case BPE token mispronounces this Turkish word during cloning.
-  return lang === 'tr' ? normalized.replace(/(?<!\p{L})Bugün/gu, 'bugün') : normalized;
-}
-
-/** @param {string} text @param {number} speed
- * @param {{durationSource?:string,text:string,frames:number,source?:{generation?:{speed?:number}}}|null} [reference] */
-export function estimateOmniVoiceFrames(text, speed, reference = null) {
-  // The decoder emits 960 samples per code frame (25 Hz); bundle metadata incorrectly says 75 Hz.
-  const weight = [...normalizeSpokenText(text)].reduce((total, char) => total + characterWeight(char), 0);
-  // Recorded speech supplies its own pace; generated references retain the single-rounding rule.
-  const referenceWeight = reference && ['recording', 'recording-derived'].includes(reference.durationSource ?? '')
-    ? [...normalizeSpokenText(reference.text)].reduce((total, char) => total + characterWeight(char), 0) : 0;
-  // Refreshed cards already include their generation speed; recover the pace before applying playback speed.
-  const generationSpeed = reference?.durationSource === 'recording-derived' ? reference.source?.generation?.speed ?? 1 : 1;
-  const estimate = reference && referenceWeight > 0
-    ? weight / referenceWeight * reference.frames * generationSpeed : weight * 25 / 14.1;
-  return Math.max(1, Math.floor((estimate < 50 ? 50 * (estimate / 50) ** (1 / 3) : estimate) / speed));
-}
 
 /** @param {number} total @param {number} steps */
 export function omniVoiceUnmaskSchedule(total, steps) {

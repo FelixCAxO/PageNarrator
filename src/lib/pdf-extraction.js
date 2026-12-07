@@ -586,7 +586,7 @@ export async function readPdfPageRecord(document, pageNumber, { pdfjs = null, re
 
 function createPdfPageChunk(record, { runningContent = null, skipPdfEquationsAndTables = false } = {}) {
   const lines = (record.lines || []).filter((line) => !runningContent?.shouldDrop?.(line, record));
-  const { anchorText, speech, narratedOriginalIndices } = renderPdfPageModel(lines, {
+  const { anchorText, speech, speechBlocks, narratedOriginalIndices } = renderPdfPageModel(lines, {
     pageView: record.pageView, skipPdfEquationsAndTables,
   });
   if (!anchorText || !speech) return null;
@@ -595,6 +595,7 @@ function createPdfPageChunk(record, { runningContent = null, skipPdfEquationsAnd
   return {
     type: 'pdf-page',
     speech,
+    ...(speechBlocks ? { speechBlocks } : {}),
     text: anchorText,
     anchorText,
     anchorId: `pdf-page-${record.pageNumber}`,

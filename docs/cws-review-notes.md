@@ -7,7 +7,7 @@ For CPU-only Kokoro, aim for a modern 6-core CPU or better and 8 GB+ system RAM.
 Use the submitted extension ZIP. No account, activation, or special build is needed.
 
 1. Pin PageNarrator and open an accessible English article.
-2. With internet access, choose **Prepare voice** or **Read page**. Missing files download from Hugging Face. The hosts receive your IP address and file paths, not narration text. Wait for setup to finish.
+2. With internet access, choose **Prepare voice** or **Read page**. Missing files download from Hugging Face; Kokoro's English pronunciation dictionaries download once from GitHub (`raw.githubusercontent.com`). The hosts receive your IP address and file paths, not narration text. Wait for setup to finish.
 3. Check pause/resume, highlights, selected text, and playback after closing the popup.
 4. Open a PDF. Grant access to its origin if prompted. Local files need **Allow access to file URLs**. Scans use local English OCR; check accuracy against the image. Scan quality and layout affect the result.
 5. Check the ten English voices and experimental OmniVoice catalog. OmniVoice needs WebGPU with fp16 and a separate download of about 1.35 GB. Kokoro has a slower CPU fallback.

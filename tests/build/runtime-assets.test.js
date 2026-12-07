@@ -31,13 +31,8 @@ describe('runtime asset build helpers', () => {
       'legal/THIRD_PARTY_NOTICES.txt',
       'legal/Boson-Higgs-Audio-2-LICENSE.txt',
       'legal/Meta-Llama-3-LICENSE.txt',
-      'legal/CC-BY-4.0.txt',
-      'legal/LibriTTS-R-NOTICE.txt',
-      'legal/FLEURS-NOTICE.txt',
-      'legal/SpiCE-NOTICE.txt',
-      'legal/JVNV-NOTICE.txt',
-      'legal/NST-NOTICE.txt',
-      'legal/CC-BY-SA-4.0.txt',
+      'legal/Adobe-BSD-3-Clause-LICENSE.txt',
+      'legal/CMUdict-LICENSE.txt',
     ];
     try {
       for (const file of files) {

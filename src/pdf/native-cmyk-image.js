@@ -90,9 +90,9 @@ export async function readPdfNativeImageSource(reader, id, { resources, sourceBu
   if (!components) unsupported('This native PDF image source colour space is not implemented yet.');
   const spaces = optional(reader, resources, 'ColorSpace');
   if (!calibrated && spaces && ['DefaultCMYK', 'DefaultGray', 'DefaultRGB'].some(name => optional(reader, spaces, name))) unsupported('Native PDF image default colour-space overrides are not implemented yet.');
-  const baseInfo = imageHeader(reader, id, components, calibrated ? ['FlateDecode'] : ['DCTDecode', 'FlateDecode'], calibrated), maskId = optional(reader, id, 'Mask'), softId = optional(reader, id, 'SMask');
+  const baseInfo = imageHeader(reader, id, components, calibrated ? ['FlateDecode'] : ['DCTDecode', 'FlateDecode'], calibrated);
+  const softId = optional(reader, id, 'SMask'), maskId = softId ? null : optional(reader, id, 'Mask');
   if (calibrated && softId) unsupported('Elementary ICC4 image soft masks are not implemented.');
-  if (maskId && softId) corrupt('PDF image declares both Mask and SMask.');
   if (maskId) unsupported('Native PDF image masks other than gray soft masks are not implemented yet.');
   let maskInfo = null;
   if (softId) {

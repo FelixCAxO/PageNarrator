@@ -20,7 +20,7 @@ export async function resolvePdfColorSpace(reader, resources, value, loadAsset, 
     }
   }
   if (name === 'DeviceRGB') return deviceRgb(); if (name === 'DeviceGray') return deviceGray();
-  if (name === 'DeviceCMYK') { const profile = parseIccProfile(await loadAsset('iccs/CGATS001Compat-v2-micro.icc')); return { name, components: 4, toXyz: values => profile.toXyz(values.map(clamp)), convert: values => profile.convert(values.map(clamp)) }; }
+  if (name === 'DeviceCMYK') { const profile = parseIccProfile(await loadAsset('iccs/PageNarratorCMYK.icc')); return { name, components: 4, toXyz: values => profile.toXyz(values.map(clamp)), convert: values => profile.convert(values.map(clamp)) }; }
   if (name) {
     if (name === 'Pattern') throw new PdfEngineError('PDF pattern color spaces are not implemented yet.');
     const dictionary = reader.field(resources, 'ColorSpace'), target = dictionary && reader.field(dictionary, name);

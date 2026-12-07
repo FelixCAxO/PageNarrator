@@ -147,7 +147,7 @@ export function createSourceArchive(sourceRoot, binary, candidateId = process.en
       'SOURCE-README.txt': Buffer.from([
         'Matching PageNarrator source for the accompanying extension ZIP.',
         'Distribute both ZIPs together and retain the third-party notices.',
-        "PageNarrator's own code is GPL-3.0-or-later. Convey the GPL-covered work that incorporates the retained UK pronunciation records under GPL version 3.",
+        "PageNarrator's own code is GPL-3.0-or-later. The pronunciation dictionaries and Adobe's PDF character data are not included; the extension downloads them at pinned commits when first needed.",
         'Upstream OmniVoice source code is Apache-2.0. OmniVoice pretrained weights are CC BY-NC (https://huggingface.co/k2-fsa/OmniVoice#license).',
         'Downloaded speech models stay outside both ZIPs. See docs/third-party-voice-licenses.md and extension/public/legal/THIRD_PARTY_NOTICES.txt for the applicable terms, including speaker-source terms.',
         'Use Node 26.12.1 with npm 12.2.1. Run npm ci followed by npm run build. Compatible LTS ranges are listed in README.md. See docs/browser-engine.md for pinned native rebuilds.',

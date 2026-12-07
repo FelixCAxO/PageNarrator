@@ -123,4 +123,14 @@ describe('narration recovery from unsupported PDF visuals', () => {
       page.cleanup(); expect((await page.getTextContent()).items.map(item => item.str)).toEqual(['Before', 'After']);
     } finally { document.destroy(); }
   });
+  it('recovers across repeated vector markers while retaining each text-bearing Form', async () => {
+    const marker = stream('0 0 1 1 re f '.repeat(200), '/Subtype /Form /BBox [0 0 1 1]');
+    const label = stream(show('Repeated label'), '/Subtype /Form /BBox [0 0 600 750]');
+    const data = simplePdf(`${show('Before')} ${'/Marker Do '.repeat(430)} /Label Do /Label Do ${show('After')}`, {
+      page: resources('/XObject << /Marker 6 0 R /Label 7 0 R >>'), extra: [marker, label],
+    });
+    const recovered = await payload(data);
+    expect(recovered.inspection.artworkWarnings).toContainEqual({ kind: 'page', code: 'pdf_limit', message: 'PDF page operation budget exceeded.' });
+    expect(recovered.items.map(item => item.str)).toEqual(['Before', 'Repeated label', 'Repeated label', 'After']);
+  }, 15000);
 });

@@ -122,14 +122,6 @@
   "ui_34c2939b": {
     "message": "Odstraňování hluku na pozadí…"
   },
-  "ui_cd4b50fc": {
-    "message": "Stahování modelu pro odstranění hluku… $arg1$%",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      }
-    }
-  },
   "ui_db322cc7": {
     "message": "Vyčištěnou ukázku lze přehrát nebo uložit."
   },
@@ -174,11 +166,11 @@
   "ui_3c91213b": {
     "message": "Vybráno ke čtení."
   },
-  "ui_1113ba39": {
-    "message": "Příprava hlasové ukázky…"
-  },
   "ui_e0513158": {
     "message": "Hlasová ukázka je připravena."
+  },
+  "ui_1113ba39": {
+    "message": "Příprava hlasové ukázky…"
   },
   "ui_24e89fdd": {
     "message": "Předvolba hlasu smazána."
@@ -347,6 +339,9 @@
         "content": "$1"
       }
     }
+  },
+  "ui_3e922f09": {
+    "message": "Vytvořte osobní hlasové přednastavení v nastavení hlasu."
   },
   "ui_2c9ef2b2": {
     "message": "Čtení: $arg1$",
@@ -836,9 +831,6 @@
       }
     }
   },
-  "ui_3e922f09": {
-    "message": "Vytvořte osobní hlasové přednastavení v nastavení hlasu."
-  },
   "ui_b7e3509c": {
     "message": "Přeskakovat úryvky kódu"
   },
@@ -940,8 +932,8 @@
   "ui_ad9033da": {
     "message": "OmniVoice Voice Cloning"
   },
-  "ui_e762d1dd": {
-    "message": "Deset anglických hlasů. Jiné jazyky se přepnou na OmniVoice, pokud je podporován. První nastavení: asi 93 MB pro CPU nebo 326 MB pro GPU. Další hlas vyžaduje asi 0,5 MB. Uložený hlas zůstane zachován."
+  "ui_19645774": {
+    "message": "Deset anglických hlasů. Jiné jazyky se přepnou na OmniVoice, pokud je podporován. První nastavení: asi 98 MB pro CPU nebo 331 MB pro GPU. Další hlas vyžaduje asi 0,5 MB. Uložený hlas zůstane zachován."
   },
   "ui_2c04fde6": {
     "message": "Nastavení hlasu"
@@ -1048,6 +1040,9 @@
   "ui_1688a6f4": {
     "message": "Krytí slova"
   },
+  "ui_0ec24245": {
+    "message": "Podrobnosti"
+  },
   "ui_0583096b": {
     "message": "Přepis"
   },
@@ -1092,9 +1087,6 @@
   },
   "ui_048ca959": {
     "message": "Postup nápravy"
-  },
-  "ui_0ec24245": {
-    "message": "Podrobnosti"
   },
   "ui_4ff448da": {
     "message": "Pokračovat ve čtení"
@@ -1276,8 +1268,8 @@
   "ui_905bc62f": {
     "message": "Použít původní ukázku"
   },
-  "ui_67b9602a": {
-    "message": "Volitelné. Běží na tomto zařízení pomocí WebGPU a při prvním použití stáhne přibližně 493 MB."
+  "ui_191c50d2": {
+    "message": "Volitelné. Potlačí stálý šum v pozadí přímo v tomto zařízení, bez stahování."
   },
   "ui_026775c1": {
     "message": "Název předvolby"
@@ -1440,5 +1432,8 @@
   },
   "ui_ce24479d": {
     "message": "Toto PDF se nepodařilo otevřít."
+  },
+  "ui_eeaf74e7": {
+    "message": "Tento soubor PDF vyžaduje jednorázové stažení dat znaků. Připojte se k internetu a otevřete jej znovu."
   }
 }

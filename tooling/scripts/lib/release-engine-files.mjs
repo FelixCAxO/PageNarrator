@@ -2,13 +2,23 @@
 import { closeSync, openSync, readFileSync, readSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
+const RETIRED_COURIER_DIGESTS = new Set([
+  'b6c8fe53f134b8b6d4578cd2d544df4cee9624c4efa8d51a560fb40ea296101b',
+  'f1b7159702973f54fc86254ea38bcf3712b2a736eb3a0995751e9f4bb45ad603',
+  '5007faf8320fa1fcc08b8894b356ad976f60b992ba29ee5272578bbdebaf3876',
+  '8a000945843bd31add06aee63bf9fd41b7578b4f3242a4b7cd46349ad9d24d4d',
+]);
 
 export const ORIGINAL_RUNTIME_FILES = Object.freeze([
-  ...['kernels', 'engine', 'kokoro-engine', 'kokoro-parallel', 'ocr-engine', 'ocr-lstm-engine'].flatMap(name =>
+  ...['kernels', 'engine', 'kokoro-engine', 'kokoro-parallel', 'ocr-engine'].flatMap(name =>
     ['wasm', 'json'].map(extension => ({ path: `native/${name}.${extension}`, source: `extension/public/native/${name}.${extension}` }))),
-  ...['english.wasm', 'english.json', 'pronunciations.bin', 'pronunciations.json'].map(name =>
+  ...['english.wasm', 'english.json'].map(name =>
     ({ path: `assets/phonemizer/${name}`, source: `extension/public/assets/phonemizer/${name}` })),
   { path: 'assets/pdf-engine/pdf.wasm', source: 'engines/native/pdf.wasm' },
+  ...['Regular.cff', 'Bold.cff', 'Oblique.cff', 'BoldOblique.cff', 'NOTICE.txt'].map(name => ({
+    path: 'assets/pdf-data/standard_fonts/PageNarratorCourier-' + name,
+    source: 'engines/vendor/pdf-data/standard_fonts/PageNarratorCourier-' + name,
+  })),
 ]);
 
 /** Prebuild checks source hashes; packaging must retain those exact checked artifacts. */
@@ -21,9 +31,11 @@ export function verifyOriginalEngineFiles(directory, allFiles = []) {
     if (file.path.endsWith('.wasm')) binaries.add(createHash('sha256').update(bytes).digest('hex'));
   }
   for (const path of allFiles) {
-    if (!isWasmProgram(directory, path)) continue;
+    const kind = programKind(directory, path);
+    if (!kind) continue;
     const digest = createHash('sha256').update(readFileSync(resolve(directory, path))).digest('hex');
-    if (!binaries.has(digest)) throw new Error(`Unrecognized executable WASM in release package: ${path}`);
+    if (kind === 'cff' && RETIRED_COURIER_DIGESTS.has(digest)) throw new Error('Release package contains retired Courier bytes: ' + path);
+    if (kind === 'wasm' && !binaries.has(digest)) throw new Error(`Unrecognized executable WASM in release package: ${path}`);
   }
 }
 
@@ -35,10 +47,13 @@ export function verifyOriginalEngineImports(path, imports) {
   throw new Error(`Original engine imports an executable or unexpected runtime: ${path}`);
 }
 
-function isWasmProgram(directory, path) {
-  if (/\.wasm$/i.test(path)) return true;
+function programKind(directory, path) {
+  if (/\.wasm$/i.test(path)) return 'wasm';
   const header = Buffer.alloc(4), file = openSync(resolve(directory, path), 'r');
   try {
-    return readSync(file, header, 0, 4, 0) === 4 && header.readUInt32BE(0) === 0x0061736d;
+    if (readSync(file, header, 0, 4, 0) !== 4) return null;
+    if (header.readUInt32BE(0) === 0x0061736d) return 'wasm';
+    if (header[0] === 1 && header[1] === 0 && header[2] === 4 && header[3] >= 1 && header[3] <= 4) return 'cff';
+    return null;
   } finally { closeSync(file); }
 }

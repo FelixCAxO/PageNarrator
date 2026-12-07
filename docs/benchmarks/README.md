@@ -26,7 +26,7 @@ node tooling/scripts/probe-kokoro-model-cpu.mjs --quick --profile --capture-kern
 node tooling/scripts/benchmarks/kokoro-snake.mjs --baseline path/to/original-kokoro-engine.wasm --fixtures artifacts/snake-capture/manifest.json --output artifacts/snake-ab.json
 ```
 
-Run an A/A control first by adding `--candidate path/to/original-kokoro-engine.wasm`; it should reject a speedup. The harness verifies the capture's baseline binary and operand hashes, checks both output hashes against the captured original output, then requires at least 5% lower median CPU time in every captured shape with no wall-time regression above 5%. Each counterbalanced sample has 100 replays. These kernel results require the same separate full-worker qualification described above. The [2026-11-05 experiment report](../superpowers/plans/2026-11-05-tts-compute-followup.md) records accepted and rejected candidates and measurement limits.
+Run an A/A control first by adding `--candidate path/to/original-kokoro-engine.wasm`; it should reject a speedup. The harness verifies the capture's baseline binary and operand hashes, checks both output hashes against the captured original output, then requires at least 5% lower median CPU time in every captured shape with no wall-time regression above 5%. Each counterbalanced sample has 100 replays. These kernel results require the same separate full-worker qualification described above.
 
 For native integer-convolution experiments, first save the current serial WASM
 binary and capture frozen production operands/outputs before rebuilding:
@@ -40,10 +40,8 @@ Use `--candidate path/to/original-kokoro-engine.wasm` for an A/A control. Each
 counterbalanced sample contains 30 replays. The harness verifies the frozen
 binary/operand/output hashes and requires at least 5% lower median process CPU
 in **every** captured shape with no median wall regression above 5%. Native
-qualification remains separate from full synthesis. The
-[convolution/OmniVoice experiment report](../superpowers/plans/2026-11-05-tts-convolution-omnivoice.md)
-records rejected candidates as well as measurements; no candidate from that
-experiment qualified for production adoption.
+qualification remains separate from full synthesis. No candidate from the
+2026-11-05 convolution experiment qualified for production adoption.
 
 ## Check speech quality
 

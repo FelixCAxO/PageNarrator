@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { glyphNameText, isDingbatsFont } from '../../src/pdf/type1-font.js';
+import { ensureAdobeGlyphNames } from '../../src/pdf/glyph-names.js';
 import { createPdfDocumentCore } from '../../src/pdf/document-core.js';
 import { simplePdf, stream, options, loadAsset } from './fixtures.js';
 
 describe('original Adobe glyph-name interpretation with pinned mapping data', () => {
-  it('preserves official AGL scalar values and multi-scalar names', () => {
+  it('preserves official AGL scalar values and multi-scalar names once the downloaded list is loaded', async () => {
+    expect(glyphNameText('Omegagreek')).toBeNull();
+    expect(await ensureAdobeGlyphNames(loadAsset)).toBe(true);
     expect(glyphNameText('Aacute')).toBe('\u00c1');
     expect(glyphNameText('Omega')).toBe('\u2126');
     expect(glyphNameText('Omegagreek')).toBe('\u03a9');
@@ -48,7 +51,7 @@ describe('original Adobe glyph-name interpretation with pinned mapping data', ()
   it('preserves an embedded Dingbats program and explicit remapping rather than imposing standard byte positions', async () => {
     const data = simplePdf('BT /F1 12 Tf <29> Tj ET', {
       font: '/Type /Font /Subtype /Type1 /BaseFont /ZapfDingbats /FontDescriptor 6 0 R /Encoding << /Differences [41 /a120] >>',
-      extra: ['<< /Type /FontDescriptor /FontName /ZapfDingbats /FontFile3 7 0 R >>', stream(await loadAsset('standard_fonts/FoxitDingbats.pfb'), '/Subtype /Type1C')]
+      extra: ['<< /Type /FontDescriptor /FontName /ZapfDingbats /FontFile3 7 0 R >>', stream(await loadAsset('standard_fonts/PageNarratorDingbats.cff'), '/Subtype /Type1C')]
     });
     const core = await createPdfDocumentCore(data, options);
     try {

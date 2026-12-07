@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "status": "rejected-capability-gap",
+  "scope": "Original Times-Roman regular candidate 01; not a production replacement",
+  "decision": "Retain current font, routes and notices. Independent geometric advances fail exact metric and widthless-PDF layout compatibility; no reference fitting or tolerance waiver.",
+  "productionChanged": false,
+  "qualificationComplete": false,
+  "originalDesignCommit": "e17b8e489d17bddd4bbc2f171597677c73d934c3",
+  "frozenAt": "2026-11-12T21:01:47.489Z",
+  "generatorSourceHashes": {
+    "tooling/scripts/lib/original-times-roman.mjs": "df764091f73603c56804beeae8858c1230a77a63fb0ee63ae38e700f0b1590a2",
+    "tooling/scripts/lib/times-candidate-cff.mjs": "643c80a092afbeb0b1b66b5733facba614c5c8fcae5c6df7e6b6032551747c16",
+    "tooling/scripts/freeze-times-roman-candidate.mjs": "006d54f9dd3f8f54e4af3495414164a99c4a67029b058eb8731d1a963ed54c8a",
+    "tooling/scripts/lib/courier-assets.mjs": "c19f3f4e4bafed35a10c47b42cd36bfa5df79663ee7b98f68a88d3f1655ab504",
+    "tooling/scripts/lib/original-courier-font.mjs": "1860d682d0c2531590843791a6bd959b89dfc882a472a0ff6b845ca000be7a7a",
+    "tooling/scripts/lib/courier-latin.mjs": "733e48a81ed12910dc9aa3c72ec071c9449bef54a1f29cde596c3395204dc199",
+    "tooling/scripts/lib/courier-geometry.mjs": "7a8ede0ae113544b0af0257b5598c073b7b7bd3d9d4b79b8abd963ccb0957ab4",
+    "tooling/scripts/lib/courier-cff.mjs": "7430aba0093d2ee298f330ced4cac011df57406663b8a1c31806c68deb0c5a60",
+    "tooling/scripts/lib/courier-outline.mjs": "0fb3f12dc9d00b9d9ea725f1e55b425fc561040141a4754c5a7c4503fa28fe7d",
+    "tooling/scripts/lib/courier-outline.py": "a8701721c70a79d484c0c98bf750a356e340a16cb64ce4266803de6183f88931",
+    "tooling/scripts/lib/courier-requirements.txt": "e8146336bc7e471e5eeb5613453cb84e1a0421fce50c0c2a467c213d2bebfa90"
+  },
+  "design": {
+    "unitsPerEm": 1000,
+    "sidebearing": 28,
+    "verticalScale": 1.1627906976744187,
+    "advanceRule": "ceil(original ink width + two original sidebearings)",
+    "spaceRule": "half the original lowercase n ink height",
+    "figureRule": "one cell fitted to the widest original figure",
+    "compositionRule": "accented letters retain their original base-letter metric"
+  },
+  "candidateFont": {
+    "path": "PageNarratorSerif-Regular-candidate.cff",
+    "bytes": 132011,
+    "sha256": "4a744d9450a2fb09809d6e2d41dce956445a7e5f23a12ab1f5ab4dcfecb9d0aa"
+  },
+  "reference": {
+    "path": "engines/vendor/pdf-data/standard_fonts/FoxitSerif.pfb",
+    "sha256": "4f57d2b9d884af8f907bf22df6019b52d86cbf6214fdbd02b1ae05472a543f35",
+    "bytes": 19469,
+    "license": "engines/vendor/pdf-data/standard_fonts/LICENSE_FOXIT",
+    "use": "evaluation only"
+  },
+  "evaluationSourceHashes": {
+    "tooling/scripts/probe-times-roman-candidate.mjs": "726a5c793628bdb936551aef3606af89822c6cbe2b27c945dd7d3397371b4374",
+    "tooling/scripts/lib/times-metric-gate.mjs": "5b5311149731045821a3dace245e03e4ea5e2b8373dc7d17e42dedce07281402"
+  },
+  "environment": {
+    "node": "v26.12.1",
+    "platform": "win32",
+    "chromium": "156.0.8078.4"
+  },
+  "metrics": {
+    "passed": false,
+    "requiredGlyphs": 230,
+    "candidateGlyphs": 244,
+    "missing": [],
+    "compared": 230,
+    "matched": 2,
+    "mismatchCount": 228,
+    "maximumAbsoluteDelta": 526
+  },
+  "layouts": [
+    {
+      "mode": "omitted PDF Widths",
+      "requiredGlyphs": 229,
+      "passed": false,
+      "textEqual": true,
+      "itemGeometryEqual": false,
+      "paintMatricesEqual": true,
+      "paintPositionsCompared": 229,
+      "changedPaintPositions": 227,
+      "maximumPaintShiftEm": 10.449999999999875,
+      "candidateTextWidth": 1287.2880000000018,
+      "referenceTextWidth": 1412.4840000000004,
+      "unmappedGlyphsEqual": true
+    },
+    {
+      "mode": "authored PDF Widths including zero",
+      "requiredGlyphs": 229,
+      "passed": true,
+      "textEqual": true,
+      "itemGeometryEqual": true,
+      "paintMatricesEqual": true,
+      "paintPositionsCompared": 229,
+      "changedPaintPositions": 0,
+      "maximumPaintShiftEm": 0,
+      "candidateTextWidth": 1184.9520000000005,
+      "referenceTextWidth": 1184.9520000000005,
+      "unmappedGlyphsEqual": true
+    }
+  ],
+  "paint": {
+    "renderedGlyphs": 474,
+    "failures": []
+  },
+  "failures": [
+    "Independent advances do not preserve all current Times-Roman metrics",
+    "Omitted PDF width geometry changed"
+  ],
+  "deferred": [
+    "Fresh readability, resource and production-package qualification: metric/layout gate must pass first"
+  ],
+  "privateFixtures": "unavailable-unverified",
+  "evidence": [
+    {
+      "path": "artifacts/third-party/times-roman-independent-01/frozen.json",
+      "sha256": "01ca11f937ab2d3e9a8d27cc3b598dab5ccd7543a0a563141ab8f2588288b084",
+      "role": "pre-oracle candidate freeze"
+    },
+    {
+      "path": "artifacts/third-party/times-roman-compatibility-03/report.json",
+      "sha256": "21494e9837ea99861168a91b5b65f39fbb9e53cd403bc5b4cd30a82e3ee1cfea",
+      "role": "corrected strict rejection; full validation rows"
+    },
+    {
+      "path": "artifacts/third-party/times-roman-compatibility-03/paired-regular-serif.png",
+      "sha256": "d6ae7c84c1e79ed897617e58628bb4db2636eeeb9b104d53b2e347b4f9b57ded",
+      "role": "paint feasibility illustration only; no readability qualification"
+    }
+  ],
+  "preservedTrials": [
+    {
+      "path": "artifacts/third-party/times-roman-compatibility-01/report.json",
+      "sha256": "29856003cc9759d07591ba5ad28c06a7ddbc46c37a9f36b30b8de14eee87ad91",
+      "status": "invalid-position-evidence",
+      "reason": "Omitted horizontal y produced nonfinite shifts; superseded, not used for position acceptance."
+    },
+    {
+      "path": "artifacts/third-party/times-roman-compatibility-02/report.json",
+      "sha256": "4a1fed65446872c93b505840a18c65e4abc6e1b064eba6418f4cceea7003665e",
+      "status": "rejected-capability-gap"
+    }
+  ]
+}

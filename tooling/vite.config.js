@@ -3,6 +3,7 @@ import { crx } from '@crxjs/vite-plugin';
 import { readFileSync } from 'node:fs';
 import { resolveCandidateCommitSha } from './scripts/run-verification-gate.mjs';
 import { copyOriginalPdfAssets } from './build/pdf-assets.js';
+import { originalModuleLoading } from './build/module-loading.js';
 import {
   copyPublicRuntimeAssets,
   emitOnDemandContentScriptLoader,
@@ -58,6 +59,7 @@ export default defineConfig({
   base: './',
   publicDir: 'extension/public',
   plugins: [
+    originalModuleLoading(),
     copyPublicRuntimeAssets(),
     crx({ manifest }),
     copyOriginalPdfAssets(),
@@ -71,6 +73,7 @@ export default defineConfig({
   build: {
     outDir,
     target: 'chrome120',
+    modulePreload: { polyfill: false },
     sourcemap: false,
     chunkSizeWarningLimit: 2500,
     rolldownOptions: {
@@ -87,7 +90,7 @@ export default defineConfig({
       },
     },
   },
-  worker: { format: 'es', plugins: () => [rejectRetiredRuntimeModules()] },
+  worker: { format: 'es', plugins: () => [originalModuleLoading(), rejectRetiredRuntimeModules()] },
   server: {
     port: 5173,
     strictPort: true,
@@ -108,5 +111,6 @@ export default defineConfig({
       'tests/profiles/**',
     ],
     setupFiles: ['./tests/setup.js'],
+    globalSetup: ['./tests/global-setup.js'],
   },
 });

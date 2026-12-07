@@ -89,9 +89,11 @@ describe('explicit v1.0.0 release policy', () => {
     if (releaseGateWaiver('physical-hardware', version)) {
       expect(result.stdout).toContain('WAIVED [physical-hardware]: npm run requirements:tts -- --fail-on-non-pass');
     } else {
-      expect(result.stdout).not.toContain('WAIVED');
+      expect(result.stdout).not.toContain('WAIVED [physical-hardware]');
       expect(result.stdout).toContain('npm run requirements:tts -- --fail-on-non-pass');
     }
+    expect(result.stdout.includes('WAIVED [human-listening-reviews]: node tooling/scripts/verify-voice-quality.mjs'))
+      .toBe(Boolean(releaseGateWaiver('human-listening-reviews', version)));
     expect(result.stdout).toContain('npm run probe:tts:lower-spec-pdf:no-build');
     expect(result.stdout).not.toContain('PASS [physical-hardware]');
   });
@@ -127,10 +129,27 @@ it('records the local 1.0.3 preparation without granting public release waivers 
 it('waives only the two human gates for v1.0.5, without an accepted numerical limitation', () => {
   for (const gateId of ['physical-hardware', 'human-listening-reviews']) {
     expect(releaseGateWaiver(gateId, '1.0.5')).toMatchObject({ version: '1.0.5', authorizedBy: 'user', authorizedOn: '2026-11-10', verification: 'not-performed' });
-    expect(releaseGateWaiver(gateId, '1.0.6')).toBeNull();
   }
   expect(releaseAcceptedLimitation('kokoro-duration-pcm-reference-parity', '1.0.5')).toBeNull();
   for (const id of ['software-functional', 'pdf-quality', 'operator-bounds']) expect(releaseGateWaiver(id, '1.0.5')).toBeNull();
+});
+
+it('waives human listening and physical hardware for v1.0.6, each on its own date', () => {
+  expect(releaseGateWaiver('human-listening-reviews', '1.0.6')).toMatchObject({ version: '1.0.6', authorizedBy: 'user', authorizedOn: '2026-11-18', verification: 'not-performed' });
+  expect(releaseGateWaiver('physical-hardware', '1.0.6')).toMatchObject({ version: '1.0.6', authorizedBy: 'user', authorizedOn: '2026-12-07', verification: 'not-performed' });
+  for (const id of ['software-functional', 'pdf-quality', 'operator-bounds']) expect(releaseGateWaiver(id, '1.0.6')).toBeNull();
+  for (const id of ['human-listening-reviews', 'physical-hardware']) expect(releaseGateWaiver(id, '1.0.7')).toBeNull();
+});
+
+it('accepts the v1.0.6 Kokoro parity limitation as failed and unqualified, for v1.0.6 only', () => {
+  const limitationId = 'kokoro-duration-pcm-reference-parity', accepted = releaseAcceptedLimitation(limitationId, '1.0.6');
+  expect(accepted).toMatchObject({ limitationId, version: '1.0.6', status: 'accepted-limitation',
+    verification: 'failed-unqualified', authorizedBy: 'user', authorizedOn: '2026-12-07' });
+  expect(accepted.scope).toContain('Preserve the failed diagnostics and numerical thresholds');
+  expect(accepted.scope).toContain('the release gate checks no GPU operator math for 1.0.6');
+  expect(releaseGateWaiver(limitationId, '1.0.6')).toBeNull();
+  for (const id of ['operator-bounds', 'software-functional', 'pdf-quality']) expect(releaseAcceptedLimitation(id, '1.0.6')).toBeNull();
+  expect(releaseAcceptedLimitation(limitationId, '1.0.7')).toBeNull();
 });
 
 it('stops release verification when the required packaged OmniVoice journeys fail', () => {

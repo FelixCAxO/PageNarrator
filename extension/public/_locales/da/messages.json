@@ -122,14 +122,6 @@
   "ui_34c2939b": {
     "message": "Fjerner baggrundsstøj…"
   },
-  "ui_cd4b50fc": {
-    "message": "Henter model til støjreduktion… $arg1$%",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      }
-    }
-  },
   "ui_db322cc7": {
     "message": "Det rensede klip kan afspilles eller gemmes."
   },
@@ -174,11 +166,11 @@
   "ui_3c91213b": {
     "message": "Valgt til oplæsning."
   },
-  "ui_1113ba39": {
-    "message": "Forbereder stemmeprøven…"
-  },
   "ui_e0513158": {
     "message": "Stemmeprøven er klar."
+  },
+  "ui_1113ba39": {
+    "message": "Forbereder stemmeprøven…"
   },
   "ui_24e89fdd": {
     "message": "Stemmeforvalget er slettet."
@@ -347,6 +339,9 @@
         "content": "$1"
       }
     }
+  },
+  "ui_3e922f09": {
+    "message": "Opret en personlig stemmeforudindstilling i Stemindstillinger."
   },
   "ui_2c9ef2b2": {
     "message": "Læser: $arg1$",
@@ -836,9 +831,6 @@
       }
     }
   },
-  "ui_3e922f09": {
-    "message": "Opret en personlig stemmeforudindstilling i Stemindstillinger."
-  },
   "ui_b7e3509c": {
     "message": "Spring kodestykker over"
   },
@@ -940,8 +932,8 @@
   "ui_ad9033da": {
     "message": "OmniVoice Voice Cloning"
   },
-  "ui_e762d1dd": {
-    "message": "Ti engelske stemmer. Andre sprog skifter til OmniVoice, når det understøttes. Første opsætning: ca. 93 MB til CPU eller 326 MB til GPU. En ekstra stemme kræver ca. 0,5 MB. Din gemte stemme bevares."
+  "ui_19645774": {
+    "message": "Ti engelske stemmer. Andre sprog skifter til OmniVoice, når det understøttes. Første opsætning: ca. 98 MB til CPU eller 331 MB til GPU. En ekstra stemme kræver ca. 0,5 MB. Din gemte stemme bevares."
   },
   "ui_2c04fde6": {
     "message": "Stemmeindstillinger"
@@ -1048,6 +1040,9 @@
   "ui_1688a6f4": {
     "message": "Ordets opacitet"
   },
+  "ui_0ec24245": {
+    "message": "Detaljer"
+  },
   "ui_0583096b": {
     "message": "Transskription"
   },
@@ -1092,9 +1087,6 @@
   },
   "ui_048ca959": {
     "message": "Sådan løser du problemet"
-  },
-  "ui_0ec24245": {
-    "message": "Detaljer"
   },
   "ui_4ff448da": {
     "message": "Fortsæt oplæsning"
@@ -1276,8 +1268,8 @@
   "ui_905bc62f": {
     "message": "Brug det oprindelige klip"
   },
-  "ui_67b9602a": {
-    "message": "Valgfrit. Kører på enheden med WebGPU og henter ca. 493 MB ved første brug."
+  "ui_191c50d2": {
+    "message": "Valgfrit. Reducerer jævn baggrundsstøj på enheden uden download."
   },
   "ui_026775c1": {
     "message": "Navn på forvalg"
@@ -1440,5 +1432,8 @@
   },
   "ui_ce24479d": {
     "message": "Denne PDF kunne ikke åbnes."
+  },
+  "ui_eeaf74e7": {
+    "message": "Denne PDF-fil kræver en engangsdownload af tegndata. Opret forbindelse til internettet, og åbn den igen."
   }
 }

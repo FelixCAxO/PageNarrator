@@ -17,17 +17,17 @@ async function payload(bytes) { const core = await createPdfDocumentCore(bytes, 
 describe('exact known comma-style Times italic substitution', () => {
   it('uses licensed italic source glyphs, explicit PDF widths and an optional known local face', async () => {
     const actual = await payload(data()), command = actual.commands.find(command => command.op === 'text');
-    const cff = parseCffFont(await loadAsset('standard_fonts/FoxitSerifItalic.pfb'));
+    const cff = parseCffFont(await loadAsset('standard_fonts/PageNarratorSerif-Italic.cff'));
     expect(command.glyphs.map(glyph => glyph.renderText)).toEqual(['A', 'B'].map(name => String.fromCodePoint(privateGlyphCode(cff.byName.get(name)))));
     expect(command.glyphs.map(glyph => glyph.systemText)).toEqual(['A', 'B']);
     expect(actual.items[0].str).toBe('AB'); expect(actual.items[0].width).toBeCloseTo(18.88, 9); expect(command.glyphs[1].x).toBeCloseTo(.611, 9);
-    expect(actual.inspection.decodingWarnings).toContainEqual({ filter: 'FontSubstitution', sourceFont: 'TimesNewRoman,Italic', replacement: 'FoxitSerifItalic.pfb' });
+    expect(actual.inspection.decodingWarnings).toContainEqual({ filter: 'FontSubstitution', sourceFont: 'TimesNewRoman,Italic', replacement: 'PageNarratorSerif-Italic.cff' });
     expect(actual.fonts[0].localFaces).toEqual(pdfLocalFontNames('Times-Italic')); expect(actual.fonts[0].requiresLocalFace).toBeUndefined();
   });
   it('keeps ToUnicode replacement text separate from the encoded painted glyph', async () => {
     const actual = await payload(data({ unicode: 'begincmap 1 beginbfchar <41> <0058> endbfchar endcmap' }));
     expect(actual.items[0].str).toBe('XB'); expect(actual.commands.find(command => command.op === 'text').glyphs[0].systemText).toBe('A');
-    const cff = parseCffFont(await loadAsset('standard_fonts/FoxitSerifItalic.pfb'));
+    const cff = parseCffFont(await loadAsset('standard_fonts/PageNarratorSerif-Italic.cff'));
     expect(actual.commands.find(command => command.op === 'text').glyphs[0].renderText).toBe(String.fromCodePoint(privateGlyphCode(cff.byName.get('A'))));
   });
   it.each(['Other,Italic', 'AAAAAA+TimesNewRoman,Italic'])('keeps narration and PDF widths with generic visuals for %s', async name => {
@@ -43,7 +43,7 @@ describe('exact known comma-style Times italic substitution', () => {
     await expect(payload(data({ widths: '/FirstChar 65 /LastChar 65 /Widths [611]' }))).rejects.toMatchObject({ code: 'pdf_unsupported', message: expect.stringContaining('declared PDF width') });
   });
   it('keeps an embedded program authoritative even with this exact alias', async () => {
-    const bytes = await loadAsset('standard_fonts/LiberationSans-Regular.ttf'), actual = await payload(data({ embedded: bytes, angle: '0', flags: 32 }));
+    const bytes = await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf'), actual = await payload(data({ embedded: bytes, angle: '0', flags: 32 }));
     expect(actual.fonts[0].localFaces).toBeUndefined(); expect(actual.inspection.decodingWarnings.some(warning => warning.filter === 'FontSubstitution')).toBe(false);
     expect(actual.commands.find(command => command.op === 'text').glyphs[0].renderText).toBe(String.fromCodePoint(privateGlyphCode(readTrueTypeMetrics(bytes).glyphId(65))));
   });

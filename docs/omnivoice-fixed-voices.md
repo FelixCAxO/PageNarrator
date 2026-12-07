@@ -1,6 +1,6 @@
 # OmniVoice voice cards
 
-The catalog has 831 voices in 32 languages. Each voice uses a fixed reference, so it stays consistent across documents, restarts, and retries.
+The catalog has 617 voices in 32 languages. Each voice uses a fixed reference, so it stays consistent across documents, restarts, and retries.
 
 ## Saved voices
 
@@ -10,7 +10,9 @@ Voice IDs are independent of catalog order. Refreshing a card keeps its register
 
 ## Cards and scores
 
-The cards are generated with OmniVoice and retain its codec tokens directly. Attribution stays in the card metadata and [packaged notices](../extension/public/legal/THIRD_PARTY_NOTICES.txt).
+The cards are generated with OmniVoice and retain its codec tokens directly. A card either comes from a parent reference derived from a CC0 recording, with attribution in the card metadata and [packaged notices](../extension/public/legal/THIRD_PARTY_NOTICES.txt), or is designed from a gender cue with no recording (`source.kind: "generated"`). The card builder rejects recordings under any other license, so attribution and share-alike dataset terms cannot return to the package.
+
+Designed voices come from `build-omnivoice-speakers.mjs` without `--references`, screened by `analyze-omnivoice-reference-bank.py` (DNSMOS speech ≥ 2.5, background ≥ 2, overall ≥ 2.5, Whisper character error ≤ 10%, expected gender style) and chosen for distinct timbre by `replace-omnivoice-licensed-voices.mjs`. A language with no other voices gets ten per type; one thinned by the 1.0.6 retirement keeps at least three.
 
 `tooling/config/omnivoice-voice-scores.json` records similarity and estimated quality for every card, bound to its token hash. The original and new clips use different text. These scores help review voices; they do not replace listening.
 

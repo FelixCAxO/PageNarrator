@@ -1,7 +1,12 @@
 import { readFile } from 'node:fs/promises';
 export const bytes = text => new Uint8Array(Buffer.from(text, 'latin1'));
 export const wasm = await readFile(new URL('../../engines/native/pdf.wasm', import.meta.url));
-export const loadAsset = async name => new Uint8Array(await readFile(new URL(`../../engines/vendor/pdf-data/${name}`, import.meta.url)));
+// Adobe's CMaps and glyph lists are downloaded inputs (tooling/scripts/fetch-adobe-pdf-data.mjs), not repository files.
+const adobeData = /^\.\.\/pdf-(?:cmaps|glyphs)\/([A-Za-z0-9._-]+)$/;
+export const loadAsset = async name => {
+  const adobe = adobeData.exec(name);
+  return new Uint8Array(await readFile(new URL(adobe ? `../../.cache/adobe-pdf/${adobe[1]}` : `../../engines/vendor/pdf-data/${name}`, import.meta.url)));
+};
 export const options = { wasm, loadAsset, useWorker: false };
 export function pdf(objects, trailer = '/Root 1 0 R') {
   let output = '%PDF-1.7\n'; const offsets = [0];

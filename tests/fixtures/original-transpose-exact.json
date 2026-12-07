@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "baselineSha256": "e3503ab6131f842091ee726dcbc58822872ce564139528efeac1e4ed160b033d",
+  "inputDefinition": "Original deterministic Math.sin/cos controls in original-speech-transpose.test.js; outputs are validation-only SHA-256 digests.",
+  "cases": [
+    {
+      "config": [
+        1,
+        2,
+        2,
+        1,
+        3,
+        1,
+        1,
+        false
+      ],
+      "shape": [
+        1,
+        2,
+        2
+      ],
+      "sha256": "24a5616ef50407e1444ce4f44cb32f627f0376e14a7e9cf502be08ab9d27697a"
+    },
+    {
+      "config": [
+        2,
+        2,
+        3,
+        2,
+        9,
+        2,
+        2,
+        true
+      ],
+      "shape": [
+        2,
+        6,
+        18
+      ],
+      "sha256": "79934133fd3d6285fb09ab8f6d4618fc410e408d2b68c557a6610d78f2848cd7"
+    },
+    {
+      "config": [
+        1,
+        7,
+        8,
+        2,
+        35,
+        3,
+        1,
+        true
+      ],
+      "shape": [
+        1,
+        16,
+        102
+      ],
+      "sha256": "df9fc15072706ca0e6ee7e3f3458ebcc83f3477982658cb948b4546edb813588"
+    },
+    {
+      "config": [
+        1,
+        129,
+        3,
+        1,
+        7,
+        2,
+        1,
+        true
+      ],
+      "shape": [
+        1,
+        3,
+        12
+      ],
+      "sha256": "62517677b481a2a5505c63f58fa9ead9908d460ee01c9eb2bc0a7cd0e4a4fe63"
+    },
+    {
+      "config": [
+        1,
+        257,
+        2,
+        1,
+        33,
+        2,
+        2,
+        false
+      ],
+      "shape": [
+        1,
+        2,
+        66
+      ],
+      "sha256": "ad0ff1d40000f49c693c4900ee59ae41fba8866639e710408c1b16bad56725aa"
+    },
+    {
+      "config": [
+        1,
+        3,
+        5,
+        1,
+        65,
+        4,
+        1,
+        false
+      ],
+      "shape": [
+        1,
+        5,
+        256
+      ],
+      "sha256": "757a85cba117efb703bc7cfeb035886f12090aa18cc9fcafa5326466b96345e2"
+    }
+  ]
+}

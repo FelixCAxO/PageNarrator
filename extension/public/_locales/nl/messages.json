@@ -122,14 +122,6 @@
   "ui_34c2939b": {
     "message": "Achtergrondgeluid verwijderen…"
   },
-  "ui_cd4b50fc": {
-    "message": "Model voor ruisonderdrukking downloaden… $arg1$%",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      }
-    }
-  },
   "ui_db322cc7": {
     "message": "Je kunt het opgeschoonde fragment afspelen of opslaan."
   },
@@ -174,11 +166,11 @@
   "ui_3c91213b": {
     "message": "Geselecteerd voor voorlezen."
   },
-  "ui_1113ba39": {
-    "message": "Stemvoorbeeld voorbereiden…"
-  },
   "ui_e0513158": {
     "message": "Het stemvoorbeeld is klaar."
+  },
+  "ui_1113ba39": {
+    "message": "Stemvoorbeeld voorbereiden…"
   },
   "ui_24e89fdd": {
     "message": "Stemvoorinstelling verwijderd."
@@ -347,6 +339,9 @@
         "content": "$1"
       }
     }
+  },
+  "ui_3e922f09": {
+    "message": "Maak een persoonlijke stemvoorinstelling in Voice-instellingen."
   },
   "ui_2c9ef2b2": {
     "message": "Voorlezen: $arg1$",
@@ -836,9 +831,6 @@
       }
     }
   },
-  "ui_3e922f09": {
-    "message": "Maak een persoonlijke stemvoorinstelling in Voice-instellingen."
-  },
   "ui_b7e3509c": {
     "message": "Codefragmenten overslaan"
   },
@@ -940,8 +932,8 @@
   "ui_ad9033da": {
     "message": "OmniVoice Voice Cloning"
   },
-  "ui_e762d1dd": {
-    "message": "Tien Engelse stemmen. Andere talen schakelen over naar OmniVoice als dit wordt ondersteund. Eerste installatie: ongeveer 93 MB op CPU of 326 MB op GPU. Een extra stem vereist ongeveer 0,5 MB. Je opgeslagen stem blijft behouden."
+  "ui_19645774": {
+    "message": "Tien Engelse stemmen. Andere talen schakelen over naar OmniVoice als dit wordt ondersteund. Eerste installatie: ongeveer 98 MB op CPU of 331 MB op GPU. Een extra stem vereist ongeveer 0,5 MB. Je opgeslagen stem blijft behouden."
   },
   "ui_2c04fde6": {
     "message": "Steminstellingen"
@@ -1048,6 +1040,9 @@
   "ui_1688a6f4": {
     "message": "Dekking van woord"
   },
+  "ui_0ec24245": {
+    "message": "Details"
+  },
   "ui_0583096b": {
     "message": "Transcript"
   },
@@ -1092,9 +1087,6 @@
   },
   "ui_048ca959": {
     "message": "Stappen om het op te lossen"
-  },
-  "ui_0ec24245": {
-    "message": "Details"
   },
   "ui_4ff448da": {
     "message": "Voorlezen hervatten"
@@ -1276,8 +1268,8 @@
   "ui_905bc62f": {
     "message": "Origineel fragment gebruiken"
   },
-  "ui_67b9602a": {
-    "message": "Optioneel. Werkt op dit apparaat met WebGPU en downloadt bij het eerste gebruik ongeveer 493 MB."
+  "ui_191c50d2": {
+    "message": "Optioneel. Vermindert constante achtergrondruis op dit apparaat, zonder download."
   },
   "ui_026775c1": {
     "message": "Naam van de voorinstelling"
@@ -1440,5 +1432,8 @@
   },
   "ui_ce24479d": {
     "message": "Deze PDF kon niet worden geopend."
+  },
+  "ui_eeaf74e7": {
+    "message": "Deze PDF heeft een eenmalige download van tekengegevens nodig. Maak verbinding met internet en open hem opnieuw."
   }
 }

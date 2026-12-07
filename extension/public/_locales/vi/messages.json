@@ -122,14 +122,6 @@
   "ui_34c2939b": {
     "message": "Đang khử tiếng ồn nền…"
   },
-  "ui_cd4b50fc": {
-    "message": "Đang tải mô hình khử ồn… $arg1$%",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      }
-    }
-  },
   "ui_db322cc7": {
     "message": "Bạn có thể nghe hoặc lưu đoạn đã khử ồn."
   },
@@ -174,11 +166,11 @@
   "ui_3c91213b": {
     "message": "Đã chọn để đọc thành tiếng."
   },
-  "ui_1113ba39": {
-    "message": "Đang chuẩn bị mẫu nghe thử…"
-  },
   "ui_e0513158": {
     "message": "Đã có mẫu nghe thử."
+  },
+  "ui_1113ba39": {
+    "message": "Đang chuẩn bị mẫu nghe thử…"
   },
   "ui_24e89fdd": {
     "message": "Đã xóa cấu hình giọng nói."
@@ -347,6 +339,9 @@
         "content": "$1"
       }
     }
+  },
+  "ui_3e922f09": {
+    "message": "Tạo một cài đặt trước giọng nói cá nhân trong cài đặt giọng nói."
   },
   "ui_2c9ef2b2": {
     "message": "Đang đọc: $arg1$",
@@ -836,9 +831,6 @@
       }
     }
   },
-  "ui_3e922f09": {
-    "message": "Tạo một cài đặt trước giọng nói cá nhân trong cài đặt giọng nói."
-  },
   "ui_b7e3509c": {
     "message": "Bỏ qua đoạn mã"
   },
@@ -940,8 +932,8 @@
   "ui_ad9033da": {
     "message": "OmniVoice Voice Cloning"
   },
-  "ui_e762d1dd": {
-    "message": "Mười giọng tiếng Anh. Các ngôn ngữ khác chuyển sang OmniVoice nếu được hỗ trợ. Thiết lập lần đầu cần khoảng 93 MB cho CPU hoặc 326 MB cho GPU. Thêm một giọng cần khoảng 0,5 MB. Lựa chọn giọng đã lưu được giữ nguyên."
+  "ui_19645774": {
+    "message": "Mười giọng tiếng Anh. Các ngôn ngữ khác chuyển sang OmniVoice nếu được hỗ trợ. Thiết lập lần đầu cần khoảng 98 MB cho CPU hoặc 331 MB cho GPU. Thêm một giọng cần khoảng 0,5 MB. Lựa chọn giọng đã lưu được giữ nguyên."
   },
   "ui_2c04fde6": {
     "message": "Cài đặt giọng đọc"
@@ -1048,6 +1040,9 @@
   "ui_1688a6f4": {
     "message": "Độ mờ của từ"
   },
+  "ui_0ec24245": {
+    "message": "Chi tiết"
+  },
   "ui_0583096b": {
     "message": "Bản chép lời"
   },
@@ -1092,9 +1087,6 @@
   },
   "ui_048ca959": {
     "message": "Các bước khắc phục"
-  },
-  "ui_0ec24245": {
-    "message": "Chi tiết"
   },
   "ui_4ff448da": {
     "message": "Tiếp tục đọc"
@@ -1276,8 +1268,8 @@
   "ui_905bc62f": {
     "message": "Dùng đoạn ghi âm gốc"
   },
-  "ui_67b9602a": {
-    "message": "Tùy chọn. Chạy trên thiết bị này bằng WebGPU và tải khoảng 493 MB ở lần đầu sử dụng."
+  "ui_191c50d2": {
+    "message": "Tùy chọn. Giảm tiếng ồn nền đều đặn ngay trên thiết bị này, không cần tải xuống."
   },
   "ui_026775c1": {
     "message": "Tên cấu hình"
@@ -1440,5 +1432,8 @@
   },
   "ui_ce24479d": {
     "message": "Không mở được PDF này."
+  },
+  "ui_eeaf74e7": {
+    "message": "PDF này cần tải xuống dữ liệu ký tự một lần. Kết nối Internet và mở lại."
   }
 }

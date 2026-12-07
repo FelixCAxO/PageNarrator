@@ -1,0 +1,1676 @@
+{
+  "spans": "artifacts/omnivoice-duration/spans.jsonl (measured locally; not committed)",
+  "clips": 24640,
+  "training": 11916,
+  "heldOut": 12724,
+  "pairs": 11515,
+  "loss": 2.800258,
+  "weights": {
+    "intercept": 0.8231,
+    "Arabic": 0.0981,
+    "space": 0.0598,
+    "pause": 0.1363,
+    "mark": 0.002,
+    "quiet": 0.26,
+    "Cyrillic": 0.06,
+    "Latin": 0.0574,
+    "Greek": 0.0611,
+    "Hebrew": 0.0624,
+    "Devanagari": 0.1265,
+    "Hiragana": 0.0928,
+    "Han": 0.2213,
+    "Katakana": 0.1064,
+    "Hangul": 0.1309,
+    "Thai": 0.0975,
+    "digit": 0.2698
+  },
+  "candidate": {
+    "reference.all": {
+      "pairs": 11515,
+      "mean": 0.1926,
+      "median": 0.1413,
+      "bias": 0.0052
+    },
+    "reference.sameSpeakerSentences": {
+      "pairs": 4669,
+      "mean": 0.2013,
+      "median": 0.1521,
+      "bias": 0.0156
+    },
+    "reference.sameSpeakerSegments": {
+      "pairs": 4906,
+      "mean": 0.157,
+      "median": 0.115,
+      "bias": -0.0007
+    },
+    "reference.crossSpeaker": {
+      "pairs": 1940,
+      "mean": 0.262,
+      "median": 0.2177,
+      "bias": -0.0048
+    },
+    "reference.shortTarget": {
+      "pairs": 1016,
+      "mean": 0.3013,
+      "median": 0.2342,
+      "bias": 0.2221
+    },
+    "reference.digits": {
+      "pairs": 306,
+      "mean": 0.1382,
+      "median": 0.0985,
+      "bias": -0.0467
+    },
+    "reference.punctuationHeavy": {
+      "pairs": 1764,
+      "mean": 0.159,
+      "median": 0.1152,
+      "bias": -0.0498
+    },
+    "reference.sentences0to1.5s": {
+      "pairs": 366,
+      "mean": 0.3212,
+      "median": 0.2647,
+      "bias": 0.2688
+    },
+    "reference.sentences1.5to2.5s": {
+      "pairs": 1004,
+      "mean": 0.2023,
+      "median": 0.1586,
+      "bias": 0.0663
+    },
+    "reference.sentences2.5to4s": {
+      "pairs": 1630,
+      "mean": 0.1917,
+      "median": 0.149,
+      "bias": -0.0148
+    },
+    "reference.sentences4to6s": {
+      "pairs": 1220,
+      "mean": 0.1869,
+      "median": 0.1382,
+      "bias": -0.0332
+    },
+    "reference.sentences6toInfinitys": {
+      "pairs": 449,
+      "mean": 0.175,
+      "median": 0.1328,
+      "bias": -0.0611
+    },
+    "cardLike.0to1.5s": {
+      "pairs": 429,
+      "mean": 0.3496,
+      "median": 0.3209,
+      "bias": 0.3282
+    },
+    "cardLike.1.5to2.5s": {
+      "pairs": 1196,
+      "mean": 0.1991,
+      "median": 0.1603,
+      "bias": 0.1007
+    },
+    "cardLike.2.5to4s": {
+      "pairs": 1701,
+      "mean": 0.1766,
+      "median": 0.1405,
+      "bias": -0.0116
+    },
+    "cardLike.4toInfinitys": {
+      "pairs": 1343,
+      "mean": 0.1763,
+      "median": 0.1272,
+      "bias": -0.0896
+    },
+    "reference.cv17/arb": {
+      "pairs": 77,
+      "mean": 0.2603,
+      "median": 0.2273,
+      "bias": -0.0008
+    },
+    "reference.cv17/bg": {
+      "pairs": 54,
+      "mean": 0.2402,
+      "median": 0.1989,
+      "bias": -0.014
+    },
+    "reference.cv17/cs": {
+      "pairs": 68,
+      "mean": 0.1957,
+      "median": 0.1719,
+      "bias": -0.0002
+    },
+    "reference.cv17/da": {
+      "pairs": 49,
+      "mean": 0.3161,
+      "median": 0.2628,
+      "bias": -0.0054
+    },
+    "reference.cv17/de": {
+      "pairs": 81,
+      "mean": 0.2656,
+      "median": 0.221,
+      "bias": -0.0066
+    },
+    "reference.cv17/el": {
+      "pairs": 60,
+      "mean": 0.3192,
+      "median": 0.282,
+      "bias": -0.0051
+    },
+    "reference.cv17/es": {
+      "pairs": 73,
+      "mean": 0.3166,
+      "median": 0.2719,
+      "bias": -0.002
+    },
+    "reference.cv17/fi": {
+      "pairs": 58,
+      "mean": 0.241,
+      "median": 0.2437,
+      "bias": -0.0061
+    },
+    "reference.cv17/fr": {
+      "pairs": 74,
+      "mean": 0.2991,
+      "median": 0.235,
+      "bias": -0.0054
+    },
+    "reference.cv17/he": {
+      "pairs": 5,
+      "mean": 0.3162,
+      "median": 0.3125,
+      "bias": 0.058
+    },
+    "reference.cv17/hi": {
+      "pairs": 64,
+      "mean": 0.2557,
+      "median": 0.2417,
+      "bias": -0.006
+    },
+    "reference.cv17/hu": {
+      "pairs": 84,
+      "mean": 0.1929,
+      "median": 0.1162,
+      "bias": -0.0044
+    },
+    "reference.cv17/id": {
+      "pairs": 67,
+      "mean": 0.2935,
+      "median": 0.219,
+      "bias": 0.0023
+    },
+    "reference.cv17/it": {
+      "pairs": 91,
+      "mean": 0.2563,
+      "median": 0.1917,
+      "bias": -0.0018
+    },
+    "reference.cv17/ja": {
+      "pairs": 65,
+      "mean": 0.2864,
+      "median": 0.2231,
+      "bias": -0.0066
+    },
+    "reference.cv17/ko": {
+      "pairs": 27,
+      "mean": 0.249,
+      "median": 0.2495,
+      "bias": -0.0222
+    },
+    "reference.cv17/nl": {
+      "pairs": 74,
+      "mean": 0.2463,
+      "median": 0.1928,
+      "bias": -0.0085
+    },
+    "reference.cv17/pl": {
+      "pairs": 77,
+      "mean": 0.2279,
+      "median": 0.1752,
+      "bias": -0.0096
+    },
+    "reference.cv17/pt": {
+      "pairs": 63,
+      "mean": 0.2697,
+      "median": 0.2502,
+      "bias": -0.0011
+    },
+    "reference.cv17/ro": {
+      "pairs": 70,
+      "mean": 0.2328,
+      "median": 0.1906,
+      "bias": -0.0142
+    },
+    "reference.cv17/ru": {
+      "pairs": 79,
+      "mean": 0.2504,
+      "median": 0.1894,
+      "bias": -0.0041
+    },
+    "reference.cv17/th": {
+      "pairs": 84,
+      "mean": 0.2695,
+      "median": 0.2505,
+      "bias": -0.0088
+    },
+    "reference.cv17/tr": {
+      "pairs": 77,
+      "mean": 0.252,
+      "median": 0.1745,
+      "bias": -0.0138
+    },
+    "reference.cv17/uk": {
+      "pairs": 92,
+      "mean": 0.2561,
+      "median": 0.2007,
+      "bias": -0.0017
+    },
+    "reference.cv17/vi": {
+      "pairs": 49,
+      "mean": 0.3261,
+      "median": 0.3119,
+      "bias": -0.0033
+    },
+    "reference.cv17/yue": {
+      "pairs": 160,
+      "mean": 0.2542,
+      "median": 0.2155,
+      "bias": -0.005
+    },
+    "reference.cv17/zh": {
+      "pairs": 83,
+      "mean": 0.3045,
+      "median": 0.2574,
+      "bias": 0.0051
+    },
+    "reference.nst-no/no": {
+      "pairs": 29,
+      "mean": 0.237,
+      "median": 0.1677,
+      "bias": 0.0056
+    },
+    "reference.nst-da/da": {
+      "pairs": 6,
+      "mean": 0.1334,
+      "median": 0.1534,
+      "bias": 0.0247
+    },
+    "reference.voxpopuli/cs": {
+      "pairs": 1447,
+      "mean": 0.1653,
+      "median": 0.1158,
+      "bias": 0
+    },
+    "reference.voxpopuli/hu": {
+      "pairs": 1116,
+      "mean": 0.1638,
+      "median": 0.1195,
+      "bias": -0.0016
+    },
+    "reference.voxpopuli/fi": {
+      "pairs": 521,
+      "mean": 0.1818,
+      "median": 0.1344,
+      "bias": 0.0023
+    },
+    "reference.voxpopuli/ro": {
+      "pairs": 1166,
+      "mean": 0.1386,
+      "median": 0.1002,
+      "bias": -0.001
+    },
+    "reference.voxpopuli/sk": {
+      "pairs": 656,
+      "mean": 0.14,
+      "median": 0.1121,
+      "bias": -0.0027
+    },
+    "reference.cv17-speakers/arb": {
+      "pairs": 224,
+      "mean": 0.2303,
+      "median": 0.2028,
+      "bias": 0.0392
+    },
+    "reference.cv17-speakers/fr": {
+      "pairs": 149,
+      "mean": 0.1752,
+      "median": 0.1298,
+      "bias": 0.0195
+    },
+    "reference.cv17-speakers/bg": {
+      "pairs": 220,
+      "mean": 0.1527,
+      "median": 0.1245,
+      "bias": 0.018
+    },
+    "reference.cv17-speakers/cs": {
+      "pairs": 199,
+      "mean": 0.191,
+      "median": 0.1556,
+      "bias": 0.0061
+    },
+    "reference.cv17-speakers/vi": {
+      "pairs": 177,
+      "mean": 0.2222,
+      "median": 0.1671,
+      "bias": 0.0138
+    },
+    "reference.cv17-speakers/ru": {
+      "pairs": 176,
+      "mean": 0.1878,
+      "median": 0.1464,
+      "bias": 0.0125
+    },
+    "reference.cv17-speakers/da": {
+      "pairs": 195,
+      "mean": 0.2274,
+      "median": 0.1871,
+      "bias": -0.018
+    },
+    "reference.cv17-speakers/pt": {
+      "pairs": 177,
+      "mean": 0.2252,
+      "median": 0.1663,
+      "bias": 0.0258
+    },
+    "reference.cv17-speakers/de": {
+      "pairs": 149,
+      "mean": 0.1329,
+      "median": 0.0935,
+      "bias": 0.0286
+    },
+    "reference.cv17-speakers/el": {
+      "pairs": 173,
+      "mean": 0.2118,
+      "median": 0.1431,
+      "bias": 0.0418
+    },
+    "reference.cv17-speakers/es": {
+      "pairs": 148,
+      "mean": 0.1767,
+      "median": 0.117,
+      "bias": 0.0449
+    },
+    "reference.cv17-speakers/fi": {
+      "pairs": 195,
+      "mean": 0.1644,
+      "median": 0.1407,
+      "bias": -0.001
+    },
+    "reference.cv17-speakers/he": {
+      "pairs": 10,
+      "mean": 0.1309,
+      "median": 0.1471,
+      "bias": 0.0114
+    },
+    "reference.cv17-speakers/hi": {
+      "pairs": 174,
+      "mean": 0.2165,
+      "median": 0.1387,
+      "bias": 0.0029
+    },
+    "reference.cv17-speakers/hu": {
+      "pairs": 169,
+      "mean": 0.1612,
+      "median": 0.1316,
+      "bias": 0.0067
+    },
+    "reference.cv17-speakers/id": {
+      "pairs": 151,
+      "mean": 0.2435,
+      "median": 0.1809,
+      "bias": 0.0235
+    },
+    "reference.cv17-speakers/is": {
+      "pairs": 3,
+      "mean": 0.131,
+      "median": 0.1169,
+      "bias": 0.0531
+    },
+    "reference.cv17-speakers/it": {
+      "pairs": 167,
+      "mean": 0.1757,
+      "median": 0.1309,
+      "bias": 0.0228
+    },
+    "reference.cv17-speakers/ja": {
+      "pairs": 211,
+      "mean": 0.2344,
+      "median": 0.1424,
+      "bias": 0.0324
+    },
+    "reference.cv17-speakers/pl": {
+      "pairs": 162,
+      "mean": 0.2329,
+      "median": 0.1936,
+      "bias": 0.0167
+    },
+    "reference.cv17-speakers/yue": {
+      "pairs": 376,
+      "mean": 0.241,
+      "median": 0.1857,
+      "bias": -0.0066
+    },
+    "reference.cv17-speakers/ko": {
+      "pairs": 100,
+      "mean": 0.1623,
+      "median": 0.1465,
+      "bias": 0.0219
+    },
+    "reference.cv17-speakers/nl": {
+      "pairs": 205,
+      "mean": 0.1753,
+      "median": 0.1426,
+      "bias": 0.016
+    },
+    "reference.cv17-speakers/ro": {
+      "pairs": 150,
+      "mean": 0.1426,
+      "median": 0.103,
+      "bias": 0.0072
+    },
+    "reference.cv17-speakers/uk": {
+      "pairs": 144,
+      "mean": 0.2118,
+      "median": 0.1502,
+      "bias": 0.0085
+    },
+    "reference.cv17-speakers/th": {
+      "pairs": 151,
+      "mean": 0.2203,
+      "median": 0.1749,
+      "bias": 0.0225
+    },
+    "reference.cv17-speakers/tr": {
+      "pairs": 144,
+      "mean": 0.2369,
+      "median": 0.1858,
+      "bias": 0.0275
+    },
+    "reference.cv17-speakers/zh": {
+      "pairs": 170,
+      "mean": 0.2184,
+      "median": 0.1792,
+      "bias": 0.0057
+    },
+    "absolute.all": {
+      "pairs": 7706,
+      "mean": 0.2138,
+      "median": 0.1749,
+      "bias": 0.0321
+    },
+    "absolute.cv17/arb": {
+      "pairs": 78,
+      "mean": 0.2002,
+      "median": 0.1599,
+      "bias": 0.0584
+    },
+    "absolute.cv17/bg": {
+      "pairs": 55,
+      "mean": 0.1865,
+      "median": 0.1478,
+      "bias": -0.0158
+    },
+    "absolute.cv17/cs": {
+      "pairs": 69,
+      "mean": 0.1475,
+      "median": 0.1011,
+      "bias": -0.0537
+    },
+    "absolute.cv17/da": {
+      "pairs": 50,
+      "mean": 0.2212,
+      "median": 0.1769,
+      "bias": 0.0622
+    },
+    "absolute.cv17/de": {
+      "pairs": 82,
+      "mean": 0.1993,
+      "median": 0.1355,
+      "bias": -0.0719
+    },
+    "absolute.cv17/el": {
+      "pairs": 61,
+      "mean": 0.2381,
+      "median": 0.1972,
+      "bias": -0.0123
+    },
+    "absolute.cv17/es": {
+      "pairs": 74,
+      "mean": 0.2167,
+      "median": 0.1721,
+      "bias": -0.0764
+    },
+    "absolute.cv17/fi": {
+      "pairs": 59,
+      "mean": 0.1787,
+      "median": 0.1464,
+      "bias": 0.0068
+    },
+    "absolute.cv17/fr": {
+      "pairs": 75,
+      "mean": 0.2124,
+      "median": 0.1935,
+      "bias": -0.0017
+    },
+    "absolute.cv17/he": {
+      "pairs": 6,
+      "mean": 0.274,
+      "median": 0.2725,
+      "bias": -0.2382
+    },
+    "absolute.cv17/hi": {
+      "pairs": 65,
+      "mean": 0.1827,
+      "median": 0.1467,
+      "bias": -0.0229
+    },
+    "absolute.cv17/hu": {
+      "pairs": 85,
+      "mean": 0.1502,
+      "median": 0.1222,
+      "bias": -0.0364
+    },
+    "absolute.cv17/id": {
+      "pairs": 68,
+      "mean": 0.2241,
+      "median": 0.174,
+      "bias": 0.012
+    },
+    "absolute.cv17/is": {
+      "pairs": 1,
+      "mean": 0.4736,
+      "median": 0.4736,
+      "bias": -0.4736
+    },
+    "absolute.cv17/it": {
+      "pairs": 92,
+      "mean": 0.2064,
+      "median": 0.1836,
+      "bias": -0.07
+    },
+    "absolute.cv17/ja": {
+      "pairs": 66,
+      "mean": 0.1889,
+      "median": 0.1456,
+      "bias": -0.0122
+    },
+    "absolute.cv17/ko": {
+      "pairs": 28,
+      "mean": 0.1757,
+      "median": 0.1603,
+      "bias": -0.0937
+    },
+    "absolute.cv17/nl": {
+      "pairs": 75,
+      "mean": 0.1907,
+      "median": 0.1605,
+      "bias": 0.0753
+    },
+    "absolute.cv17/pl": {
+      "pairs": 78,
+      "mean": 0.1625,
+      "median": 0.1335,
+      "bias": -0.0198
+    },
+    "absolute.cv17/pt": {
+      "pairs": 64,
+      "mean": 0.2156,
+      "median": 0.2138,
+      "bias": -0.0272
+    },
+    "absolute.cv17/ro": {
+      "pairs": 71,
+      "mean": 0.184,
+      "median": 0.1719,
+      "bias": 0.0781
+    },
+    "absolute.cv17/ru": {
+      "pairs": 80,
+      "mean": 0.1784,
+      "median": 0.1502,
+      "bias": 0.0145
+    },
+    "absolute.cv17/th": {
+      "pairs": 85,
+      "mean": 0.1976,
+      "median": 0.1688,
+      "bias": 0.0104
+    },
+    "absolute.cv17/tr": {
+      "pairs": 78,
+      "mean": 0.2055,
+      "median": 0.1675,
+      "bias": 0.0586
+    },
+    "absolute.cv17/uk": {
+      "pairs": 93,
+      "mean": 0.18,
+      "median": 0.1289,
+      "bias": -0.0328
+    },
+    "absolute.cv17/vi": {
+      "pairs": 50,
+      "mean": 0.2389,
+      "median": 0.2061,
+      "bias": -0.0479
+    },
+    "absolute.cv17/yue": {
+      "pairs": 161,
+      "mean": 0.192,
+      "median": 0.1561,
+      "bias": 0.0256
+    },
+    "absolute.cv17/zh": {
+      "pairs": 84,
+      "mean": 0.209,
+      "median": 0.1777,
+      "bias": -0.0584
+    },
+    "absolute.nst-no/no": {
+      "pairs": 30,
+      "mean": 0.1718,
+      "median": 0.0979,
+      "bias": 0.1138
+    },
+    "absolute.nst-da/da": {
+      "pairs": 7,
+      "mean": 0.3596,
+      "median": 0.3551,
+      "bias": 0.3596
+    },
+    "absolute.cv17-speakers/arb": {
+      "pairs": 273,
+      "mean": 0.2291,
+      "median": 0.2028,
+      "bias": 0.0393
+    },
+    "absolute.cv17-speakers/bg": {
+      "pairs": 269,
+      "mean": 0.1552,
+      "median": 0.126,
+      "bias": 0.0104
+    },
+    "absolute.cv17-speakers/cs": {
+      "pairs": 240,
+      "mean": 0.2124,
+      "median": 0.1873,
+      "bias": 0.0532
+    },
+    "absolute.cv17-speakers/da": {
+      "pairs": 236,
+      "mean": 0.2646,
+      "median": 0.2316,
+      "bias": 0.1988
+    },
+    "absolute.cv17-speakers/de": {
+      "pairs": 189,
+      "mean": 0.2012,
+      "median": 0.1784,
+      "bias": -0.0012
+    },
+    "absolute.cv17-speakers/el": {
+      "pairs": 210,
+      "mean": 0.2405,
+      "median": 0.2113,
+      "bias": 0.0646
+    },
+    "absolute.cv17-speakers/es": {
+      "pairs": 188,
+      "mean": 0.235,
+      "median": 0.1903,
+      "bias": -0.1117
+    },
+    "absolute.cv17-speakers/fi": {
+      "pairs": 236,
+      "mean": 0.1946,
+      "median": 0.1695,
+      "bias": 0.0319
+    },
+    "absolute.cv17-speakers/fr": {
+      "pairs": 189,
+      "mean": 0.2154,
+      "median": 0.178,
+      "bias": -0.0339
+    },
+    "absolute.cv17-speakers/he": {
+      "pairs": 12,
+      "mean": 0.0762,
+      "median": 0.09,
+      "bias": -0.0135
+    },
+    "absolute.cv17-speakers/hi": {
+      "pairs": 212,
+      "mean": 0.224,
+      "median": 0.2016,
+      "bias": 0.1073
+    },
+    "absolute.cv17-speakers/hu": {
+      "pairs": 206,
+      "mean": 0.1551,
+      "median": 0.1264,
+      "bias": -0.0251
+    },
+    "absolute.cv17-speakers/id": {
+      "pairs": 185,
+      "mean": 0.2707,
+      "median": 0.2258,
+      "bias": 0.025
+    },
+    "absolute.cv17-speakers/is": {
+      "pairs": 4,
+      "mean": 0.342,
+      "median": 0.3339,
+      "bias": -0.342
+    },
+    "absolute.cv17-speakers/it": {
+      "pairs": 210,
+      "mean": 0.1942,
+      "median": 0.1547,
+      "bias": -0.1051
+    },
+    "absolute.cv17-speakers/ja": {
+      "pairs": 257,
+      "mean": 0.2287,
+      "median": 0.1689,
+      "bias": 0.0812
+    },
+    "absolute.cv17-speakers/ko": {
+      "pairs": 121,
+      "mean": 0.1747,
+      "median": 0.1335,
+      "bias": 0.0483
+    },
+    "absolute.cv17-speakers/nl": {
+      "pairs": 250,
+      "mean": 0.2509,
+      "median": 0.2286,
+      "bias": 0.1853
+    },
+    "absolute.cv17-speakers/pl": {
+      "pairs": 202,
+      "mean": 0.238,
+      "median": 0.1823,
+      "bias": -0.0108
+    },
+    "absolute.cv17-speakers/pt": {
+      "pairs": 220,
+      "mean": 0.2588,
+      "median": 0.2231,
+      "bias": 0.0183
+    },
+    "absolute.cv17-speakers/ro": {
+      "pairs": 182,
+      "mean": 0.1822,
+      "median": 0.1485,
+      "bias": 0.1493
+    },
+    "absolute.cv17-speakers/ru": {
+      "pairs": 217,
+      "mean": 0.186,
+      "median": 0.1415,
+      "bias": 0.0585
+    },
+    "absolute.cv17-speakers/th": {
+      "pairs": 191,
+      "mean": 0.2164,
+      "median": 0.1784,
+      "bias": 0.0353
+    },
+    "absolute.cv17-speakers/tr": {
+      "pairs": 178,
+      "mean": 0.2634,
+      "median": 0.226,
+      "bias": 0.0848
+    },
+    "absolute.cv17-speakers/uk": {
+      "pairs": 175,
+      "mean": 0.1899,
+      "median": 0.1516,
+      "bias": 0.0714
+    },
+    "absolute.cv17-speakers/vi": {
+      "pairs": 216,
+      "mean": 0.2523,
+      "median": 0.2308,
+      "bias": 0.0768
+    },
+    "absolute.cv17-speakers/yue": {
+      "pairs": 457,
+      "mean": 0.2409,
+      "median": 0.1953,
+      "bias": 0.0474
+    },
+    "absolute.cv17-speakers/zh": {
+      "pairs": 211,
+      "mean": 0.2179,
+      "median": 0.1876,
+      "bias": 0.0229
+    }
+  },
+  "baseline": {
+    "commit": "d050d14",
+    "reference.all": {
+      "pairs": 11515,
+      "mean": 0.1944,
+      "median": 0.1377,
+      "bias": 0.0317
+    },
+    "reference.sameSpeakerSentences": {
+      "pairs": 4669,
+      "mean": 0.2239,
+      "median": 0.1662,
+      "bias": 0.0694
+    },
+    "reference.sameSpeakerSegments": {
+      "pairs": 4906,
+      "mean": 0.1327,
+      "median": 0.0986,
+      "bias": 0.0035
+    },
+    "reference.crossSpeaker": {
+      "pairs": 1940,
+      "mean": 0.2792,
+      "median": 0.2252,
+      "bias": 0.0122
+    },
+    "reference.shortTarget": {
+      "pairs": 1016,
+      "mean": 0.2935,
+      "median": 0.2283,
+      "bias": 0.2727
+    },
+    "reference.digits": {
+      "pairs": 306,
+      "mean": 0.1218,
+      "median": 0.0953,
+      "bias": -0.0325
+    },
+    "reference.punctuationHeavy": {
+      "pairs": 1764,
+      "mean": 0.1433,
+      "median": 0.1059,
+      "bias": -0.0255
+    },
+    "reference.sentences0to1.5s": {
+      "pairs": 366,
+      "mean": 0.4046,
+      "median": 0.3436,
+      "bias": 0.4043
+    },
+    "reference.sentences1.5to2.5s": {
+      "pairs": 1004,
+      "mean": 0.1817,
+      "median": 0.1356,
+      "bias": 0.0842
+    },
+    "reference.sentences2.5to4s": {
+      "pairs": 1630,
+      "mean": 0.2195,
+      "median": 0.1635,
+      "bias": 0.0153
+    },
+    "reference.sentences4to6s": {
+      "pairs": 1220,
+      "mean": 0.2184,
+      "median": 0.156,
+      "bias": 0.043
+    },
+    "reference.sentences6toInfinitys": {
+      "pairs": 449,
+      "mean": 0.202,
+      "median": 0.1517,
+      "bias": 0.032
+    },
+    "cardLike.0to1.5s": {
+      "pairs": 429,
+      "mean": 0.3656,
+      "median": 0.3185,
+      "bias": 0.3637
+    },
+    "cardLike.1.5to2.5s": {
+      "pairs": 1196,
+      "mean": 0.1457,
+      "median": 0.1206,
+      "bias": 0.0135
+    },
+    "cardLike.2.5to4s": {
+      "pairs": 1701,
+      "mean": 0.2061,
+      "median": 0.1637,
+      "bias": -0.1048
+    },
+    "cardLike.4toInfinitys": {
+      "pairs": 1343,
+      "mean": 0.2127,
+      "median": 0.1525,
+      "bias": -0.1451
+    },
+    "reference.cv17/arb": {
+      "pairs": 77,
+      "mean": 0.273,
+      "median": 0.2205,
+      "bias": 0.0211
+    },
+    "reference.cv17/bg": {
+      "pairs": 54,
+      "mean": 0.2269,
+      "median": 0.1646,
+      "bias": -0.01
+    },
+    "reference.cv17/cs": {
+      "pairs": 68,
+      "mean": 0.2206,
+      "median": 0.1923,
+      "bias": 0.0046
+    },
+    "reference.cv17/da": {
+      "pairs": 49,
+      "mean": 0.3266,
+      "median": 0.2959,
+      "bias": 0.0188
+    },
+    "reference.cv17/de": {
+      "pairs": 81,
+      "mean": 0.2994,
+      "median": 0.2123,
+      "bias": 0.0071
+    },
+    "reference.cv17/el": {
+      "pairs": 60,
+      "mean": 0.36,
+      "median": 0.2905,
+      "bias": 0.0243
+    },
+    "reference.cv17/es": {
+      "pairs": 73,
+      "mean": 0.3591,
+      "median": 0.337,
+      "bias": 0.0136
+    },
+    "reference.cv17/fi": {
+      "pairs": 58,
+      "mean": 0.2645,
+      "median": 0.2231,
+      "bias": 0.0109
+    },
+    "reference.cv17/fr": {
+      "pairs": 74,
+      "mean": 0.3049,
+      "median": 0.2419,
+      "bias": -0.002
+    },
+    "reference.cv17/he": {
+      "pairs": 5,
+      "mean": 0.2387,
+      "median": 0.1873,
+      "bias": 0.0711
+    },
+    "reference.cv17/hi": {
+      "pairs": 64,
+      "mean": 0.2515,
+      "median": 0.2352,
+      "bias": 0.0049
+    },
+    "reference.cv17/hu": {
+      "pairs": 84,
+      "mean": 0.2119,
+      "median": 0.1709,
+      "bias": 0.0117
+    },
+    "reference.cv17/id": {
+      "pairs": 67,
+      "mean": 0.3104,
+      "median": 0.209,
+      "bias": 0.0326
+    },
+    "reference.cv17/it": {
+      "pairs": 91,
+      "mean": 0.2729,
+      "median": 0.2387,
+      "bias": 0.0018
+    },
+    "reference.cv17/ja": {
+      "pairs": 65,
+      "mean": 0.3534,
+      "median": 0.3077,
+      "bias": 0.0271
+    },
+    "reference.cv17/ko": {
+      "pairs": 27,
+      "mean": 0.2543,
+      "median": 0.2121,
+      "bias": -0.0209
+    },
+    "reference.cv17/nl": {
+      "pairs": 74,
+      "mean": 0.2506,
+      "median": 0.2027,
+      "bias": -0.0069
+    },
+    "reference.cv17/pl": {
+      "pairs": 77,
+      "mean": 0.2683,
+      "median": 0.233,
+      "bias": 0.0159
+    },
+    "reference.cv17/pt": {
+      "pairs": 63,
+      "mean": 0.2817,
+      "median": 0.2645,
+      "bias": 0.0448
+    },
+    "reference.cv17/ro": {
+      "pairs": 70,
+      "mean": 0.2544,
+      "median": 0.2231,
+      "bias": -0.0151
+    },
+    "reference.cv17/ru": {
+      "pairs": 79,
+      "mean": 0.2868,
+      "median": 0.2274,
+      "bias": 0.013
+    },
+    "reference.cv17/th": {
+      "pairs": 84,
+      "mean": 0.2796,
+      "median": 0.2573,
+      "bias": -0.002
+    },
+    "reference.cv17/tr": {
+      "pairs": 77,
+      "mean": 0.27,
+      "median": 0.2505,
+      "bias": 0.0266
+    },
+    "reference.cv17/uk": {
+      "pairs": 92,
+      "mean": 0.2762,
+      "median": 0.2525,
+      "bias": 0.0093
+    },
+    "reference.cv17/vi": {
+      "pairs": 49,
+      "mean": 0.3485,
+      "median": 0.2947,
+      "bias": 0.0272
+    },
+    "reference.cv17/yue": {
+      "pairs": 160,
+      "mean": 0.25,
+      "median": 0.1899,
+      "bias": 0.0238
+    },
+    "reference.cv17/zh": {
+      "pairs": 83,
+      "mean": 0.2984,
+      "median": 0.2472,
+      "bias": 0.0091
+    },
+    "reference.nst-no/no": {
+      "pairs": 29,
+      "mean": 0.2545,
+      "median": 0.1974,
+      "bias": 0.0175
+    },
+    "reference.nst-da/da": {
+      "pairs": 6,
+      "mean": 0.1043,
+      "median": 0.1153,
+      "bias": 0.0105
+    },
+    "reference.voxpopuli/cs": {
+      "pairs": 1447,
+      "mean": 0.1368,
+      "median": 0.1003,
+      "bias": 0.0034
+    },
+    "reference.voxpopuli/hu": {
+      "pairs": 1116,
+      "mean": 0.138,
+      "median": 0.1029,
+      "bias": 0.0058
+    },
+    "reference.voxpopuli/fi": {
+      "pairs": 521,
+      "mean": 0.153,
+      "median": 0.1128,
+      "bias": 0.0064
+    },
+    "reference.voxpopuli/ro": {
+      "pairs": 1166,
+      "mean": 0.1218,
+      "median": 0.0914,
+      "bias": 0.0025
+    },
+    "reference.voxpopuli/sk": {
+      "pairs": 656,
+      "mean": 0.1179,
+      "median": 0.0937,
+      "bias": -0.0007
+    },
+    "reference.cv17-speakers/arb": {
+      "pairs": 224,
+      "mean": 0.2535,
+      "median": 0.2231,
+      "bias": 0.0781
+    },
+    "reference.cv17-speakers/fr": {
+      "pairs": 149,
+      "mean": 0.2175,
+      "median": 0.1426,
+      "bias": 0.0556
+    },
+    "reference.cv17-speakers/bg": {
+      "pairs": 220,
+      "mean": 0.1559,
+      "median": 0.1201,
+      "bias": 0.0191
+    },
+    "reference.cv17-speakers/cs": {
+      "pairs": 199,
+      "mean": 0.2068,
+      "median": 0.1665,
+      "bias": 0.0535
+    },
+    "reference.cv17-speakers/vi": {
+      "pairs": 177,
+      "mean": 0.2523,
+      "median": 0.2076,
+      "bias": 0.1317
+    },
+    "reference.cv17-speakers/ru": {
+      "pairs": 176,
+      "mean": 0.2153,
+      "median": 0.1556,
+      "bias": 0.0536
+    },
+    "reference.cv17-speakers/da": {
+      "pairs": 195,
+      "mean": 0.2058,
+      "median": 0.1705,
+      "bias": 0.0414
+    },
+    "reference.cv17-speakers/pt": {
+      "pairs": 177,
+      "mean": 0.2707,
+      "median": 0.2124,
+      "bias": 0.1227
+    },
+    "reference.cv17-speakers/de": {
+      "pairs": 149,
+      "mean": 0.1504,
+      "median": 0.0959,
+      "bias": 0.0407
+    },
+    "reference.cv17-speakers/el": {
+      "pairs": 173,
+      "mean": 0.2445,
+      "median": 0.1832,
+      "bias": 0.1076
+    },
+    "reference.cv17-speakers/es": {
+      "pairs": 148,
+      "mean": 0.2029,
+      "median": 0.1462,
+      "bias": 0.062
+    },
+    "reference.cv17-speakers/fi": {
+      "pairs": 195,
+      "mean": 0.1847,
+      "median": 0.1542,
+      "bias": 0.0458
+    },
+    "reference.cv17-speakers/he": {
+      "pairs": 10,
+      "mean": 0.2279,
+      "median": 0.2373,
+      "bias": 0.0303
+    },
+    "reference.cv17-speakers/hi": {
+      "pairs": 174,
+      "mean": 0.2297,
+      "median": 0.1662,
+      "bias": 0.0552
+    },
+    "reference.cv17-speakers/hu": {
+      "pairs": 169,
+      "mean": 0.1738,
+      "median": 0.1317,
+      "bias": 0.0237
+    },
+    "reference.cv17-speakers/id": {
+      "pairs": 151,
+      "mean": 0.2657,
+      "median": 0.1908,
+      "bias": 0.0832
+    },
+    "reference.cv17-speakers/is": {
+      "pairs": 3,
+      "mean": 0.2183,
+      "median": 0.2469,
+      "bias": 0.0536
+    },
+    "reference.cv17-speakers/it": {
+      "pairs": 167,
+      "mean": 0.222,
+      "median": 0.1431,
+      "bias": 0.0562
+    },
+    "reference.cv17-speakers/ja": {
+      "pairs": 211,
+      "mean": 0.2473,
+      "median": 0.168,
+      "bias": 0.0807
+    },
+    "reference.cv17-speakers/pl": {
+      "pairs": 162,
+      "mean": 0.2843,
+      "median": 0.2251,
+      "bias": 0.0636
+    },
+    "reference.cv17-speakers/yue": {
+      "pairs": 376,
+      "mean": 0.2604,
+      "median": 0.1958,
+      "bias": 0.0934
+    },
+    "reference.cv17-speakers/ko": {
+      "pairs": 100,
+      "mean": 0.1522,
+      "median": 0.1407,
+      "bias": 0.0571
+    },
+    "reference.cv17-speakers/nl": {
+      "pairs": 205,
+      "mean": 0.1868,
+      "median": 0.1512,
+      "bias": 0.0406
+    },
+    "reference.cv17-speakers/ro": {
+      "pairs": 150,
+      "mean": 0.1555,
+      "median": 0.1288,
+      "bias": 0.0185
+    },
+    "reference.cv17-speakers/uk": {
+      "pairs": 144,
+      "mean": 0.2224,
+      "median": 0.1683,
+      "bias": 0.0871
+    },
+    "reference.cv17-speakers/th": {
+      "pairs": 151,
+      "mean": 0.2664,
+      "median": 0.1949,
+      "bias": 0.1157
+    },
+    "reference.cv17-speakers/tr": {
+      "pairs": 144,
+      "mean": 0.2948,
+      "median": 0.2412,
+      "bias": 0.1685
+    },
+    "reference.cv17-speakers/zh": {
+      "pairs": 170,
+      "mean": 0.2494,
+      "median": 0.1928,
+      "bias": 0.0512
+    },
+    "absolute.all": {
+      "pairs": 7706,
+      "mean": 0.2482,
+      "median": 0.1929,
+      "bias": -0.1471
+    },
+    "absolute.cv17/arb": {
+      "pairs": 78,
+      "mean": 0.2528,
+      "median": 0.2301,
+      "bias": -0.2089
+    },
+    "absolute.cv17/bg": {
+      "pairs": 55,
+      "mean": 0.275,
+      "median": 0.2402,
+      "bias": -0.25
+    },
+    "absolute.cv17/cs": {
+      "pairs": 69,
+      "mean": 0.2329,
+      "median": 0.2025,
+      "bias": -0.2206
+    },
+    "absolute.cv17/da": {
+      "pairs": 50,
+      "mean": 0.2193,
+      "median": 0.161,
+      "bias": -0.1103
+    },
+    "absolute.cv17/de": {
+      "pairs": 82,
+      "mean": 0.2472,
+      "median": 0.1759,
+      "bias": -0.2018
+    },
+    "absolute.cv17/el": {
+      "pairs": 61,
+      "mean": 0.3012,
+      "median": 0.2112,
+      "bias": -0.2447
+    },
+    "absolute.cv17/es": {
+      "pairs": 74,
+      "mean": 0.2771,
+      "median": 0.2,
+      "bias": -0.2285
+    },
+    "absolute.cv17/fi": {
+      "pairs": 59,
+      "mean": 0.2169,
+      "median": 0.1787,
+      "bias": -0.1224
+    },
+    "absolute.cv17/fr": {
+      "pairs": 75,
+      "mean": 0.2281,
+      "median": 0.165,
+      "bias": -0.1533
+    },
+    "absolute.cv17/he": {
+      "pairs": 6,
+      "mean": 0.25,
+      "median": 0.3065,
+      "bias": -0.2158
+    },
+    "absolute.cv17/hi": {
+      "pairs": 65,
+      "mean": 0.3677,
+      "median": 0.304,
+      "bias": -0.3582
+    },
+    "absolute.cv17/hu": {
+      "pairs": 85,
+      "mean": 0.201,
+      "median": 0.1799,
+      "bias": -0.1548
+    },
+    "absolute.cv17/id": {
+      "pairs": 68,
+      "mean": 0.2506,
+      "median": 0.1769,
+      "bias": -0.1672
+    },
+    "absolute.cv17/is": {
+      "pairs": 1,
+      "mean": 0.5494,
+      "median": 0.5494,
+      "bias": -0.5494
+    },
+    "absolute.cv17/it": {
+      "pairs": 92,
+      "mean": 0.252,
+      "median": 0.1801,
+      "bias": -0.2088
+    },
+    "absolute.cv17/ja": {
+      "pairs": 66,
+      "mean": 0.2477,
+      "median": 0.1945,
+      "bias": 0.0361
+    },
+    "absolute.cv17/ko": {
+      "pairs": 28,
+      "mean": 0.1729,
+      "median": 0.1781,
+      "bias": -0.0941
+    },
+    "absolute.cv17/nl": {
+      "pairs": 75,
+      "mean": 0.1982,
+      "median": 0.173,
+      "bias": -0.0687
+    },
+    "absolute.cv17/pl": {
+      "pairs": 78,
+      "mean": 0.2308,
+      "median": 0.1978,
+      "bias": -0.1906
+    },
+    "absolute.cv17/pt": {
+      "pairs": 64,
+      "mean": 0.2831,
+      "median": 0.2582,
+      "bias": -0.214
+    },
+    "absolute.cv17/ro": {
+      "pairs": 71,
+      "mean": 0.1888,
+      "median": 0.1335,
+      "bias": -0.1237
+    },
+    "absolute.cv17/ru": {
+      "pairs": 80,
+      "mean": 0.2018,
+      "median": 0.1347,
+      "bias": -0.1428
+    },
+    "absolute.cv17/th": {
+      "pairs": 85,
+      "mean": 0.2428,
+      "median": 0.215,
+      "bias": -0.1827
+    },
+    "absolute.cv17/tr": {
+      "pairs": 78,
+      "mean": 0.2115,
+      "median": 0.14,
+      "bias": -0.0963
+    },
+    "absolute.cv17/uk": {
+      "pairs": 93,
+      "mean": 0.2807,
+      "median": 0.2432,
+      "bias": -0.2689
+    },
+    "absolute.cv17/vi": {
+      "pairs": 50,
+      "mean": 0.3364,
+      "median": 0.3148,
+      "bias": -0.3231
+    },
+    "absolute.cv17/yue": {
+      "pairs": 161,
+      "mean": 0.283,
+      "median": 0.2494,
+      "bias": -0.2468
+    },
+    "absolute.cv17/zh": {
+      "pairs": 84,
+      "mean": 0.3235,
+      "median": 0.2867,
+      "bias": -0.3025
+    },
+    "absolute.nst-no/no": {
+      "pairs": 30,
+      "mean": 0.1627,
+      "median": 0.1306,
+      "bias": -0.0169
+    },
+    "absolute.nst-da/da": {
+      "pairs": 7,
+      "mean": 0.2526,
+      "median": 0.2412,
+      "bias": 0.2526
+    },
+    "absolute.cv17-speakers/arb": {
+      "pairs": 273,
+      "mean": 0.2889,
+      "median": 0.2412,
+      "bias": -0.2178
+    },
+    "absolute.cv17-speakers/bg": {
+      "pairs": 269,
+      "mean": 0.2348,
+      "median": 0.1969,
+      "bias": -0.2135
+    },
+    "absolute.cv17-speakers/cs": {
+      "pairs": 240,
+      "mean": 0.2152,
+      "median": 0.1644,
+      "bias": -0.1189
+    },
+    "absolute.cv17-speakers/da": {
+      "pairs": 236,
+      "mean": 0.209,
+      "median": 0.1699,
+      "bias": 0.0085
+    },
+    "absolute.cv17-speakers/de": {
+      "pairs": 189,
+      "mean": 0.2083,
+      "median": 0.1595,
+      "bias": -0.1009
+    },
+    "absolute.cv17-speakers/el": {
+      "pairs": 210,
+      "mean": 0.2651,
+      "median": 0.2185,
+      "bias": -0.1667
+    },
+    "absolute.cv17-speakers/es": {
+      "pairs": 188,
+      "mean": 0.3148,
+      "median": 0.2474,
+      "bias": -0.2697
+    },
+    "absolute.cv17-speakers/fi": {
+      "pairs": 236,
+      "mean": 0.2097,
+      "median": 0.1574,
+      "bias": -0.102
+    },
+    "absolute.cv17-speakers/fr": {
+      "pairs": 189,
+      "mean": 0.262,
+      "median": 0.1925,
+      "bias": -0.1859
+    },
+    "absolute.cv17-speakers/he": {
+      "pairs": 12,
+      "mean": 0.1397,
+      "median": 0.1563,
+      "bias": 0.0827
+    },
+    "absolute.cv17-speakers/hi": {
+      "pairs": 212,
+      "mean": 0.2799,
+      "median": 0.2516,
+      "bias": -0.2118
+    },
+    "absolute.cv17-speakers/hu": {
+      "pairs": 206,
+      "mean": 0.1947,
+      "median": 0.1498,
+      "bias": -0.1587
+    },
+    "absolute.cv17-speakers/id": {
+      "pairs": 185,
+      "mean": 0.2759,
+      "median": 0.1995,
+      "bias": -0.1534
+    },
+    "absolute.cv17-speakers/is": {
+      "pairs": 4,
+      "mean": 0.4601,
+      "median": 0.5346,
+      "bias": -0.4601
+    },
+    "absolute.cv17-speakers/it": {
+      "pairs": 210,
+      "mean": 0.2586,
+      "median": 0.2013,
+      "bias": -0.2361
+    },
+    "absolute.cv17-speakers/ja": {
+      "pairs": 257,
+      "mean": 0.2426,
+      "median": 0.2154,
+      "bias": 0.0662
+    },
+    "absolute.cv17-speakers/ko": {
+      "pairs": 121,
+      "mean": 0.1742,
+      "median": 0.1417,
+      "bias": 0.0145
+    },
+    "absolute.cv17-speakers/nl": {
+      "pairs": 250,
+      "mean": 0.189,
+      "median": 0.1673,
+      "bias": 0.0206
+    },
+    "absolute.cv17-speakers/pl": {
+      "pairs": 202,
+      "mean": 0.2787,
+      "median": 0.2231,
+      "bias": -0.1632
+    },
+    "absolute.cv17-speakers/pt": {
+      "pairs": 220,
+      "mean": 0.2756,
+      "median": 0.1801,
+      "bias": -0.1486
+    },
+    "absolute.cv17-speakers/ro": {
+      "pairs": 182,
+      "mean": 0.1555,
+      "median": 0.1446,
+      "bias": -0.0634
+    },
+    "absolute.cv17-speakers/ru": {
+      "pairs": 217,
+      "mean": 0.2108,
+      "median": 0.1634,
+      "bias": -0.1026
+    },
+    "absolute.cv17-speakers/th": {
+      "pairs": 191,
+      "mean": 0.2449,
+      "median": 0.2088,
+      "bias": -0.1442
+    },
+    "absolute.cv17-speakers/tr": {
+      "pairs": 178,
+      "mean": 0.2763,
+      "median": 0.2169,
+      "bias": -0.0486
+    },
+    "absolute.cv17-speakers/uk": {
+      "pairs": 175,
+      "mean": 0.2344,
+      "median": 0.1883,
+      "bias": -0.1259
+    },
+    "absolute.cv17-speakers/vi": {
+      "pairs": 216,
+      "mean": 0.2685,
+      "median": 0.2002,
+      "bias": -0.1451
+    },
+    "absolute.cv17-speakers/yue": {
+      "pairs": 457,
+      "mean": 0.3029,
+      "median": 0.2695,
+      "bias": -0.2018
+    },
+    "absolute.cv17-speakers/zh": {
+      "pairs": 211,
+      "mean": 0.2751,
+      "median": 0.2188,
+      "bias": -0.2069
+    }
+  }
+}

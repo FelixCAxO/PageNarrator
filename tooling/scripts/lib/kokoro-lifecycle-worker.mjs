@@ -6,6 +6,7 @@ import { createEnglishPhonemizer } from '../../../src/tts/kokoro/english-phonemi
 import { createPackagedKokoroCpuEngine } from '../../../src/tts/kokoro/cpu-engine.js';
 import { createPageNarratorKokoroTts } from '../../../src/lib/kokoro-multilingual.js';
 import { KOKORO_DATA } from '../../../src/tts/kokoro/model-data.js';
+import { PRONUNCIATION_SOURCES } from '../../../src/tts/kokoro/pronunciation-data.js';
 
 const nativeFetch = globalThis.fetch.bind(globalThis), base = `https://huggingface.co/${KOKORO_DATA.modelId}/resolve/${KOKORO_DATA.revision}/`;
 const runtime = { getURL: path => new URL(`/extension/public/${path}`, location.href).href };
@@ -20,6 +21,12 @@ globalThis.fetch = async (url, options) => {
     downloads.push({ path, blocked: offline });
     if (offline) throw new Error('Offline model-data fetch is intentionally unavailable.');
     return nativeFetch(new URL(`/data/${path}`, location.href), options);
+  }
+  const dictionary = PRONUNCIATION_SOURCES.find(file => file.url === target);
+  if (dictionary) {
+    downloads.push({ path: dictionary.path, blocked: offline });
+    if (offline) throw new Error('Offline dictionary fetch is intentionally unavailable.');
+    return nativeFetch(url, options);
   }
   assert(new URL(target, location.href).origin === location.origin, `Unexpected external request: ${target}.`);
   return nativeFetch(url, options);

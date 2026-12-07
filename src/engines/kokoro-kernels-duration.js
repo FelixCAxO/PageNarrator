@@ -1,4 +1,3 @@
-import{KOKORO_TRIG_SHADER}from'./kokoro-trigonometry-shader.js';
 import{kokoroFloatShader}from'./kokoro-float-shaders.js';
 import{KOKORO_SERIAL_SCAN_SHADER}from'./kokoro-reduction-shaders.js';
 // Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later
@@ -125,7 +124,7 @@ fn main(@builtin(global_invocation_id) position: vec3<u32>) {
 }
 `;
 
-export const KOKORO_UNARY_SHADER = `${kokoroFloatShader(6)}${KOKORO_TRIG_SHADER}
+export const KOKORO_UNARY_SHADER = `${kokoroFloatShader(6)}
 @group(0) @binding(0) var<storage, read> src: array<f32>;
 @group(0) @binding(1) var<storage, read_write> dst: array<u32>;
 @group(0) @binding(2) var<storage, read> cfg: array<u32>;

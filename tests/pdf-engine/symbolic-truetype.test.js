@@ -13,7 +13,7 @@ async function payload(data) {
 // Authored cmap facts select independently known licensed A/B outlines. No
 // Wingdings name or glyph geometry is used to manufacture semantic Unicode.
 async function symbolicFont(pairs = [[0xf0a7, 65]], platform = 3) {
-  const font = (await loadAsset('standard_fonts/LiberationSans-Regular.ttf')).slice(), metrics = readTrueTypeMetrics(font.slice());
+  const font = (await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf')).slice(), metrics = readTrueTypeMetrics(font.slice());
   const view = new DataView(font.buffer, font.byteOffset, font.byteLength);
   let cmap;
   for (let i = 0; i < view.getUint16(4); i++) {
@@ -41,6 +41,31 @@ function document(font, { content = '<a7>', unicode = null, flags = 4, outline =
   });
 }
 const mapping = value => `begincmap 1 beginbfchar <a7> <${value}> endbfchar endcmap`;
+
+it('resolves an explicit TrueType glyph name from post without substituting the ToUnicode glyph', async () => {
+  const original = await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf'), metrics = readTrueTypeMetrics(original);
+  const gid = metrics.glyphId(66), name = new TextEncoder().encode('fixtureGlyph'), postLength = 35 + metrics.glyphCount * 2 + name.length;
+  const font = new Uint8Array(original.length + postLength), view = new DataView(font.buffer), post = original.length;
+  font.set(original);
+  for (let i = 0; i < view.getUint16(4); i++) {
+    const row = 12 + i * 16;
+    if (new TextDecoder().decode(font.subarray(row, row + 4)) !== 'post') continue;
+    view.setUint32(row + 8, post);
+    view.setUint32(row + 12, postLength);
+  }
+  view.setUint32(post, 0x20000);
+  view.setUint16(post + 32, metrics.glyphCount);
+  view.setUint16(post + 34 + gid * 2, 258);
+  view.setUint8(post + 34 + metrics.glyphCount * 2, name.length);
+  font.set(name, post + 35 + metrics.glyphCount * 2);
+  const data = simplePdf('BT /F1 12 Tf <a7> Tj ET', {
+    font: '/Type /Font /Subtype /TrueType /BaseFont /Authored /Encoding << /BaseEncoding /WinAnsiEncoding /Differences [167 /fixtureGlyph] >> /FontDescriptor 6 0 R /ToUnicode 8 0 R',
+    extra: ['<< /Type /FontDescriptor /Flags 32 /FontFile2 7 0 R >>', stream(font), stream(mapping('0041'))],
+  });
+  const actual = await payload(data), glyph = actual.commands.find(command => command.op === 'text').glyphs[0];
+  expect(actual.items[0].str).toBe('A');
+  expect(glyph.renderText).toBe(String.fromCodePoint(privateGlyphCode(gid)));
+});
 
 describe('embedded symbolic TrueType built-in encodings', () => {
   it('paints Swedish letters in symbolic Macintosh control-byte slots while retaining their Unicode text', async () => {
@@ -77,7 +102,7 @@ describe('embedded symbolic TrueType built-in encodings', () => {
     expect(glyph.renderText).toBe(String.fromCodePoint(privateGlyphCode(originalMetrics.glyphId(65))));
     const reference = await payload(simplePdf('BT /F1 20 Tf 1 Tr (A) Tj ET', {
       font: '/Type /Font /Subtype /TrueType /BaseFont /AuthoredLatin /Encoding /WinAnsiEncoding /FontDescriptor 6 0 R',
-      extra: ['<< /Type /FontDescriptor /Flags 32 /FontFile2 7 0 R >>', stream(await loadAsset('standard_fonts/LiberationSans-Regular.ttf'))],
+      extra: ['<< /Type /FontDescriptor /Flags 32 /FontFile2 7 0 R >>', stream(await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf'))],
     }));
     expect(glyph.outline).toEqual(reference.commands.find(command => command.op === 'text').glyphs[0].outline);
   });
@@ -114,6 +139,6 @@ describe('embedded symbolic TrueType built-in encodings', () => {
     });
     const actual = await payload(data);
     expect(actual.items[0].str).toBe('丂'); expect(actual.inspection.unmappedGlyphs).toBe(0);
-    expect(actual.inspection.decodingWarnings).toContainEqual({ filter: 'FontSubstitution', sourceFont: 'MissingCjk', replacement: 'LiberationSans-Regular.ttf' });
+    expect(actual.inspection.decodingWarnings).toContainEqual({ filter: 'FontSubstitution', sourceFont: 'MissingCjk', replacement: 'PageNarratorSans-Regular.ttf' });
   });
 });

@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL('../../', import.meta.url)), output = path.jo
 await mkdir(output, { recursive: true });
 async function pins() {
   const files = ['engines/native/pdf.wasm', 'src/lib/pdf-extraction.js', 'src/lib/pdf-page-model.js', 'tests/pdf-engine/original-corpus-backend.js', 'tests/pdf-engine/original-corpus.config.js'];
-  for (const directory of ['src/pdf', 'engines/vendor/pdf-data', 'engines/vendor/pdf-cmaps', 'engines/vendor/pdf-glyphs', 'engines/vendor/pdf-unicode', 'engines/vendor/pdf-symbols', 'tests/helpers', 'tests/pdf', 'tests/fixtures/pdfs']) {
+  for (const directory of ['src/pdf', 'engines/vendor/pdf-data', 'engines/vendor/pdf-cmaps', 'tests/helpers', 'tests/pdf', 'tests/fixtures/pdfs']) {
     const visit = async relative => {
       for (const entry of await readdir(path.join(root, relative), { withFileTypes: true })) {
         const filename = `${relative}/${entry.name}`;

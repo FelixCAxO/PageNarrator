@@ -26,7 +26,7 @@ describe('non-isolated Normal source contribution', () => {
     await payload(pdf('.2 .4 .6 .8 k /G gs 0 0 10 10 re f q 1 0 0 1 2 3 cm 0 0 5 5 re f Q', '/AIS false /OP false /op false /OPM 1 /SA true', '', '/Outer gs'), async (value, core) => {
       const group = value.commands.find(command => command.op === 'group');
       expect(group).toMatchObject({ backdropIndependent: true, isolated: false, alpha: .5, nativeColorSpace: 'DeviceCMYK' });
-      expect(group.colorProfile).toEqual(await options.loadAsset('iccs/CGATS001Compat-v2-micro.icc'));
+      expect(group.colorProfile).toEqual(await options.loadAsset('iccs/PageNarratorCMYK.icc'));
       expect(() => assertPdfCmykContributionGroup(group)).not.toThrow();
       const buffers = pdfPayloadBuffers(value); expect(buffers).toHaveLength(1);
       const clone = structuredClone(value, { transfer: buffers }); expect(group.colorProfile.byteLength).toBe(0);

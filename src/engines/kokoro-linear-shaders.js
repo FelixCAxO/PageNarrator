@@ -1,16 +1,2 @@
 // Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later
-import { MATMUL_SHADER } from './webgpu-shaders.js';
-import { kokoroFloatShader } from './kokoro-float-shaders.js';
-
-export const KOKORO_MATMUL_SHADER = kokoroFloatShader(5) + MATMUL_SHADER
-  .replace('  for (var block = 0u;', '  var part00=0.0;var part01=0.0;var part10=0.0;var part11=0.0;\n  for (var block = 0u;')
-  .replace('j < 16u;', 'j < min(16u,cfg[2u]-block);')
-  .replace('sum00 += a0 * b0; sum01 += a0 * b1;', 'part00=fma(a0,b0,part00);part01=fma(a0,b1,part01);')
-  .replace('sum10 += a1 * b0; sum11 += a1 * b1;', 'part10=fma(a1,b0,part10);part11=fma(a1,b1,part11);')
-  .replace('    workgroupBarrier();\n  }', `    workgroupBarrier();
-    if((block+16u)%256u==0u||block+16u>=cfg[2u]){
-      sum00=select(pn_add(sum00,part00),part00,block<256u);sum01=select(pn_add(sum01,part01),part01,block<256u);
-      sum10=select(pn_add(sum10,part10),part10,block<256u);sum11=select(pn_add(sum11,part11),part11,block<256u);
-      part00=0.0;part01=0.0;part10=0.0;part11=0.0;
-    }
-  }`);
+export const KOKORO_MATMUL_SHADER="\n@group(0) @binding(0) var<storage, read> lhs: array<f32>;\n@group(0) @binding(1) var<storage, read> rhs: array<f32>;\n@group(0) @binding(2) var<storage, read_write> dst: array<f32>;\n@group(0) @binding(3) var<storage, read> cfg: array<u32>;\nvar<workgroup> tileL: array<f32, 256>;\nvar<workgroup> tileR: array<f32, 256>;\n\n@compute @workgroup_size(8, 8)\nfn main(@builtin(workgroup_id) group: vec3<u32>, @builtin(local_invocation_id) local: vec3<u32>) {\n  let lane = local.y * 8u + local.x;\n  var ai = 0u; var bi = 0u; var remaining = group.z;\n  for (var axis = i32(cfg[3u]) - 1; axis >= 0; axis -= 1) {\n    let coord = remaining % cfg[8u + u32(axis)]; remaining /= cfg[8u + u32(axis)];\n    ai += coord * cfg[16u + u32(axis)]; bi += coord * cfg[24u + u32(axis)];\n  }\n  let baseA = ai * cfg[0u] * cfg[2u]; let baseB = bi * cfg[2u] * cfg[1u];\n  let baseOut = group.z * cfg[0u] * cfg[1u];\n  let row = group.y * 16u + local.y * 2u;\n  let col = group.x * 16u + local.x * 2u;\n  var sum00 = 0.0; var sum01 = 0.0; var sum10 = 0.0; var sum11 = 0.0;\n  for (var block = 0u; block < cfg[2u]; block += 16u) {\n    for (var chunk = 0u; chunk < 4u; chunk += 1u) {\n      let index = lane + chunk * 64u;\n      let r = index / 16u; let c = index % 16u;\n      var a = 0.0; var b = 0.0;\n      if (group.y * 16u + r < cfg[0u] && block + c < cfg[2u]) { a = lhs[baseA + (group.y * 16u + r) * cfg[2u] + block + c]; }\n      if (block + r < cfg[2u] && group.x * 16u + c < cfg[1u]) { b = rhs[baseB + (block + r) * cfg[1u] + group.x * 16u + c]; }\n      tileL[index] = a; tileR[index] = b;\n    }\n    workgroupBarrier();\n    for (var j = 0u; j < 16u; j += 1u) {\n      let a0 = tileL[(local.y * 2u) * 16u + j];\n      let a1 = tileL[(local.y * 2u + 1u) * 16u + j];\n      let b0 = tileR[j * 16u + local.x * 2u];\n      let b1 = tileR[j * 16u + local.x * 2u + 1u];\n      sum00 += a0 * b0; sum01 += a0 * b1;\n      sum10 += a1 * b0; sum11 += a1 * b1;\n    }\n    workgroupBarrier();\n  }\n  if (row < cfg[0u] && col < cfg[1u]) { dst[baseOut + row * cfg[1u] + col] = sum00; }\n  if (row < cfg[0u] && col + 1u < cfg[1u]) { dst[baseOut + row * cfg[1u] + col + 1u] = sum01; }\n  if (row + 1u < cfg[0u] && col < cfg[1u]) { dst[baseOut + (row + 1u) * cfg[1u] + col] = sum10; }\n  if (row + 1u < cfg[0u] && col + 1u < cfg[1u]) { dst[baseOut + (row + 1u) * cfg[1u] + col + 1u] = sum11; }\n}\n";

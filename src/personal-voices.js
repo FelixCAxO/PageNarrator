@@ -147,15 +147,9 @@ cleanClip.addEventListener('click', () => void run(async signal => {
     originalPcm = pcm;
     showClip(pcm);
   }
-  await requireOmniVoiceHardware();
   try {
-    const processing = () => showStatus(t('Cleaning up background noise…'));
-    processing();
-    const cleaned = await cleanOmniVoiceSample(originalPcm, {
-      signal,
-      onProgress: ({ loaded, total }) => showStatus(t('Downloading noise cleanup model… $1%', [Math.floor(100 * loaded / total)])),
-      onProcessing: processing,
-    });
+    showStatus(t('Cleaning up background noise…'));
+    const cleaned = await cleanOmniVoiceSample(originalPcm, { signal });
     signal.throwIfAborted();
     cleanedPcm = cleaned;
     showClip(cleanedPcm);

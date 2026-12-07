@@ -8,13 +8,13 @@ const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 export async function pinOcrCandidateSources(){
   const files=[...(await readdir('src/engines')).filter(f=>f.endsWith('.js')).map(f=>`src/engines/${f}`),
     ...(await readdir('src/lib')).filter(f=>f.startsWith('pdf-ocr')&&f.endsWith('.js')).map(f=>`src/lib/${f}`),
-    'src/lib/native-kernels.js','src/lib/logger.js','engines/native/ocr-engine.cpp','engines/native/engine.cpp',
+    'src/lib/native-kernels.js','src/lib/logger.js','engines/native/ocr-independent-engine.cpp','engines/native/engine.cpp',
     'tooling/scripts/probe-ocr-holdout.mjs','tooling/scripts/ocr-cpu-browser.mjs','tooling/scripts/lib/ocr-engine-observer.mjs',
     'tooling/scripts/lib/ocr-private-fixtures.mjs','tooling/scripts/lib/ocr-holdout-score.mjs','tooling/scripts/lib/ocr-resource-gates.mjs','tooling/scripts/lib/ocr-development-gate.mjs',
     'tooling/scripts/lib/ocr-holdout-manifests.mjs','tooling/scripts/lib/ocr-holdout-scan-scope.mjs','tooling/scripts/lib/ocr-worker-result-capture.mjs','tooling/scripts/audit-ocr-holdout.mjs',
     'tests/fixtures/ocr/docunet-35.json','tests/fixtures/ocr/curved-body.txt',
-    ...['ocr-engine','ocr-lstm-engine','engine','kernels'].flatMap(f=>[`extension/public/native/${f}.wasm`,`extension/public/native/${f}.json`]),
-    ...['tiny-det.onnx','small-rec.onnx','small-rec-alphabet.json','uvdoc.onnx','english-lstm.json','english-lstm.bin','models.json'].map(f=>`extension/public/assets/ocr/${f}`)];
+    ...['ocr-engine','engine','kernels'].flatMap(f=>[`extension/public/native/${f}.wasm`,`extension/public/native/${f}.json`]),
+    ...['line-detector.onnx','line-recognizer.onnx','line-recognizer-alphabet.json','page-unwarp.onnx','line-checker.onnx','models.json'].map(f=>`extension/public/assets/ocr/${f}`)];
   return Object.fromEntries(await Promise.all([...new Set(files)].sort().map(async path=>[path,hash(await readOcrSourceFile(path))])));
 }
 

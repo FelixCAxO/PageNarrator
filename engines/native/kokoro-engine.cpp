@@ -1,149 +1,24 @@
-// SPDX-License-Identifier: MPL-2.0 OR GPL-3.0-or-later
-// Copyright 2026 Felix Olsson.
-// Eigen adaptations: Copyright (C) 2007 Julien Pommier
-// Copyright (C) 2014 Pedro Gonnet (pedro.gonnet@gmail.com)
-// Copyright (C) 2009-2019 Gael Guennebaud <gael.guennebaud@inria.fr>
-// This Source Code Form is subject to the terms of the Mozilla
-// Public License v. 2.0. If a copy of the MPL was not distributed
-// with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
-// Alternatively, this complete file, including PageNarrator's modifications,
-// may be used under the GNU General Public License, version 3 or any later version.
-// The speech kernels reuse PageNarrator's allocator-free SIMD OCR/math kernels.
-// Numerical schedules and constants: MLAS (MIT) and Eigen (MPL-2.0).
-// MLAS: Copyright (c) Microsoft Corporation. All rights reserved.
-// See extension/public/legal/THIRD_PARTY_NOTICES.txt for upstream revisions and full licenses.
-#define PN_KOKORO_NUMERICS
-#include "ocr-engine.cpp"
-
-using i32 = int;
-using i32x4 = int __attribute__((vector_size(16)));
-using i16x8 = short __attribute__((vector_size(16)));
-using u8x8 = unsigned char __attribute__((vector_size(8)));
-using i8x8 = signed char __attribute__((vector_size(8)));
-using u8x4 = unsigned char __attribute__((vector_size(4)));
-using i8x4 = signed char __attribute__((vector_size(4)));
-static_assert(sizeof(i32) == 4);
-
-static float round_even(float x) {
-  // WebAssembly nearest has the required ties-to-even and signed-zero contract.
-  return x != x ? x : __builtin_elementwise_roundeven(x);
-}
-static float hyperbolic(float x){
-  // Preserve subnormal recurrent states and signed zero below the rational polynomial's range.
-  if(__builtin_fabsf(x)<1e-6f)return x;
-  if(x!=x)return x; x=x< -9.0f?-9.0f:x>9.0f?9.0f:x;
-  const float a[]={-2.76076847742355e-16f,2.00018790482477e-13f,-8.60467152213735e-11f,5.12229709037114e-08f,1.48572235717979e-05f,6.37261928875436e-04f,4.89352455891786e-03f};
-  const float b[]={1.19825839466702e-06f,1.18534705686654e-04f,2.26843463243900e-03f,4.89352518554385e-03f};
-  return (x*polynomial(x*x,a))/polynomial(x*x,b);
-}
-static float logistic(float x){return sigmoid(x);}
-
-static double sine(double x) {
-  if (!__builtin_isfinite(x)) return static_cast<double>(from_bits(0x7fc00000u));
-  constexpr double pi = 3.14159265358979323846, two_pi = 2.0*pi;
-  x -= __builtin_floor((x+pi)/two_pi)*two_pi;
-  if (x > pi/2.0) x = pi-x; else if (x < -pi/2.0) x = -pi-x;
-  const double z=x*x;
-  double sum=x,term=x;for(u32 n=1;n<=14;++n){term*=-z/static_cast<double>((2*n)*(2*n+1));sum+=term;}return sum;
-}
-static float arctangent(float value) {
-  constexpr double pi=3.14159265358979323846;
-  double x=__builtin_fabs(static_cast<double>(value));
-  const bool inverse=x>1.0; if(inverse)x=1.0/x;
-  const bool shifted=x>0.4142135623730950488; if(shifted)x=(x-1.0)/(x+1.0);
-  const double z=x*x;
-  double sum=x, term=x;
-  for(u32 n=1;n<13;++n){term*=-z;sum+=term/static_cast<double>(2*n+1);}
-  if(shifted)sum+=pi/4.0;if(inverse)sum=pi/2.0-sum;
-  return static_cast<float>(__builtin_signbit(value)?-sum:sum);
-}
-
-static float packet_atan(float value) {
-  const float absolute=__builtin_fabsf(value),x=absolute>1.0f?1.0f/absolute:absolute,z=x*x;
-  const float p=(.112026982009410858f*z+.7296695709228515625f)*z+.8109951019287109375f;
-  const float q=((.0100917108356952667f*z+.283185601234436035f)*z+1.0f)*z+.8109951019287109375f;
-  const float r=x*(p/q),y=absolute>1.0f?1.57079632679489661923f-r:r;
-  return __builtin_signbit(value)?-y:y;
-}
-static float packet_trig(float value,bool cosine=false) {
-  const float absolute=__builtin_fabsf(value);if(!__builtin_isfinite(value))return from_bits(0x7fc00000u);
-  float quadrant=(absolute*.636619746685028076171875f+12582912.0f)-12582912.0f;
-  float x=absolute;const float split[]={-1.5703125f,-.000483989715576171875f,1.62865035235881805419921875e-7f,5.5644315544167710641e-11f};for(float c:split)x=quadrant*c+x;
-  u32 q=0;
-  if(absolute>=(cosine?18838.0f:25966.0f)){
-    const u32 table[]={0x00000028,0x000028be,0x0028be60,0x28be60db,0xbe60db93,0x60db9391,0xdb939105,0x9391054a,0x91054a7f,0x054a7f09,0x4a7f09d5,0x7f09d5f4,0x09d5f47d,0xd5f47d4d,0xf47d4d37,0x7d4d3770,0x4d377036,0x377036d8,0x7036d8a5,0x36d8a566,0xd8a5664f,0xa5664f10,0x664f10e4,0x4f10e410,0x10e41000,0xe4100000};
-    union{float f;u32 bits;}v={absolute};const u32 e=(v.bits>>23)-118,i=e>>3,xi=((v.bits&0x7fffff)|0x800000)<<(e&7);
-    unsigned long long p=static_cast<unsigned long long>(xi)*table[i+7];p=static_cast<unsigned long long>(xi)*table[i+3]+(p>>32);p=(static_cast<unsigned long long>(xi*table[i-1])<<32)+p;
-    q=static_cast<u32>((p+(1ull<<61))>>62);p-=static_cast<unsigned long long>(q)<<62;x=static_cast<float>(static_cast<double>(static_cast<long long>(p))*3.4061215800865545e-19);
-  }else q=static_cast<u32>(quadrant);
-  const float z=x*x,c=(((2.4372266125283204e-5f*z-.001388652017340064f)*z+.04166661947965622f)*z-.5f)*z+1.0f;
-  const float s=(((-.0001959234114083703f*z+.008332687365561685f)*z-.16666662039822983f)*z)*x+x;
-  const float y=q&1?(cosine?s:c):(cosine?c:s);const bool negative=cosine?((q+1)&2):(__builtin_signbit(value)!=bool(q&2));return negative?-y:y;
-}
-static bool packet_sine_four(f32x4 value,f32x4& out) {
-  const f32x4 absolute=__builtin_elementwise_abs(value);
-  // The scalar packet path owns large-argument reduction and nonfinite values.
-  for(u32 lane=0;lane<4;++lane)if(!(absolute[lane]<25966.0f))return false;
-  const f32x4 quadrant=(absolute*.636619746685028076171875f+12582912.0f)-12582912.0f;
-  f32x4 x=absolute;
-  const float split[]={-1.5703125f,-.000483989715576171875f,1.62865035235881805419921875e-7f,5.5644315544167710641e-11f};
-  for(float c:split)x=quadrant*c+x;
-  const i32x4 q=__builtin_convertvector(quadrant,i32x4),zero={},one={1,1,1,1},two={2,2,2,2};
-  const f32x4 z=x*x,c=(((2.4372266125283204e-5f*z-.001388652017340064f)*z+.04166661947965622f)*z-.5f)*z+1.0f;
-  const f32x4 s=(((-.0001959234114083703f*z+.008332687365561685f)*z-.16666662039822983f)*z)*x+x;
-  const f32x4 y=((q&one)!=zero)?c:s;
-  i32x4 bits;__builtin_memcpy(&bits,&value,16);
-  const i32x4 negative=((bits>>31)!=zero)!=((q&two)!=zero);
-  out=negative?-y:y;return true;
-}
+// Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later
+// Kokoro speech kernels: original tensor operators, speech operators and ABI glue.
+#include "speech-tensor-kernels.cpp"
+using i32=int;
+using i32x4=int __attribute__((vector_size(16)));
+using i16x8=short __attribute__((vector_size(16)));
+using u8x8=unsigned char __attribute__((vector_size(8)));
+using i8x8=signed char __attribute__((vector_size(8)));
+using u8x4=unsigned char __attribute__((vector_size(4)));
+using i8x4=signed char __attribute__((vector_size(4)));
+#include "speech-independent-operators.h"
 extern "C" int pn_kokoro_unary(const float* input,float* out,const u32* p) {
-  for(u32 i=0;i<p[0];++i){const float x=input[i];float y=x;
-    switch(p[1]){
-      case 0:y=round_even(x);break;case 1:y=__builtin_floorf(x);break;case 2:y=i<p[0]/4*4?packet_atan(x):arctangent(x);break;
-      case 3:y=x<0.0f?x*float_bits(p[2]):x;break;
-      case 4:y=x<float_bits(p[3])?float_bits(p[3]):x>float_bits(p[4])?float_bits(p[4]):x;break;
-      case 5:case 6:
-        // Speech phases are bounded; reject magnitudes beyond accurate double range reduction.
-        if(__builtin_fabsf(x)>1000000000.0f)return 1;
-        y=i<p[0]/4*4?packet_trig(x,p[1]==6):static_cast<float>(sine(static_cast<double>(x)+(p[1]==6?1.57079632679489661923:0.0)));break;
-      case 7:y=.5f*x*(1.0f+hyperbolic(.7978845608028654f*(x+.044715f*x*x*x)));break;
-      case 8:y=hyperbolic(x);break;
-    }out[i]=y;
-  }return 0;
+  return sp_unary(input,out,p);
 }
 
 extern "C" void pn_kokoro_layer_norm(const float* input,const float* scale,const float* bias,float* out,const u32* p) {
-  for(u32 row=0;row<p[0];++row){const u32 at=row*p[1],width=p[1];float mean=0,variance=0;
-    // Fused skip normalization uses Welford; ordinary normalization has a centered packet reduction.
-    if(p[4]){for(u32 j=0;j<width;++j){const float delta=input[at+j]-mean;mean+=delta/static_cast<float>(j+1);variance+=delta*(input[at+j]-mean);}
-      const float deviation=__builtin_sqrtf(variance/width+float_bits(p[2]));for(u32 j=0;j<width;++j)out[at+j]=(input[at+j]-mean)/deviation*scale[j]+(p[3]?bias[j]:0);continue;
-    }
-    double sums[4]={};u32 j=0;for(;j+4<=width;j+=4)for(u32 lane=0;lane<4;++lane)sums[lane]+=input[at+j+lane];double total=(sums[0]+sums[2])+(sums[1]+sums[3]);for(;j<width;++j)total+=input[at+j];mean=static_cast<float>(total/width);
-    float squares[8]={};j=0;for(;j+8<=width;j+=8)for(u32 lane=0;lane<8;++lane){const float d=input[at+j+lane]-mean;squares[lane]=fused(d,d,squares[lane]);}
-    variance=((squares[0]+squares[4])+(squares[2]+squares[6]))+((squares[1]+squares[5])+(squares[3]+squares[7]));for(;j<width;++j){const float d=input[at+j]-mean;variance+=d*d;}
-    const float inverse=1.0f/__builtin_sqrtf(variance/width+float_bits(p[2]));for(j=0;j<width;++j){const float y=(input[at+j]-mean)*inverse;out[at+j]=p[3]?(j<width/8*8?fused(y,scale[j],bias[j]):y*scale[j]+bias[j]):y*scale[j];}
-  }
+  sp_layer_norm(input,scale,bias,out,p);
 }
 
 extern "C" void pn_kokoro_lstm(const float* input,const float* w,const float* r,const float* bias,const float* initial_h,const float* initial_c,float* out,float* out_h,float* out_c,const u32* p) {
-  const u32 steps=p[0],batch=p[1],features=p[2],hidden=p[3],directions=p[4];
-  for(u32 i=0;i<directions*batch*hidden;++i){out_h[i]=initial_h[i];out_c[i]=initial_c[i];}
-  for(u32 d=0;d<directions;++d)for(u32 b=0;b<batch;++b){const u32 state=(d*batch+b)*hidden;
-    float next_h[256],next_c[256];
-    for(u32 step=0;step<steps;++step){const u32 t=d==1||p[5]?steps-step-1:step;
-      for(u32 unit=0;unit<hidden;++unit){float gates[4];
-        for(u32 gate=0;gate<4;++gate){const u32 row=(d*4+gate)*hidden+unit;
-          float wx=0;for(u32 begin=0;begin<features;begin+=256){float part=0;const u32 end=begin+256<features?begin+256:features;for(u32 i=begin;i<end;++i)part=fused(input[(t*batch+b)*features+i],w[row*features+i],part);wx=begin?wx+part:part;}
-          float rh=0;for(u32 i=0;i<hidden;++i)rh=fused(out_h[state+i],r[row*hidden+i],rh);
-          const float sum=(wx+rh)+(bias[d*8*hidden+gate*hidden+unit]+bias[d*8*hidden+(gate+4)*hidden+unit]);gates[gate]=sum;
-        }
-        next_c[unit]=logistic(gates[2])*out_c[state+unit]+logistic(gates[0])*hyperbolic(gates[3]);
-        next_h[unit]=logistic(gates[1])*hyperbolic(next_c[unit]);
-        out[((t*directions+d)*batch+b)*hidden+unit]=next_h[unit];
-      }
-      for(u32 unit=0;unit<hidden;++unit){out_h[state+unit]=next_h[unit];out_c[state+unit]=next_c[unit];}
-    }
-  }
+  sp_lstm(input,w,r,bias,initial_h,initial_c,out,out_h,out_c,p);
 }
 
 extern "C" void pn_kokoro_resize_linear(const float* input,float* out,const u32* p) {
@@ -190,52 +65,11 @@ extern "C" void pn_kokoro_stft(const float* input,const float* window,float* out
 }
 
 extern "C" void pn_kokoro_snake(const float* input,const float* alpha,const float* scale,float* out,const u32* p) {
-  const u32 rank=p[1],width=rank?p[8+rank-1]:1,xstep=rank?p[16+rank-1]:0,astep=rank?p[24+rank-1]:0,sstep=rank?p[32+rank-1]:0;
-  for(u32 start=0;start<p[0];start+=width){
-    const u32 x=mapped(start,rank,p+8,reinterpret_cast<const int*>(p+16)),a=mapped(start,rank,p+8,reinterpret_cast<const int*>(p+24)),s=mapped(start,rank,p+8,reinterpret_cast<const int*>(p+32));
-    u32 i=0;
-    if(xstep==1&&astep==0&&sstep==0){const float av=alpha[a],sv=scale[s];
-      for(;i+4<=width&&start+i+4<=p[0]/4*4;i+=4){f32x4 value,wave;__builtin_memcpy(&value,input+x+i,16);
-        const f32x4 product=value*f32x4{av,av,av,av};
-        if(!packet_sine_four(product,wave))for(u32 lane=0;lane<4;++lane)wave[lane]=packet_trig(product[lane]);
-        const f32x4 square=wave*wave,scaled=square*f32x4{sv,sv,sv,sv},result=value+scaled;
-        __builtin_memcpy(out+start+i,&result,16);
-      }
-    }
-    for(;i<width;++i){
-      // Preserve every float32 stage; only repeated outer-axis indexing is removed.
-      const float value=input[x+i*xstep],product=value*alpha[a+i*astep],wave=start+i<p[0]/4*4?packet_trig(product):static_cast<float>(sine(static_cast<double>(product)));
-      const float square=wave*wave,scaled=square*scale[s+i*sstep];out[start+i]=value+scaled;
-    }
-  }
+  sp_snake(input,alpha,scale,out,p);
 }
 
 extern "C" void pn_kokoro_conv_transpose(const float* input,const float* weight,const float* bias,float* out,float* scratch,const u32* p) {
-  const u32 batches=p[0],channels=p[1],length=p[2],oc=p[3],width=p[4],icg=p[5],ocg=p[6],kernel=p[7],stride=p[8],dilation=p[9],left=p[10],tile=p[13];
-  u32 block=128,panel=128;if(length>=icg){while(block/2>=icg)block/=2;}else{while(panel>16&&panel/2>=length){block*=2;panel/=2;}}
-  for(u32 n=0;n<batches;++n)for(u32 g=0;g<channels/icg;++g){
-    for(u32 c=0;c<ocg;++c)for(u32 x=0;x<width;++x)out[(n*oc+g*ocg+c)*width+x]=0.0f;
-    for(u32 start=0;start<length;start+=tile){const u32 columns=length-start<tile?length-start:tile;
-      for(u32 c=0;c<ocg;c+=4){const u32 rows=ocg-c<4?ocg-c:4;
-        for(u32 k=0;k<kernel;++k){u32 x=0;
-          for(;x+4<=columns;x+=4){f32x4 sums[4]={};
-            for(u32 begin=0;begin<icg;begin+=block){f32x4 part[4]={};const u32 end=begin+block<icg?begin+block:icg;
-              for(u32 ci=begin;ci<end;++ci){f32x4 values;__builtin_memcpy(&values,input+((n*channels+g*icg+ci)*length)+start+x,16);
-                for(u32 row=0;row<rows;++row){const float w=weight[((g*icg+ci)*ocg+c+row)*kernel+k];part[row]=fused4(values,f32x4{w,w,w,w},part[row]);}
-              }
-              for(u32 row=0;row<rows;++row)sums[row]=begin?sums[row]+part[row]:part[row];
-            }
-            for(u32 row=0;row<rows;++row)__builtin_memcpy(scratch+((c+row)*kernel+k)*columns+x,&sums[row],16);
-          }
-          for(;x<columns;++x)for(u32 row=0;row<rows;++row){float sum=0.0f;for(u32 begin=0;begin<icg;begin+=block){float part=0;const u32 end=begin+block<icg?begin+block:icg;for(u32 ci=begin;ci<end;++ci)part=fused(input[(n*channels+g*icg+ci)*length+start+x],weight[((g*icg+ci)*ocg+c+row)*kernel+k],part);sum=begin?sum+part:part;}scratch[((c+row)*kernel+k)*columns+x]=sum;}
-        }
-      }
-      // Projection separates dense channel mixing from the sparse overlap-add geometry.
-      for(u32 c=0;c<ocg;++c)for(u32 k=0;k<kernel;++k)for(u32 x=0;x<columns;++x){const int to=static_cast<int>((start+x)*stride+k*dilation)-static_cast<int>(left);if(to>=0&&to<static_cast<int>(width))out[(n*oc+g*ocg+c)*width+to]+=scratch[(c*kernel+k)*columns+x];}
-    }
-    if(p[11])for(u32 c=0;c<ocg;++c)for(u32 x=0;x<width;++x)out[(n*oc+g*ocg+c)*width+x]+=bias[g*ocg+c];
-    if(p[12])for(u32 c=0;c<ocg;++c)for(u32 x=0;x<width;++x){float& value=out[(n*oc+g*ocg+c)*width+x];if(value<0.0f)value=0.0f;}
-  }
+  sp_conv_transpose(input,weight,bias,out,scratch,p);
 }
 
 extern "C" int pn_kokoro_cumsum(const unsigned char* input,unsigned char* out,const u32* p) {
@@ -414,58 +248,7 @@ extern "C" void pn_kokoro_conv_integer(const unsigned char* input,const unsigned
 
 // Quantize the complete X projection once and the current recurrent state per step.
 extern "C" int pn_kokoro_dynamic_lstm(const float* input,const unsigned char* w,const unsigned char* r,const float* bias,const float* initial_h,const float* initial_c,const float* ws,const unsigned char* wz,const float* rs,const unsigned char* rz,float* out,float* out_h,float* out_c,unsigned char* qx,const u32* p) {
-  const u32 steps=p[0],batch=p[1],features=p[2],hidden=p[3],directions=p[4],gates=4*hidden;float xs;int xz;
-  if(quantization(input,steps*batch*features,xs,xz))return 1;
-  for(u32 i=0;i<steps*batch*features;++i)qx[i]=static_cast<unsigned char>(quantize_value(input[i],xs,xz));
-  for(u32 i=0;i<directions*batch*hidden;++i){out_h[i]=initial_h[i];out_c[i]=initial_c[i];}
-  for(u32 d=0;d<directions;++d){
-    for(u32 step=0;step<steps;++step){const u32 t=d==1||p[5]?steps-step-1:step;float hs;int hz;
-      if(quantization(out_h+d*batch*hidden,batch*hidden,hs,hz))return 1;
-      for(u32 b=0;b<batch;++b){const u32 state=(d*batch+b)*hidden;unsigned char qh[256];float next_h[256],next_c[256];
-        int xsum=0,hsum=0;
-        for(u32 i=0;i<features;++i)xsum+=static_cast<int>(qx[(t*batch+b)*features+i])-xz;
-        for(u32 i=0;i<hidden;++i){qh[i]=static_cast<unsigned char>(quantize_value(out_h[state+i],hs,hz));hsum+=static_cast<int>(qh[i])-hz;}
-        u32 unit=0;
-        // Two SIMD packs share each activation load; the four-column remainder uses the same math.
-        const auto project=[&]<u32 Packs>(u32 start)->int{f32x4 gate_values[4][Packs];
-          for(u32 gate=0;gate<4;++gate){i32x4 zw[Packs],zr[Packs],wx[Packs]={},rh[Packs]={};f32x4 sw[Packs],sr[Packs];
-            for(u32 pack=0;pack<Packs;++pack){const u32 col=gate*hidden+start+pack*4,wi=p[8]?d*gates+col:d,ri=p[9]?d*gates+col:d;
-              for(u32 lane=0;lane<4;++lane){const u32 windex=wi+(p[8]?lane:0),rindex=ri+(p[9]?lane:0);
-                if(!(ws[windex]>0.0f)||!(rs[rindex]>0.0f)||!__builtin_isfinite(ws[windex])||!__builtin_isfinite(rs[rindex]))return 1;
-                zw[pack][lane]=quantized(wz,windex,p[6]);zr[pack][lane]=quantized(rz,rindex,p[7]);sw[pack][lane]=ws[windex];sr[pack][lane]=rs[rindex];
-              }
-            }
-            // sum(q*(w-z)) = sum(q*w) - z*sum(q), exactly within the admitted int32 bound.
-            for(u32 i=0;i<features;++i){const int q=static_cast<int>(qx[(t*batch+b)*features+i])-xz;
-              for(u32 pack=0;pack<Packs;++pack)wx[pack]+=i32x4{q,q,q,q}*quantized_four(w,(d*features+i)*gates+gate*hidden+start+pack*4,p[6]);}
-            for(u32 i=0;i<hidden;++i){const int q=static_cast<int>(qh[i])-hz;
-              for(u32 pack=0;pack<Packs;++pack)rh[pack]+=i32x4{q,q,q,q}*quantized_four(r,(d*hidden+i)*gates+gate*hidden+start+pack*4,p[7]);}
-            for(u32 pack=0;pack<Packs;++pack){const u32 col=gate*hidden+start+pack*4;
-              wx[pack]-=i32x4{xsum,xsum,xsum,xsum}*zw[pack];rh[pack]-=i32x4{hsum,hsum,hsum,hsum}*zr[pack];
-              f32x4 wb,rb;__builtin_memcpy(&wb,bias+d*8*hidden+col,16);__builtin_memcpy(&rb,bias+d*8*hidden+gates+col,16);
-              gate_values[gate][pack]=(__builtin_convertvector(wx[pack],f32x4)*(f32x4{xs,xs,xs,xs}*sw[pack])+__builtin_convertvector(rh[pack],f32x4)*(f32x4{hs,hs,hs,hs}*sr[pack]))+(wb+rb);
-            }
-          }
-          for(u32 pack=0;pack<Packs;++pack)for(u32 lane=0;lane<4;++lane){const u32 at=start+pack*4+lane;next_c[at]=logistic(gate_values[2][pack][lane])*out_c[state+at]+logistic(gate_values[0][pack][lane])*hyperbolic(gate_values[3][pack][lane]);next_h[at]=logistic(gate_values[1][pack][lane])*hyperbolic(next_c[at]);out[((t*directions+d)*batch+b)*hidden+at]=next_h[at];}
-          return 0;
-        };
-        for(;unit+8<=hidden;unit+=8)if(project.template operator()<2>(unit))return 1;
-        for(;unit+4<=hidden;unit+=4)if(project.template operator()<1>(unit))return 1;
-        for(;unit<hidden;++unit){float gate_values[4];
-          for(u32 gate=0;gate<4;++gate){const u32 col=gate*hidden+unit,wi=p[8]?d*gates+col:d,ri=p[9]?d*gates+col:d;
-            if(!(ws[wi]>0.0f)||!(rs[ri]>0.0f)||!__builtin_isfinite(ws[wi])||!__builtin_isfinite(rs[ri]))return 1;
-            const int zw=quantized(wz,wi,p[6]),zr=quantized(rz,ri,p[7]);int wx=0,rh=0;
-            for(u32 i=0;i<features;++i)wx+=(static_cast<int>(qx[(t*batch+b)*features+i])-xz)*quantized(w,(d*features+i)*gates+col,p[6]);
-            for(u32 i=0;i<hidden;++i)rh+=(static_cast<int>(qh[i])-hz)*quantized(r,(d*hidden+i)*gates+col,p[7]);
-            wx-=xsum*zw;rh-=hsum*zr;
-            gate_values[gate]=(static_cast<float>(wx)*(xs*ws[wi])+static_cast<float>(rh)*(hs*rs[ri]))+(bias[d*8*hidden+col]+bias[d*8*hidden+gates+col]);
-          }
-          next_c[unit]=logistic(gate_values[2])*out_c[state+unit]+logistic(gate_values[0])*hyperbolic(gate_values[3]);next_h[unit]=logistic(gate_values[1])*hyperbolic(next_c[unit]);out[((t*directions+d)*batch+b)*hidden+unit]=next_h[unit];
-        }
-        for(u32 i=0;i<hidden;++i){out_h[state+i]=next_h[i];out_c[state+i]=next_c[i];}
-      }
-    }
-  }return 0;
+  return sp_dynamic_lstm(input,w,r,bias,initial_h,initial_c,ws,wz,rs,rz,out,out_h,out_c,qx,p);
 }
 
 static double read_number(const unsigned char* src,u32 index,u32 type) {

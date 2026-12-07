@@ -5,6 +5,34 @@ import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { extractPdfTextFromDocument, iteratePdfSpeechChunks } from "../../src/lib/pdf-extraction.js";
 
 describe('PDF extraction', () => {
+  it('keeps contents headings and page numbers together without narrating dot leaders', async () => {
+    const dots = '.'.repeat(110);
+    const document = createFakePdfDocument([[
+      textItem('Innehållsförteckning', 72, 750),
+      textItem('1. Nuläge', 72, 727, { width: 62 }),
+      textItem(dots, 134, 727, { width: 382 }),
+      textItem('3', 517, 727),
+      textItem(`1.1 Marknadsanalys${dots} 4`, 90, 710, { width: 435 }),
+      textItem('Bilaga . . . . . 12', 72, 693, { width: 452 }),
+      textItem('Vänta... 3 personer kommer snart.', 72, 664, { width: 200 }),
+    ]]);
+
+    const article = await extractPdfTextFromDocument(document);
+    const chunks = [];
+    for await (const chunk of iteratePdfSpeechChunks(document, { maxLen: 240, targetMinLen: 120 })) {
+      chunks.push(chunk);
+    }
+
+    expect(article.text).toContain(dots);
+    expect(chunks.map(chunk => [chunk.speech, chunk.domWordOffset])).toEqual([
+      ['Innehållsförteckning.', 0],
+      ['1. Nuläge, 3. 1.1 Marknadsanalys, 4.', 1],
+      ['Bilaga, 12.', 7],
+      ['Vänta... 3 personer kommer snart.', 9],
+    ]);
+    expect(chunks.every(chunk => chunk.anchorId === 'pdf-page-1' && !Object.hasOwn(chunk, 'speechBlocks'))).toBe(true);
+  });
+
   it.each(['l84', 'I84'])('omits OCR page number %s alongside a learned running header row', async number => {
     const document = createFakePdfDocument(Array.from({ length: 4 }, (_, index) => [
       textItem('Wildlife research proceedings', 300, 700, { width: 210, height: 8.88 }),

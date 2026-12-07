@@ -36,7 +36,7 @@ Advanced settings show the active hardware path after reading starts. Cached fil
 
 Start with **Auto**. It adapts preparation and buffering to the device and observed playback. **High quality** uses longer sections and more look-ahead, which can use more memory; it does not select different voice weights. **Balanced** reduces that work. **Battery saver** uses shorter sections and progressive preparation; its name is not a measured energy-saving guarantee. These settings differ from **Processing**, which chooses GPU or CPU execution.
 
-First Kokoro setup downloads about 93 MB on CPU or 326 MB on GPU, including one voice. Additional voices are about 0.5 MB each. Downloading, verifying files, and preparing the engine are separate stages; completed bytes do not mean the voice is ready yet.
+First Kokoro setup downloads about 98 MB on CPU or 331 MB on GPU, including one voice and the 5.3 MB of pronunciation dictionaries from GitHub. Additional voices are about 0.5 MB each. Downloading, verifying files, and preparing the engine are separate stages; completed bytes do not mean the voice is ready yet.
 
 ## Updating
 

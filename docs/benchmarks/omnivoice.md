@@ -20,8 +20,6 @@ Adoption requires lower pooled warm browser-process CPU, no more than 5% median 
 
 `replayUploadBytes` measures calls to the engine's `write` method, including input uploads, but excludes weight `writeBytes` calls. It is a resource diagnostic, not a GPU bus measurement. Live GPU-buffer bytes are allocated buffer sizes, not physical VRAM residency. CPU/latency include equal development instrumentation (feed/logits/RNG/PCM hashing and CDP observation); they are not product UI latency or audible output latency. Test audio is muted. One host and two short passages cannot establish cross-device gains or all-voice quality. Exact PCM proves parity only for the measured requests.
 
-The empty-cache experiment's status, exact commands, test counts and results are recorded in [the experiment report](../superpowers/plans/2026-11-05-omnivoice-empty-cache.md).
-
 ## Engine compute comparisons
 
 Save every engine module that will change into a directory containing only those `.js` files. For the projection-kernel experiment these are `webgpu-compute.js` and `webgpu-shaders.js`. Keep the runtime snapshot even when it remains unchanged.
@@ -49,6 +47,6 @@ This separate WebGPU tool compares raw half bits against the unchanged original 
 
 Each case runs an A/A timing control followed by five interleaved ABBA/BAAB pairs. Calibration uses 64 replays, target blocks are 32 ms, and repeat count is bounded by 4096 and an estimated 100 ms wall budget per block. Zero/backward timestamp intervals are invalid; median A/A ratio must be within 5%. Routed dominant/short-row kernels must improve median GPU intervals by at least 5%; other controls may not regress more than 5%. Exact bits are always required. Failure exits 1 and retains raw observations; kernel acceptance is separate from full-synthesis acceptance. Output/scratch allocation bytes are recorded; they do not include physical register/shared-memory residency.
 
-The profile, rejected candidates, accepted default and longer-passage A/B evidence, exact commands and verification counts are recorded in [the profile-driven experiment report](../superpowers/plans/2026-11-05-omnivoice-matmul.md). Full-synthesis performance evidence is from one NVIDIA Blackwell host; other adapters and languages remain unqualified.
+Full-synthesis performance evidence is from one NVIDIA Blackwell host; other adapters and languages remain unqualified.
 
 V1.0.4 follow-up testing on the available Intel Xe-LPG adapter found exact output but 24–62% slower small-grid K32 kernels under all passing timing controls. K32 preparation and routing are therefore limited to observed NVIDIA Blackwell adapter information. Missing or different adapter information uses the existing small-grid kernel. The wide/square routes retain their existing shape rules. Keep the original Intel failure and follow-up reports; kernel checks do not establish full-speech or physical lower-spec qualification.

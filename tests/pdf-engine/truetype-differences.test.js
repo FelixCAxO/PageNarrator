@@ -28,7 +28,7 @@ async function referencePage(data) {
 
 describe('TrueType encoding dictionaries', () => {
   it('uses declared glyph names for painting and outlines while ToUnicode supplies separate semantic text', async () => {
-    const font = await loadAsset('standard_fonts/LiberationSans-Regular.ttf'), metrics = readTrueTypeMetrics(font);
+    const font = await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf'), metrics = readTrueTypeMetrics(font);
     const data = embedded(font, '<< /BaseEncoding /WinAnsiEncoding /Differences [65 /B 67 /A] >>', {
       unicode: 'begincmap 3 beginbfchar <41> <0058> <42> <0042> <43> <0041> endbfchar endcmap', outline: true,
     });
@@ -42,7 +42,7 @@ describe('TrueType encoding dictionaries', () => {
   });
 
   it('resolves Differences through the Macintosh cmap rather than reusing the source byte', async () => {
-    const font = (await loadAsset('standard_fonts/LiberationSans-Regular.ttf')).slice(), original = readTrueTypeMetrics(font), view = new DataView(font.buffer);
+    const font = (await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf')).slice(), original = readTrueTypeMetrics(font), view = new DataView(font.buffer);
     for (let i = 0; i < view.getUint16(4); i++) {
       const row = 12 + i * 16; if (String.fromCharCode(...font.subarray(row, row + 4)) !== 'cmap') continue;
       const at = view.getUint32(row + 8); view.setUint16(at + 2, 1); view.setUint16(at + 4, 1); view.setUint16(at + 6, 0); view.setUint32(at + 8, 12);
@@ -72,16 +72,16 @@ describe('TrueType encoding dictionaries', () => {
   });
 
   it('keeps unknown used names unsupported even if ToUnicode supplies plausible text', async () => {
-    const font = await loadAsset('standard_fonts/LiberationSans-Regular.ttf');
+    const font = await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf');
     await expect(payload(embedded(font, '<< /Differences [65 /UninventedCustomGlyph] >>', { content: '(A)', unicode: 'begincmap 1 beginbfchar <41> <0041> endbfchar endcmap' }))).rejects.toMatchObject({ code: 'pdf_unsupported' });
     expect((await payload(embedded(font, '<< /Differences [65 /UninventedCustomGlyph] >>', { content: '(B)' }))).items[0].str).toBe('B');
   });
 
   it.each(['[ /B ]', '[ -1 /B ]', '[ 255 /A /B ]', '[ 65.5 /B ]', '[ 65 true ]', '/NotAnArray'])('rejects malformed Differences %s', async differences => {
-    await expect(payload(embedded(await loadAsset('standard_fonts/LiberationSans-Regular.ttf'), `<< /BaseEncoding /WinAnsiEncoding /Differences ${differences} >>`))).rejects.toMatchObject({ code: 'pdf_corrupt' });
+    await expect(payload(embedded(await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf'), `<< /BaseEncoding /WinAnsiEncoding /Differences ${differences} >>`))).rejects.toMatchObject({ code: 'pdf_corrupt' });
   });
 
-  it.each([['Arial,Bold', 'LiberationSans-Bold.ttf'], ['Arial,Italic', 'LiberationSans-Italic.ttf'], ['Arial,BoldItalic', 'LiberationSans-BoldItalic.ttf']])('recognizes the documented comma-style Arial name %s', async (name, asset) => {
+  it.each([['Arial,Bold', 'PageNarratorSans-Bold.ttf'], ['Arial,Italic', 'PageNarratorSans-Italic.ttf'], ['Arial,BoldItalic', 'PageNarratorSans-BoldItalic.ttf']])('recognizes the documented comma-style Arial name %s', async (name, asset) => {
     const font = await loadAsset(`standard_fonts/${asset}`), actual = await payload(simplePdf('BT /F1 12 Tf 1 Tr (A) Tj ET', { font: `/Type /Font /Subtype /TrueType /BaseFont /${name} /Encoding /WinAnsiEncoding` }));
     expect(readTrueTypeMetrics(actual.fonts[0].bytes).width(65)).toBe(readTrueTypeMetrics(font).width(65));
     const expected = await payload(embedded(font, '/WinAnsiEncoding', { content: '(A)', outline: true }));

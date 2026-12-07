@@ -5,7 +5,8 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const source = new URL('../../engines/native/ocr-engine.cpp', import.meta.url);
+const sourcePath = 'engines/native/ocr-independent-engine.cpp';
+const source = new URL('../../' + sourcePath, import.meta.url);
 const shared = new URL('../../engines/native/engine.cpp', import.meta.url);
 const output = new URL('../../extension/public/native/ocr-engine.wasm', import.meta.url);
 const metadata = new URL('../../extension/public/native/ocr-engine.json', import.meta.url);
@@ -18,7 +19,7 @@ const flags = ['c++', '-target', 'wasm32-freestanding', '-std=c++20', '-O3', '-m
 
 if (process.argv.includes('--check')) {
   const recorded = JSON.parse(readFileSync(metadata, 'utf8'));
-  if (recorded.sourceSha256 !== hash(source) || recorded.sharedSourceSha256 !== hash(shared) || recorded.wasmSha256 !== hash(output)
+  if (recorded.sourcePath !== sourcePath || recorded.sourceSha256 !== hash(source) || recorded.sharedSourceSha256 !== hash(shared) || recorded.wasmSha256 !== hash(output)
     || JSON.stringify(recorded.flags) !== JSON.stringify(flags)) throw new Error('OCR engine source/binary mismatch. Rebuild with Zig 0.17.0.');
   if (WebAssembly.Module.imports(await WebAssembly.compile(readFileSync(output))).length) throw new Error('OCR engine must not import executable code.');
   console.log('First-party OCR source and binary hashes match.');
@@ -31,6 +32,6 @@ if (process.argv.includes('--check')) {
   if (built.status !== 0) throw new Error(`OCR engine compilation failed (${built.status}).`);
   if (WebAssembly.Module.imports(await WebAssembly.compile(readFileSync(output))).length) throw new Error('OCR engine unexpectedly imports a runtime.');
   writeFileSync(metadata, `${JSON.stringify({ abi: 1, compiler: 'Zig 0.17.0 (Clang C++)', flags,
-    sourceSha256: hash(source), sharedSourceSha256: hash(shared), wasmSha256: hash(output), imports: [] }, null, 2)}\n`);
+    sourcePath, sourceSha256: hash(source), sharedSourceSha256: hash(shared), wasmSha256: hash(output), imports: [] }, null, 2)}\n`);
   console.log(`Built first-party OCR C++/WASM: ${readFileSync(output).byteLength} bytes, no imports.`);
 }

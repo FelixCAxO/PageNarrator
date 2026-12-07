@@ -61,8 +61,8 @@ describe('DeviceN axial and radial composite shading', () => {
       tint: stream('{0 4 1 roll}', '/FunctionType 4 /Domain [0 1 0 1 0 1] /Range [0 1 0 1 0 1 0 1]'),
       fn: '<< /FunctionType 2 /Domain [0 1] /C0 [.2 .6 .8] /C1 [.2 .6 .8] /N 1 >>' }));
     const target = canvas(1, 1); await renderPdfShading(command, target.ctx);
-    // Independent LittleCMS2.19, retained CGATS001Compat profile, intent0: CMYK8(0,51,153,204)->sRGB8(87,69,33).
-    expect(target.written[0]).toEqual([87, 69, 33, 255]);
+    // The original press model evaluated directly (not through the profile's table): CMYK8(0,51,153,204)->sRGB8(90,74,46).
+    expect(target.written[0]).toEqual([90, 74, 46, 255]);
   });
 
   it('transfers nested sampled functions and ICC bytes once, then preserves encoded PCS blending', async () => {

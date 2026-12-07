@@ -15,7 +15,7 @@ function omitTable(bytes, name) {
 }
 
 it('repairs an all-empty glyph subset for browser loading without inventing visible outlines or changing advances', async () => {
-  const source = (await loadAsset('standard_fonts/LiberationSans-Regular.ttf')).slice(), view = new DataView(source.buffer);
+  const source = (await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf')).slice(), view = new DataView(source.buffer);
   const before = tables(source), metrics = readTrueTypeMetrics(source);
   before.get('loca').fill(0);
   for (let i = 0; i < view.getUint16(4); i++) {
@@ -35,7 +35,7 @@ it('repairs an all-empty glyph subset for browser loading without inventing visi
 });
 
 it('completes required browser metrics for a PDF TrueType subset while preserving outlines, hints and naming records', async () => {
-  const source = omitTable(await loadAsset('standard_fonts/LiberationSans-Regular.ttf'), 'OS/2'), original = source.slice(), metrics = readTrueTypeMetrics(source);
+  const source = omitTable(await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf'), 'OS/2'), original = source.slice(), metrics = readTrueTypeMetrics(source);
   const gid = metrics.glyphId(65), converted = remapTrueTypeCmap(source, metrics.glyphCount, new Map([[65, gid]])), before = tables(source), after = tables(converted);
   expect(source).toEqual(original); expect(after.get('OS/2')).toHaveLength(78);
   for (const tag of ['glyf', 'loca', 'hmtx', 'hhea', 'maxp', 'name', 'post', 'fpgm', 'prep', 'cvt ']) if (before.has(tag)) expect(after.get(tag), tag).toEqual(before.get(tag));
@@ -47,12 +47,12 @@ it('completes required browser metrics for a PDF TrueType subset while preservin
 });
 
 it('keeps existing OS/2 embedding flags and license/name records byte-identical', async () => {
-  const source = await loadAsset('standard_fonts/LiberationSans-Bold.ttf'), before = tables(source), metrics = readTrueTypeMetrics(source), after = tables(remapTrueTypeCmap(source, metrics.glyphCount));
+  const source = await loadAsset('standard_fonts/PageNarratorSans-Bold.ttf'), before = tables(source), metrics = readTrueTypeMetrics(source), after = tables(remapTrueTypeCmap(source, metrics.glyphCount));
   expect(after.get('OS/2')).toEqual(before.get('OS/2')); expect(after.get('name')).toEqual(before.get('name'));
 });
 
 it('permits absent cmap only when requested while retaining metrics and rejecting malformed present tables', async () => {
-  const source = await loadAsset('standard_fonts/LiberationSans-Regular.ttf'), original = readTrueTypeMetrics(source), absent = omitTable(source, 'cmap');
+  const source = await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf'), original = readTrueTypeMetrics(source), absent = omitTable(source, 'cmap');
   const metrics = readTrueTypeMetrics(absent, { requireCmap: false });
   expect(metrics.glyphCount).toBe(original.glyphCount); expect(metrics.widthByGlyph(36)).toBe(original.widthByGlyph(36));
   expect(metrics.unicodeForGlyph(36)).toBeUndefined(); expect(metrics.isUnicode).toBe(false);
@@ -69,7 +69,7 @@ it('permits absent cmap only when requested while retaining metrics and rejectin
 });
 
 it.each([{ omitted: ['post'] }, { omitted: ['post', 'OS/2'] }])('completes missing printer metadata without changing glyphs, hints or existing font metadata: $omitted', async ({ omitted }) => {
-  let source = await loadAsset('standard_fonts/LiberationSans-Regular.ttf');
+  let source = await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf');
   for (const tag of omitted) source = omitTable(source, tag);
   const original = source.slice(), metrics = readTrueTypeMetrics(source), before = tables(source);
   const gid = metrics.glyphId(65), converted = remapTrueTypeCmap(source, metrics.glyphCount, new Map([[65, gid]])), after = tables(converted);
@@ -87,13 +87,13 @@ it.each([{ omitted: ['post'] }, { omitted: ['post', 'OS/2'] }])('completes missi
 });
 
 it('derives bold and italic style from the subset head and refuses an inconsistent glyph count', async () => {
-  const source = omitTable(await loadAsset('standard_fonts/LiberationSans-BoldItalic.ttf'), 'OS/2'), metrics = readTrueTypeMetrics(source), os2 = tables(remapTrueTypeCmap(source, metrics.glyphCount)).get('OS/2');
+  const source = omitTable(await loadAsset('standard_fonts/PageNarratorSans-BoldItalic.ttf'), 'OS/2'), metrics = readTrueTypeMetrics(source), os2 = tables(remapTrueTypeCmap(source, metrics.glyphCount)).get('OS/2');
   const view = new DataView(os2.buffer, os2.byteOffset, os2.length); expect(view.getUint16(4)).toBe(700); expect(view.getUint16(62)).toBe(33);
   expect(() => remapTrueTypeCmap(source, metrics.glyphCount - 1)).toThrow(/Invalid subset font metrics/);
 });
 
 it.each([{ omitted: ['name'] }, { omitted: ['name', 'OS/2', 'post'] }])('adds only missing browser naming metadata to a PDF subset: $omitted', async ({ omitted }) => {
-  let source = await loadAsset('standard_fonts/LiberationSans-Regular.ttf');
+  let source = await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf');
   for (const tag of omitted) source = omitTable(source, tag);
   const original = source.slice(), metrics = readTrueTypeMetrics(source), before = tables(source), gid = metrics.glyphId(65);
   const converted = remapTrueTypeCmap(source, metrics.glyphCount, new Map([[65, gid]])), after = tables(converted), name = after.get('name');
@@ -118,7 +118,7 @@ it.each([{ omitted: ['name'] }, { omitted: ['name', 'OS/2', 'post'] }])('adds on
 });
 
 it('preserves a present malformed name table instead of silently replacing it', async () => {
-  const source = await loadAsset('standard_fonts/LiberationSans-Regular.ttf'), name = tables(source).get('name');
+  const source = await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf'), name = tables(source).get('name');
   new DataView(name.buffer, name.byteOffset, name.length).setUint16(0, 0xffff);
   const original = source.slice(), metrics = readTrueTypeMetrics(source), converted = remapTrueTypeCmap(source, metrics.glyphCount);
   expect(source).toEqual(original); expect(tables(converted).get('name')).toEqual(name);

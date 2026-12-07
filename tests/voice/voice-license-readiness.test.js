@@ -6,24 +6,18 @@ import omniVoiceCatalog from '../../src/tts/omnivoice/speaker-data.js';
 import { getOmniVoiceVoiceId } from '../../src/tts/omnivoice/voice-id.js';
 import voiceScores from '../../tooling/config/omnivoice-voice-scores.json';
 
-describe('current release voice license readiness', () => {
-  it('keeps the bundled Vite helper attribution aligned with the locked build version', () => {
-    const lock = JSON.parse(readFileSync(new URL('../../package-lock.json', import.meta.url), 'utf8'));
-    const notices = readFileSync(new URL('../../extension/public/legal/THIRD_PARTY_NOTICES.txt', import.meta.url), 'utf8');
-    expect(notices).toContain(`https://github.com/vitejs/vite/tree/v${lock.packages['node_modules/vite'].version}`);
-  });
+// 554 cards derived from CC0 recordings and 63 designed without a recording.
+const CATALOG_SIZE = 617;
 
-  it('ships the downloaded cleanup model attribution and Kokoro training-source credits', () => {
+describe('current release voice license readiness', () => {
+  it('cleans personal voice samples with original code and keeps the Kokoro training-source credits', () => {
     const notices = readFileSync(new URL('../../extension/public/legal/THIRD_PARTY_NOTICES.txt', import.meta.url), 'utf8');
-    const worker = readFileSync(new URL('../../src/tts/omnivoice/reference-cleanup-worker.js', import.meta.url), 'utf8');
-    const exportBase = worker.match(/const BASE = '([^']+)'/u)?.[1];
-    expect(exportBase).toBeTruthy();
-    const [, modelId, revision] = exportBase.match(/^https:\/\/huggingface.co\/(.+)\/resolve\/([a-f0-9]{40})$/u);
-    expect(notices).toContain(`https://huggingface.co/${modelId}`);
-    expect(notices).toContain(revision);
+    const cleanup = readFileSync(new URL('../../src/tts/omnivoice/reference-cleanup.js', import.meta.url), 'utf8');
+    expect(cleanup).toContain('SPDX-License-Identifier: GPL-3.0-or-later');
+    expect(cleanup).not.toMatch(/https?:\/\/|Worker|InferenceSession/u);
+    expect(notices).not.toMatch(/Sidon|Descript/u);
     for (const file of ['Sidon-NOTICE.txt', 'Sidon-MIT.txt', 'Descript-Audio-Codec-MIT.txt']) {
-      expect(notices).toContain(file);
-      expect(existsSync(new URL(`../../extension/public/legal/${file}`, import.meta.url)), file).toBe(true);
+      expect(existsSync(new URL(`../../extension/public/legal/${file}`, import.meta.url)), file).toBe(false);
     }
     expect(notices).toContain('Koniwa');
     expect(notices).toContain('SIWIS');
@@ -43,14 +37,21 @@ describe('current release voice license readiness', () => {
       .toContain('META LLAMA 3 COMMUNITY LICENSE AGREEMENT');
   });
 
-  it('keeps attribution and generation details for every OmniVoice card', () => {
+  it('keeps CC0 attribution or design provenance for every OmniVoice card', () => {
     const hash = expect.stringMatching(/^[a-f0-9]{64}$/u);
-    expect(omniVoiceCatalog.speakers).toHaveLength(831);
+    expect(omniVoiceCatalog.speakers).toHaveLength(CATALOG_SIZE);
     for (const speaker of omniVoiceCatalog.speakers) {
+      if (speaker.source?.kind === 'generated') {
+        // Designed from a gender cue alone: no recording, so no dataset terms.
+        expect(speaker.source.generation, speaker.id).toMatchObject({ modelRevision: OMNIVOICE_DATA.revision, lang: speaker.lang,
+          seed: speaker.seed, instruct: speaker.gender, nativeGeneratedCodes: true, generatedWavSha256: hash });
+        expect(getOmniVoiceVoiceId(speaker)).toBe(`${speaker.lang}-${speaker.gender}-gen-${speaker.hash.slice(0, 12)}`);
+        continue;
+      }
       expect(speaker.source, speaker.id).toMatchObject({
         kind: 'recording-derived',
         dataset: expect.any(String),
-        license: expect.stringMatching(/^(?:CC0-1\.0|CC-BY-4\.0|CC-BY-SA-4\.0|Apache-2\.0)$/u),
+        license: 'CC0-1.0',
         attribution: expect.any(String),
         url: expect.stringMatching(/^https:\/\//u),
         audioSha256: hash,
@@ -68,7 +69,7 @@ describe('current release voice license readiness', () => {
   });
 
   it('binds every voice score to the shipped card', () => {
-    expect(Object.keys(voiceScores.voices)).toHaveLength(831);
+    expect(Object.keys(voiceScores.voices)).toHaveLength(CATALOG_SIZE);
     for (const speaker of omniVoiceCatalog.speakers) {
       const score = voiceScores.voices[getOmniVoiceVoiceId(speaker)];
       expect(score.hash).toBe(speaker.hash);
@@ -92,9 +93,10 @@ describe('current release voice license readiness', () => {
         license: 'CC0-1.0',
       });
     }
-    const notice = readFileSync(new URL('../../extension/public/legal/CommonVoice-NOTICE.txt', import.meta.url), 'utf8');
+    const notice = readFileSync(new URL('../../extension/public/legal/THIRD_PARTY_NOTICES.txt', import.meta.url), 'utf8');
     expect(notice).toContain('Mozilla Common Voice Corpus 17.0');
     expect(notice).toContain('8262c16bf297c87a9cd88c51997c4758ed7a8ba2');
+    expect(notice).toContain('prohibit attempts to identify speakers');
   });
 
   it('uses the new licensed OmniVoice bridge and excludes the former vendored executable', () => {
@@ -140,9 +142,12 @@ describe('current release voice license readiness', () => {
     expect(notices).toContain('Apache License 2.0');
     expect(notices).not.toContain('@mozilla/readability');
     expect(notices).toContain('CMUdict');
-    expect(notices).toContain('GPL-3.0-only');
-    expect(notices).toContain('Adobe glyph-name');
-    expect(notices).toContain('Unicode 3.2');
+    expect(notices).not.toContain('GPL-3.0-only');
+    expect(notices).toContain('Adobe PDF character data (downloaded when needed, not included)');
+    for (const file of ['CMUdict-LICENSE.txt', 'Pronunciation-DATA-NOTICE.txt', 'Adobe-BSD-3-Clause-LICENSE.txt']) {
+      expect(existsSync(new URL(`../../extension/public/legal/${file}`, import.meta.url)), file).toBe(false);
+    }
+    expect(notices).not.toContain('Unicode 3.2');
     expect(notices).not.toContain('assets/transformers.web.js file is modified from upstream');
     expect(notices).not.toContain('The bundled Tesseract worker');
     expect(notices).not.toContain('Packaged separately under onnx/omnivoice/');

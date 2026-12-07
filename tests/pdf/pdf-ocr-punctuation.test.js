@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { analyzePunctuationSource, mergePunctuationSource } from '../../src/lib/pdf-ocr-punctuation.js';
 import { boundedPdfOcrVerifier } from '../../src/lib/pdf-ocr-independent.js';
-import { normalizeTesseractLine } from '../../src/engines/tesseract-line-recognizer.js';
 
 const copies = [];
 class PixelCanvas {
@@ -186,11 +185,6 @@ it('copies source pixels without moving coordinates and exposes real right conte
       expect(input.data.subarray(y * 130 * 4, (y * 130 + 120) * 4)).toEqual(original.subarray(y * 120 * 4, (y + 1) * 120 * 4));
       expect(input.data.subarray((y * 130 + 120) * 4, (y + 1) * 130 * 4)).toEqual(new Uint8ClampedArray(40).fill(255));
     }
-    const unmarked = { data: Uint8Array.from(input.data), width: 130, height: 50 };
-    for (let y = 31; y < 33; y++) for (let x = 111; x < 113; x++) unmarked.data.set([255, 255, 255, 255], (y * 130 + x) * 4);
-    const region = { left: 10, top: 10, cropWidth: 110, cropHeight: 30 };
-    expect(normalizeTesseractLine({ data: input.data, width: 130, height: 50 }, region).data)
-      .not.toEqual(normalizeTesseractLine(unmarked, region).data);
     return checked;
   });
   const result = await boundedPdfOcrVerifier(recognize).verifySpacing(canvas, f.primary);

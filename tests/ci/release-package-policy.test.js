@@ -29,6 +29,36 @@ async function withPackage(run) {
 }
 
 describe('on-demand voice package policy', () => {
+  it.each(['FoxitSerif.pfb', 'FoxitSymbol.pfb', 'FoxitDingbats.pfb', 'LICENSE_FOXIT', 'LiberationSans-Regular.ttf', 'LICENSE_LIBERATION'])('rejects retired standard font material %s', async name => withPackage(async (root, put) => {
+    put('assets/pdf-data/standard_fonts/' + name);
+    await expect(assertReleasePackage(root, { packageVersion: '1.1.1' })).rejects.toThrow(/retired standard font/);
+  }));
+
+  it.each(['FoxitFixed.pfb', 'FoxitFixedBold.pfb', 'FoxitFixedItalic.pfb', 'FoxitFixedBoldItalic.pfb'])(
+    'rejects retired Courier assets even beside the original family: %s', async name => withPackage(async (root, put) => {
+      put('assets/pdf-data/standard_fonts/' + name, 'retired font');
+      await expect(assertReleasePackage(root, { packageVersion: '1.1.1' })).rejects.toThrow(/retired Courier/);
+    }),
+  );
+  it.each(['FoxitFixed.pfb', 'FoxitFixedBold.pfb', 'FoxitFixedItalic.pfb', 'FoxitFixedBoldItalic.pfb'])(
+    'rejects retired Courier bytes under an unrelated filename: %s', async name => withPackage(async (root, put) => {
+      put('assets/renamed-font.dat', readFileSync('node_modules/pdfjs-dist/standard_fonts/' + name));
+      await expect(assertReleasePackage(root, { packageVersion: '1.1.1' })).rejects.toThrow(/retired Courier/);
+    }),
+  );
+  it('rejects an altered original Courier asset', async () => withPackage(async (root, put) => {
+    put('assets/pdf-data/standard_fonts/PageNarratorCourier-Regular.cff', 'altered font');
+    await expect(assertReleasePackage(root, { packageVersion: '1.1.1' })).rejects.toThrow(/Qualified Courier artifact mismatch/);
+  }));
+  it.each([
+    ['assets/preload-helper.js', 'export {};'],
+    ['assets/renamed.js', 'const __vite__mapDeps = () => [];'],
+    ['src/renamed.html', '<script src="vite/modulepreload-polyfill"></script>'],
+  ])('rejects Vite runtime leftovers in final packaged files: %s', async (path, source) => withPackage(async (root, put) => {
+    put(path, source);
+    await expect(assertReleasePackage(root, { packageVersion: '1.1.1' })).rejects.toThrow(/Vite browser runtime/);
+  }));
+
   it.each(['.env', 'assets/.env.local', '.dev.vars', 'private.pem', 'assets/private.key'])(
     'rejects private configuration or keys: %s', async (file) => withPackage(async (root, put) => {
       put(file, 'private configuration');
@@ -59,15 +89,8 @@ describe('on-demand voice package policy', () => {
     await expect(assertReleasePackage(root, { packageVersion: '1.1.1' })).rejects.toThrow('legal/GPL-3.0.txt');
   }));
 
-  it.each(['Font-Awesome-LICENSE.txt', 'MarVoSym-OFL.txt', 'PDF-Symbols-NOTICE.txt'])(
-    'requires the retained font-symbol data notice %s', async name => withPackage(async root => {
-      rmSync(join(root, 'legal', name));
-      await expect(assertReleasePackage(root, { packageVersion: '1.1.1' })).rejects.toThrow(`legal/${name}`);
-    }),
-  );
-
-  it.each(['Sidon-NOTICE.txt', 'Sidon-MIT.txt', 'Descript-Audio-Codec-MIT.txt'])(
-    'requires the cleanup model notice %s', async name => withPackage(async (root) => {
+  it.each(['Apache-2.0.txt', 'Meta-Llama-3-LICENSE.txt', 'Boson-Higgs-Audio-2-LICENSE.txt'])(
+    'requires the retained notice %s', async name => withPackage(async (root) => {
       rmSync(join(root, 'legal', name), { force: true });
       await expect(assertReleasePackage(root, { packageVersion: '1.1.1' })).rejects.toThrow(`legal/${name}`);
     }),
@@ -128,7 +151,7 @@ describe('release package script-interpreter guard', () => {
       'assets/pdf-engine/pdf.wasm',
       'native/ocr-engine.wasm',
       'native/kokoro-engine.wasm',
-      'assets/ocr/english-lstm.bin',
+      'assets/ocr/line-recognizer.onnx',
     ]) {
       expect(findScriptInterpreter(filePath, 'export default 1;'), filePath).toBeNull();
     }

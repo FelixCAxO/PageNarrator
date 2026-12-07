@@ -27,6 +27,16 @@ export function miniatureCidCff() {
     index([dict([privateDict.length, privateAt], [18])]), privateDict]);
 }
 
+export function miniatureNameKeyedCff() {
+  const header = Uint8Array.of(1, 0, 4, 4), name = index([Buffer.from('OriginalNamed')]), empty = index([]);
+  const charset = Uint8Array.of(0, 0, 35, 0, 34); // GID 1 is B and GID 2 is A.
+  const glyph = x => charstring([[[x, 0], 21], [[100, 0, 0, 200, -100, 0], 5], [[], 14]]);
+  const glyphs = index([Uint8Array.of(14), glyph(100), glyph(300)]);
+  const top = start => join([dict([start], [15]), dict([start + charset.length], [17])]);
+  const start = header.length + name.length + index([top(0)]).length + 2 * empty.length;
+  return join([header, name, index([top(start)]), empty, empty, charset, glyphs]);
+}
+
 export function verticalCidCffPdf() {
   return simplePdf('BT /F1 30 Tf 1 0 0 1 400 700 Tm <41814141> Tj 1 0 0 1 340 700 Tm <418141> Tj ET', {
     font: '/Type /Font /Subtype /Type0 /BaseFont /OriginalCID /Encoding /90ms-RKSJ-V /DescendantFonts [6 0 R]',

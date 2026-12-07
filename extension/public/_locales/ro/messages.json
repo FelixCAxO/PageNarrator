@@ -122,14 +122,6 @@
   "ui_34c2939b": {
     "message": "Se elimină zgomotul de fundal…"
   },
-  "ui_cd4b50fc": {
-    "message": "Se descarcă modelul de reducere a zgomotului… $arg1$%",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      }
-    }
-  },
   "ui_db322cc7": {
     "message": "Poți reda sau salva mostra curățată."
   },
@@ -174,11 +166,11 @@
   "ui_3c91213b": {
     "message": "Selectată pentru citire."
   },
-  "ui_1113ba39": {
-    "message": "Se pregătește mostra vocală…"
-  },
   "ui_e0513158": {
     "message": "Mostra vocală este gata."
+  },
+  "ui_1113ba39": {
+    "message": "Se pregătește mostra vocală…"
   },
   "ui_24e89fdd": {
     "message": "Presetarea vocală a fost ștearsă."
@@ -347,6 +339,9 @@
         "content": "$1"
       }
     }
+  },
+  "ui_3e922f09": {
+    "message": "Creați o presetare personală a vocii în Setările vocii."
   },
   "ui_2c9ef2b2": {
     "message": "Se citește: $arg1$",
@@ -836,9 +831,6 @@
       }
     }
   },
-  "ui_3e922f09": {
-    "message": "Creați o presetare personală a vocii în Setările vocii."
-  },
   "ui_b7e3509c": {
     "message": "Omite fragmentele de cod"
   },
@@ -940,8 +932,8 @@
   "ui_ad9033da": {
     "message": "OmniVoice Voice Cloning"
   },
-  "ui_e762d1dd": {
-    "message": "Zece voci în engleză. Celelalte limbi trec la OmniVoice, dacă este acceptat. Configurarea inițială: aproximativ 93 MB pentru CPU sau 326 MB pentru GPU. O altă voce necesită aproximativ 0,5 MB. Vocea salvată se păstrează."
+  "ui_19645774": {
+    "message": "Zece voci în engleză. Celelalte limbi trec la OmniVoice, dacă este acceptat. Configurarea inițială: aproximativ 98 MB pentru CPU sau 331 MB pentru GPU. O altă voce necesită aproximativ 0,5 MB. Vocea salvată se păstrează."
   },
   "ui_2c04fde6": {
     "message": "Setări vocale"
@@ -1048,6 +1040,9 @@
   "ui_1688a6f4": {
     "message": "Opacitatea cuvântului"
   },
+  "ui_0ec24245": {
+    "message": "Detalii"
+  },
   "ui_0583096b": {
     "message": "Transcriere"
   },
@@ -1092,9 +1087,6 @@
   },
   "ui_048ca959": {
     "message": "Pași pentru remediere"
-  },
-  "ui_0ec24245": {
-    "message": "Detalii"
   },
   "ui_4ff448da": {
     "message": "Reia citirea"
@@ -1276,8 +1268,8 @@
   "ui_905bc62f": {
     "message": "Folosește mostra originală"
   },
-  "ui_67b9602a": {
-    "message": "Opțional. Rulează pe acest dispozitiv cu WebGPU și descarcă aproximativ 493 MB la prima utilizare."
+  "ui_191c50d2": {
+    "message": "Opțional. Reduce zgomotul de fond constant pe acest dispozitiv, fără descărcare."
   },
   "ui_026775c1": {
     "message": "Numele presetării"
@@ -1440,5 +1432,8 @@
   },
   "ui_ce24479d": {
     "message": "Acest PDF nu a putut fi deschis."
+  },
+  "ui_eeaf74e7": {
+    "message": "Acest PDF necesită o descărcare unică a datelor de caractere. Conectează-te la internet și redeschide-l."
   }
 }

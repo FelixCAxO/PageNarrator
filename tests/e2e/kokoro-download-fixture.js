@@ -1,10 +1,11 @@
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { openExtensionPage } from './extension-fixture.js';
 import browserModels from '../fixtures/browser-speech-models.json' with { type: 'json' };
 import { OMNIVOICE_ENCODER_DATA } from '../../src/tts/omnivoice/reference-encoder.js';
+import { PRONUNCIATION_CACHE, PRONUNCIATION_SOURCES } from '../../src/tts/kokoro/pronunciation-data.js';
 
 const MODEL_ID = 'onnx-community/Kokoro-82M-v1.0-ONNX';
 const MODEL_REVISION = '1939ad2a8e416c0acfeecc08a694d14ef25f2231';
@@ -24,7 +25,7 @@ export async function seedKokoroModelCache(context, { live = false } = {}) {
   if (live) return;
   const page = await openExtensionPage(context, 'popup');
   try {
-    await page.evaluate(async (prefix) => {
+    await page.evaluate(async ({ prefix, dictionaries, dictionaryCache }) => {
       const modelCache = await caches.open('transformers-cache');
       for (const file of ['config.json', 'tokenizer.json', 'tokenizer_config.json', 'onnx/model.onnx', 'onnx/model_quantized.onnx']) {
         const url = `${prefix}${file}`;
@@ -36,7 +37,12 @@ export async function seedKokoroModelCache(context, { live = false } = {}) {
       const response = await fetch(voiceUrl);
       if (!response.ok) throw new Error(`Voice fixture failed: ${response.status}`);
       await (await caches.open('kokoro-voices')).put(voiceUrl, response);
-    }, KOKORO_DOWNLOAD_PREFIX);
+      for (const url of dictionaries) {
+        const dictionary = await fetch(url);
+        if (!dictionary.ok) throw new Error(`Pronunciation fixture failed: ${url} (${dictionary.status})`);
+        await (await caches.open(dictionaryCache)).put(url, dictionary);
+      }
+    }, { prefix: KOKORO_DOWNLOAD_PREFIX, dictionaries: PRONUNCIATION_SOURCES.map(file => file.url), dictionaryCache: PRONUNCIATION_CACHE });
   } finally {
     await page.close();
   }
@@ -47,7 +53,23 @@ export async function seedKokoroModelCache(context, { live = false } = {}) {
 export async function routeKokoroModelFiles(context, { live = false } = {}) {
   const fixtureRoot = path.resolve(process.env.PN_KOKORO_FIXTURE_DIR || '.cache/kokoro', MODEL_ID);
   if (!live && !existsSync(path.join(fixtureRoot, 'onnx/model_quantized.onnx'))) throw new Error('Kokoro test fixtures are missing. Run npm run test:models before browser tests.');
-  return routeModelFiles(context, { live, fixtureRoot, prefix: KOKORO_DOWNLOAD_PREFIX });
+  const models = await routeModelFiles(context, { live, fixtureRoot, prefix: KOKORO_DOWNLOAD_PREFIX });
+  // The pronunciation dictionaries come from GitHub on first Kokoro use; replay the pinned copies
+  // that node tooling/scripts/build-pronunciation-data.mjs keeps in .cache/pronunciation.
+  const dictionaryRequests = [];
+  let dictionariesOffline = false;
+  await context.route('https://raw.githubusercontent.com/**', route => {
+    const file = PRONUNCIATION_SOURCES.find(source => source.url === route.request().url());
+    if (!file) return route.fallback();
+    dictionaryRequests.push(file.url);
+    if (dictionariesOffline) return route.abort('internetdisconnected');
+    if (live) return route.continue();
+    return route.fulfill({ body: readFileSync(path.resolve('.cache/pronunciation', file.path)),
+      headers: { 'access-control-allow-origin': '*', 'cross-origin-resource-policy': 'cross-origin' } });
+  });
+  return { ...models, dictionaryRequests,
+    setDictionariesOffline: value => { dictionariesOffline = value; },
+    setOffline: value => { dictionariesOffline = value; models.setOffline(value); } };
 }
 
 export async function routeOmniVoiceModelFiles(context, { includeEncoder = false } = {}) {

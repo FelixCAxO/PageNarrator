@@ -29,7 +29,7 @@ function embedded(font, text, unicode = '', outline = true) {
 async function payload(data) { const core = await createPdfDocumentCore(data, options); try { return await core.pagePayload(1); } finally { core.destroy(); } }
 
 it('rebuilds named-encoding subset cmaps from retained GIDs without unused out-of-range entries', async () => {
-  const subset = subsetCmap(await loadAsset('standard_fonts/LiberationSans-Regular.ttf')), original = subset.bytes.slice();
+  const subset = subsetCmap(await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf')), original = subset.bytes.slice();
   expect(readTrueTypeMetrics(subset.bytes).glyphId(66)).toBe(subset.glyphCount + 5);
   const data = embedded(subset.bytes, 'A'), actual = await payload(data), converted = readTrueTypeMetrics(actual.fonts[0].bytes);
   expect(subset.bytes).toEqual(original); expect(converted.glyphId(65)).toBe(subset.gid); expect(converted.glyphId(66)).toBe(0);
@@ -49,12 +49,12 @@ it('rebuilds named-encoding subset cmaps from retained GIDs without unused out-o
 });
 
 it('rejects a used absent cmap glyph even when PDF widths avoid native metric lookup', async () => {
-  const { bytes } = subsetCmap(await loadAsset('standard_fonts/LiberationSans-Regular.ttf'));
+  const { bytes } = subsetCmap(await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf'));
   await expect(payload(embedded(bytes, 'B', '', false))).rejects.toMatchObject({ code: 'pdf_corrupt', message: 'Simple font cmap references an absent glyph.' });
 });
 
 it('paints the selected encoded GID and preserves its outline when ToUnicode names another character', async () => {
-  const font = await loadAsset('standard_fonts/LiberationSans-Regular.ttf'), subset = subsetCmap(font);
+  const font = await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf'), subset = subsetCmap(font);
   const actual = await payload(embedded(subset.bytes, 'A', 'begincmap 1 beginbfchar <41> <0058> endbfchar endcmap'));
   const plain = await payload(embedded(font, 'A')), glyph = actual.commands.find(command => command.op === 'text').glyphs[0];
   expect(actual.items[0].str).toBe('X'); expect(actual.items[0].width).toBeCloseTo(4.8);

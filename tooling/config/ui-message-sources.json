@@ -52,151 +52,152 @@
       "src/lib\\pdf-reading-progress.js:9"
     ]
   },
+  "ui_eeaf74e7": {
+    "source": "This PDF needs a one-time download of character data. Connect to the internet and reopen it.",
+    "locations": [
+      "src/pdf-viewer.js:891"
+    ]
+  },
   "ui_27c010d6": {
     "source": "Cancelled.",
     "locations": [
-      "src/personal-voices.js:102"
+      "src/personal-voices.js:114"
     ]
   },
   "ui_9d3f7d31": {
     "source": "The personal voice action failed.",
     "locations": [
-      "src/personal-voices.js:102"
+      "src/personal-voices.js:114"
     ]
   },
   "ui_5367d8de": {
     "source": "OmniVoice requires WebGPU with fp16 support.",
     "locations": [
-      "src/personal-voices.js:111"
+      "src/personal-voices.js:123"
     ]
   },
   "ui_34c2939b": {
     "source": "Cleaning up background noise…",
     "locations": [
-      "src/personal-voices.js:135"
-    ]
-  },
-  "ui_cd4b50fc": {
-    "source": "Downloading noise cleanup model… $1%",
-    "locations": [
-      "src/personal-voices.js:139"
+      "src/personal-voices.js:151"
     ]
   },
   "ui_db322cc7": {
     "source": "Cleaned clip ready to play or save.",
     "locations": [
-      "src/personal-voices.js:145"
+      "src/personal-voices.js:156"
     ]
   },
   "ui_24b6564c": {
     "source": "Noise cleanup unavailable. Your original clip is ready to save.",
     "locations": [
-      "src/personal-voices.js:148"
+      "src/personal-voices.js:159"
     ]
   },
   "ui_f035394f": {
     "source": "Clip ready to play or save.",
     "locations": [
-      "src/personal-voices.js:156",
-      "src/personal-voices.js:191"
+      "src/personal-voices.js:167",
+      "src/personal-voices.js:202"
     ]
   },
   "ui_611ed81e": {
     "source": "Recording…",
     "locations": [
-      "src/personal-voices.js:176"
+      "src/personal-voices.js:187"
     ]
   },
   "ui_514244f6": {
     "source": "Microphone recording is unavailable.",
     "locations": [
-      "src/personal-voices.js:193"
+      "src/personal-voices.js:204"
     ]
   },
   "ui_a8d5e97d": {
     "source": "Allow microphone access to record a clip.",
     "locations": [
-      "src/personal-voices.js:194"
+      "src/personal-voices.js:205"
     ]
   },
   "ui_7bcd5d33": {
     "source": "No microphone was found.",
     "locations": [
-      "src/personal-voices.js:195"
+      "src/personal-voices.js:206"
     ]
   },
   "ui_f6233044": {
     "source": "Choose an audio file or record a clip.",
     "locations": [
-      "src/personal-voices.js:211"
+      "src/personal-voices.js:222"
     ]
   },
   "ui_b1cbd878": {
     "source": "Enter a preset name and the words spoken in the recording.",
     "locations": [
-      "src/personal-voices.js:212"
+      "src/personal-voices.js:223"
     ]
   },
   "ui_a81b3b51": {
     "source": "Encoding the voice sample…",
     "locations": [
-      "src/personal-voices.js:214",
-      "src/personal-voices.js:216"
+      "src/personal-voices.js:225",
+      "src/personal-voices.js:227"
     ]
   },
   "ui_7c9f5f3f": {
     "source": "Downloading voice encoder… $1%",
     "locations": [
-      "src/personal-voices.js:216"
+      "src/personal-voices.js:227"
     ]
   },
   "ui_ab85ff73": {
     "source": "Voice preset saved.",
     "locations": [
-      "src/personal-voices.js:226"
+      "src/personal-voices.js:237"
     ]
   },
   "ui_3c91213b": {
     "source": "Selected for reading.",
     "locations": [
-      "src/personal-voices.js:235"
-    ]
-  },
-  "ui_1113ba39": {
-    "source": "Preparing voice preview…",
-    "locations": [
-      "src/personal-voices.js:243"
+      "src/personal-voices.js:246"
     ]
   },
   "ui_e0513158": {
     "source": "Voice preview ready.",
     "locations": [
-      "src/personal-voices.js:257"
+      "src/personal-voices.js:256",
+      "src/personal-voices.js:280"
+    ]
+  },
+  "ui_1113ba39": {
+    "source": "Preparing voice preview…",
+    "locations": [
+      "src/personal-voices.js:261"
     ]
   },
   "ui_24e89fdd": {
     "source": "Voice preset deleted.",
     "locations": [
-      "src/personal-voices.js:269"
+      "src/personal-voices.js:289"
     ]
   },
   "ui_c08b976a": {
     "source": "Working…",
     "locations": [
-      "src/popup.js:109"
+      "src/popup.js:110"
     ]
   },
   "ui_059a0144": {
     "source": "$1 voice",
     "locations": [
-      "src/popup.js:143"
+      "src/popup.js:144"
     ]
   },
   "ui_27d1a499": {
     "source": "Voice",
     "locations": [
-      "src/popup.js:143",
-      "src/lib\\reader-engine-voice-settings-controller.js:269",
+      "src/popup.js:144",
+      "src/lib\\reader-engine-voice-settings-controller.js:268",
       "src/popup.html",
       "src/reader-engine.html"
     ]
@@ -204,57 +205,57 @@
   "ui_85d257a6": {
     "source": "Processing: WebGPU (dedicated GPU)",
     "locations": [
-      "src/popup.js:157"
+      "src/popup.js:158"
     ]
   },
   "ui_ea65fbf2": {
     "source": "Processing: WebGPU (integrated GPU)",
     "locations": [
-      "src/popup.js:159"
+      "src/popup.js:160"
     ]
   },
   "ui_4e4b8680": {
     "source": "Processing: WebGPU",
     "locations": [
-      "src/popup.js:160"
+      "src/popup.js:161"
     ]
   },
   "ui_7d6c19ce": {
     "source": "Processing: CPU / WebAssembly (slower)",
     "locations": [
-      "src/popup.js:162"
+      "src/popup.js:163"
     ]
   },
   "ui_5c338a74": {
     "source": "Processing shown after reading starts.",
     "locations": [
-      "src/popup.js:163",
+      "src/popup.js:164",
       "src/popup.html"
     ]
   },
   "ui_c513493a": {
     "source": "Preparing local voice… $1%",
     "locations": [
-      "src/popup.js:189"
+      "src/popup.js:190"
     ]
   },
   "ui_642babee": {
     "source": "Voice preparation failed. Try again.",
     "locations": [
-      "src/popup.js:191"
+      "src/popup.js:192"
     ]
   },
   "ui_523c0c96": {
     "source": "Missing voice files download from Hugging Face before setup.",
     "locations": [
-      "src/popup.js:192",
+      "src/popup.js:193",
       "src/popup.html"
     ]
   },
   "ui_8036af59": {
     "source": "Retry",
     "locations": [
-      "src/popup.js:194",
+      "src/popup.js:195",
       "src/lib/error-registry.js:pdf_access.actionLabel",
       "src/lib/error-registry.js:pdf_network.actionLabel",
       "src/lib/error-registry.js:pdf_unknown.actionLabel"
@@ -263,14 +264,14 @@
   "ui_fb625aee": {
     "source": "Prepare voice",
     "locations": [
-      "src/popup.js:194",
+      "src/popup.js:195",
       "src/popup.html"
     ]
   },
   "ui_b9328a4d": {
     "source": "$1 section",
     "locations": [
-      "src/popup.js:198",
+      "src/popup.js:199",
       "src/lib\\reader-engine-view.js:532",
       "src/lib\\reader-engine-view.js:540"
     ]
@@ -278,7 +279,7 @@
   "ui_c88f9f9a": {
     "source": "$1 sections",
     "locations": [
-      "src/popup.js:198",
+      "src/popup.js:199",
       "src/lib\\reader-engine-view.js:532",
       "src/lib\\reader-engine-view.js:540"
     ]
@@ -286,7 +287,7 @@
   "ui_a133c549": {
     "source": "Available when reading starts",
     "locations": [
-      "src/popup.js:198",
+      "src/popup.js:199",
       "src/popup.html",
       "src/popup.html"
     ]
@@ -294,7 +295,7 @@
   "ui_1d9bdb7f": {
     "source": "Transcript appears when text loads.",
     "locations": [
-      "src/popup.js:211",
+      "src/popup.js:212",
       "src/lib\\reader-engine-view.js:7",
       "src/popup.html",
       "src/reader-engine.html"
@@ -303,29 +304,29 @@
   "ui_fe92f855": {
     "source": "Current page",
     "locations": [
-      "src/popup.js:291",
+      "src/popup.js:292",
       "src/popup.html"
     ]
   },
   "ui_bf0c7feb": {
     "source": "Preparing…",
     "locations": [
-      "src/popup.js:297",
       "src/popup.js:298",
-      "src/popup.js:481",
+      "src/popup.js:299",
+      "src/popup.js:496",
       "src/popup.html"
     ]
   },
   "ui_3d77a20f": {
     "source": "Preparing voice… $1%",
     "locations": [
-      "src/popup.js:297"
+      "src/popup.js:298"
     ]
   },
   "ui_454d1d8a": {
     "source": "Resume",
     "locations": [
-      "src/popup.js:302",
+      "src/popup.js:303",
       "src/lib\\reader-engine-view.js:89",
       "src/reader-engine.html"
     ]
@@ -333,7 +334,7 @@
   "ui_44f9bf2d": {
     "source": "Pause",
     "locations": [
-      "src/popup.js:302",
+      "src/popup.js:303",
       "src/lib\\reader-engine-view.js:72",
       "src/popup.html"
     ]
@@ -341,8 +342,8 @@
   "ui_f3de41d3": {
     "source": "Ready to read",
     "locations": [
-      "src/popup.js:308",
-      "src/popup.js:308",
+      "src/popup.js:309",
+      "src/popup.js:309",
       "src/lib\\reader-engine-view.js:22",
       "src/popup.html",
       "src/reader-engine.html"
@@ -351,13 +352,13 @@
   "ui_9283b625": {
     "source": "Preparing voice…",
     "locations": [
-      "src/popup.js:308"
+      "src/popup.js:309"
     ]
   },
   "ui_5ee7339b": {
     "source": "Reading",
     "locations": [
-      "src/popup.js:308",
+      "src/popup.js:309",
       "src/lib\\reader-engine-reading-state-renderer.js:79",
       "src/reader-engine.html"
     ]
@@ -365,7 +366,7 @@
   "ui_de281feb": {
     "source": "Paused",
     "locations": [
-      "src/popup.js:308",
+      "src/popup.js:309",
       "src/lib\\reader-engine-reading-state-renderer.js:79",
       "src/lib\\reader-engine-view.js:86"
     ]
@@ -373,13 +374,13 @@
   "ui_a7b2cec3": {
     "source": "Finished",
     "locations": [
-      "src/popup.js:308"
+      "src/popup.js:309"
     ]
   },
   "ui_5d640b9c": {
     "source": "Needs attention",
     "locations": [
-      "src/popup.js:308",
+      "src/popup.js:309",
       "src/lib\\reader-engine-error-notices.js:68",
       "src/reader-engine.html"
     ]
@@ -441,7 +442,7 @@
   "ui_58de2772": {
     "source": "Normal",
     "locations": [
-      "src/lib\\playback-settings.js:46",
+      "src/lib\\playback-settings.js:47",
       "src/popup.html",
       "src/reader-engine.html",
       "src/reader-engine.html"
@@ -450,13 +451,20 @@
   "ui_99f0d384": {
     "source": "Faster",
     "locations": [
-      "src/lib\\playback-settings.js:47"
+      "src/lib\\playback-settings.js:48"
     ]
   },
   "ui_f6adf6a7": {
     "source": "$1s slower",
     "locations": [
-      "src/lib\\playback-settings.js:50"
+      "src/lib\\playback-settings.js:51"
+    ]
+  },
+  "ui_3e922f09": {
+    "source": "Create a personal voice preset in Voice settings.",
+    "locations": [
+      "src/lib\\playback-settings.js:144",
+      "src/lib\\reader-engine-voice-settings-controller.js:610"
     ]
   },
   "ui_2c9ef2b2": {
@@ -960,134 +968,128 @@
   "ui_b9775b3a": {
     "source": "Experimental - quality not validated",
     "locations": [
-      "src/lib\\reader-engine-voice-settings-controller.js:118"
+      "src/lib\\reader-engine-voice-settings-controller.js:117"
     ]
   },
   "ui_c6b4d959": {
     "source": "$1 - adjusted",
     "locations": [
-      "src/lib\\reader-engine-voice-settings-controller.js:298"
+      "src/lib\\reader-engine-voice-settings-controller.js:297"
     ]
   },
   "ui_b835b751": {
     "source": "slow model loading",
     "locations": [
-      "src/lib\\reader-engine-voice-settings-controller.js:304"
+      "src/lib\\reader-engine-voice-settings-controller.js:303"
     ]
   },
   "ui_4f078920": {
     "source": "slow initial speech generation",
     "locations": [
-      "src/lib\\reader-engine-voice-settings-controller.js:305"
+      "src/lib\\reader-engine-voice-settings-controller.js:304"
     ]
   },
   "ui_007bbfcb": {
     "source": "slow section transitions",
     "locations": [
-      "src/lib\\reader-engine-voice-settings-controller.js:306"
+      "src/lib\\reader-engine-voice-settings-controller.js:305"
     ]
   },
   "ui_794a03d4": {
     "source": "Voice quality was adjusted. Reason: $1.",
     "locations": [
-      "src/lib\\reader-engine-voice-settings-controller.js:308"
+      "src/lib\\reader-engine-voice-settings-controller.js:307"
     ]
   },
   "ui_8f5010a5": {
     "source": "the selected processing method",
     "locations": [
-      "src/lib\\reader-engine-voice-settings-controller.js:309"
+      "src/lib\\reader-engine-voice-settings-controller.js:308"
     ]
   },
   "ui_aa682200": {
     "source": "Voice processing: GPU (WebGPU) with CPU-friendly settings.",
     "locations": [
-      "src/lib\\reader-engine-voice-settings-controller.js:333"
+      "src/lib\\reader-engine-voice-settings-controller.js:332"
     ]
   },
   "ui_3411bb9b": {
     "source": "Voice processing: GPU (WebGPU).",
     "locations": [
-      "src/lib\\reader-engine-voice-settings-controller.js:334"
+      "src/lib\\reader-engine-voice-settings-controller.js:333"
     ]
   },
   "ui_078077a9": {
     "source": "Voice processing: CPU only (WebAssembly) because WebGPU is unavailable.",
     "locations": [
-      "src/lib\\reader-engine-voice-settings-controller.js:337"
+      "src/lib\\reader-engine-voice-settings-controller.js:336"
     ]
   },
   "ui_9e335d53": {
     "source": "Voice processing: CPU only (WebAssembly).",
     "locations": [
-      "src/lib\\reader-engine-voice-settings-controller.js:338"
+      "src/lib\\reader-engine-voice-settings-controller.js:337"
     ]
   },
   "ui_8646aeef": {
     "source": "Voice processing: system voice (browser or operating system).",
     "locations": [
-      "src/lib\\reader-engine-voice-settings-controller.js:340"
+      "src/lib\\reader-engine-voice-settings-controller.js:339"
     ]
   },
   "ui_815f1834": {
     "source": "Voice processing: checked when reading starts.",
     "locations": [
-      "src/lib\\reader-engine-voice-settings-controller.js:342",
+      "src/lib\\reader-engine-voice-settings-controller.js:341",
       "src/reader-engine.html"
     ]
   },
   "ui_19f02581": {
     "source": "Using experimental OmniVoice on WebGPU.",
     "locations": [
-      "src/lib\\reader-engine-voice-settings-controller.js:474"
+      "src/lib\\reader-engine-voice-settings-controller.js:473"
     ]
   },
   "ui_f7c3a723": {
     "source": "Model files download from Hugging Face; speech stays on this device.",
     "locations": [
-      "src/lib\\reader-engine-voice-settings-controller.js:474"
+      "src/lib\\reader-engine-voice-settings-controller.js:473"
     ]
   },
   "ui_411e02b2": {
     "source": "Choose Kokoro if WebGPU is unavailable.",
     "locations": [
-      "src/lib\\reader-engine-voice-settings-controller.js:474"
+      "src/lib\\reader-engine-voice-settings-controller.js:473"
     ]
   },
   "ui_3581ebdf": {
     "source": "Using Kokoro $1 voice.",
     "locations": [
-      "src/lib\\reader-engine-voice-settings-controller.js:476"
+      "src/lib\\reader-engine-voice-settings-controller.js:475"
     ]
   },
   "ui_b6f3e0b5": {
     "source": "Missing voice files download from Hugging Face when you prepare or read.",
     "locations": [
-      "src/lib\\reader-engine-voice-settings-controller.js:476"
+      "src/lib\\reader-engine-voice-settings-controller.js:475"
     ]
   },
   "ui_6813181e": {
     "source": "Speech runs on this device; cached files can be reused offline unless cleared.",
     "locations": [
-      "src/lib\\reader-engine-voice-settings-controller.js:476"
+      "src/lib\\reader-engine-voice-settings-controller.js:475"
     ]
   },
   "ui_95b6ef87": {
     "source": "Experimental quality: $1.",
     "locations": [
-      "src/lib\\reader-engine-voice-settings-controller.js:477"
+      "src/lib\\reader-engine-voice-settings-controller.js:476"
     ]
   },
   "ui_3c2745dc": {
     "source": "No $1 voice is available.",
     "locations": [
-      "src/lib\\reader-engine-voice-settings-controller.js:478"
-    ]
-  },
-  "ui_3e922f09": {
-    "source": "Create a personal voice preset in Voice settings.",
-    "locations": [
-      "src/lib\\reader-engine-voice-settings-controller.js:611"
+      "src/lib\\reader-engine-voice-settings-controller.js:477"
     ]
   },
   "ui_b7e3509c": {
@@ -1195,7 +1197,7 @@
   "ui_1b842ad5": {
     "source": "PageNarrator failed to initialize.",
     "locations": [
-      "src/app\\reader-engine\\reader-engine-session.js:1037"
+      "src/app\\reader-engine\\reader-engine-session.js:1039"
     ]
   },
   "ui_87d977c4": {
@@ -1240,8 +1242,8 @@
       "src/personal-voices.html"
     ]
   },
-  "ui_e762d1dd": {
-    "source": "Ten English voices. Other languages switch to OmniVoice when supported. First setup: about 93 MB on CPU or 326 MB on GPU. Another voice needs about 0.5 MB. Your saved voice is kept.",
+  "ui_19645774": {
+    "source": "Ten English voices. Other languages switch to OmniVoice when supported. First setup: about 98 MB on CPU or 331 MB on GPU. Another voice needs about 0.5 MB. Your saved voice is kept.",
     "locations": [
       "src/popup.html",
       "src/reader-engine.html",
@@ -1483,6 +1485,13 @@
       "src/reader-engine.html"
     ]
   },
+  "ui_0ec24245": {
+    "source": "Details",
+    "locations": [
+      "src/popup.html",
+      "src/reader-engine.html"
+    ]
+  },
   "ui_0583096b": {
     "source": "Transcript",
     "locations": [
@@ -1580,13 +1589,6 @@
   "ui_048ca959": {
     "source": "Recovery steps",
     "locations": [
-      "src/reader-engine.html"
-    ]
-  },
-  "ui_0ec24245": {
-    "source": "Details",
-    "locations": [
-      "src/popup.html",
       "src/reader-engine.html"
     ]
   },
@@ -1960,8 +1962,8 @@
       "src/personal-voices.html"
     ]
   },
-  "ui_67b9602a": {
-    "source": "Optional. Runs on this device using WebGPU and downloads about 493 MB on first use.",
+  "ui_191c50d2": {
+    "source": "Optional. Reduces steady background noise on this device, with no download.",
     "locations": [
       "src/personal-voices.html"
     ]

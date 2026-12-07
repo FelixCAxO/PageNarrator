@@ -40,7 +40,7 @@ export async function loadLocalCidFont(reader, id, descendant, descriptor, loadA
   if (![defaultWidth, ascent, descent].every(Number.isFinite)) corrupt('Invalid local PDF CID font metrics.');
   // Existing licensed bytes register the family only. Required-local guards must
   // succeed before painting; these bytes never supply substituted CJK glyphs.
-  const bytes = await loadAsset('standard_fonts/LiberationSans-Regular.ttf');
+  const bytes = await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf');
   readTrueTypeMetrics(bytes);
   let warned = false;
   return { bytes, family: `PageNarratorPdf${id}`, ascent: ascent / 1000, descent: descent / 1000,

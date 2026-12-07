@@ -122,14 +122,6 @@
   "ui_34c2939b": {
     "message": "Arka plan gürültüsü gideriliyor…"
   },
-  "ui_cd4b50fc": {
-    "message": "Gürültü giderme modeli indiriliyor… %$arg1$",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      }
-    }
-  },
   "ui_db322cc7": {
     "message": "Temizlenen örneği dinleyebilir veya kaydedebilirsiniz."
   },
@@ -174,11 +166,11 @@
   "ui_3c91213b": {
     "message": "Okuma için seçildi."
   },
-  "ui_1113ba39": {
-    "message": "Ses önizlemesi hazırlanıyor…"
-  },
   "ui_e0513158": {
     "message": "Ses önizlemesi hazır."
+  },
+  "ui_1113ba39": {
+    "message": "Ses önizlemesi hazırlanıyor…"
   },
   "ui_24e89fdd": {
     "message": "Ses ön ayarı silindi."
@@ -347,6 +339,9 @@
         "content": "$1"
       }
     }
+  },
+  "ui_3e922f09": {
+    "message": "Ses ayarlarında kişisel bir ses öncesi ayarını oluşturun."
   },
   "ui_2c9ef2b2": {
     "message": "Okunuyor: $arg1$",
@@ -836,9 +831,6 @@
       }
     }
   },
-  "ui_3e922f09": {
-    "message": "Ses ayarlarında kişisel bir ses öncesi ayarını oluşturun."
-  },
   "ui_b7e3509c": {
     "message": "Kod parçalarını atla"
   },
@@ -940,8 +932,8 @@
   "ui_ad9033da": {
     "message": "OmniVoice Voice Cloning"
   },
-  "ui_e762d1dd": {
-    "message": "On İngilizce ses. Diğer diller destekleniyorsa OmniVoice’a geçer. İlk kurulum: CPU için yaklaşık 93 MB veya GPU için 326 MB. Ek bir ses yaklaşık 0,5 MB gerektirir. Kaydedilen ses seçimi korunur."
+  "ui_19645774": {
+    "message": "On İngilizce ses. Diğer diller destekleniyorsa OmniVoice’a geçer. İlk kurulum: CPU için yaklaşık 98 MB veya GPU için 331 MB. Ek bir ses yaklaşık 0,5 MB gerektirir. Kaydedilen ses seçimi korunur."
   },
   "ui_2c04fde6": {
     "message": "Ses ayarları"
@@ -1048,6 +1040,9 @@
   "ui_1688a6f4": {
     "message": "Sözcük opaklığı"
   },
+  "ui_0ec24245": {
+    "message": "Ayrıntılar"
+  },
   "ui_0583096b": {
     "message": "Metin dökümü"
   },
@@ -1092,9 +1087,6 @@
   },
   "ui_048ca959": {
     "message": "Çözüm adımları"
-  },
-  "ui_0ec24245": {
-    "message": "Ayrıntılar"
   },
   "ui_4ff448da": {
     "message": "Okumaya devam et"
@@ -1276,8 +1268,8 @@
   "ui_905bc62f": {
     "message": "Orijinal örneği kullan"
   },
-  "ui_67b9602a": {
-    "message": "İsteğe bağlı. Bu cihazda WebGPU ile çalışır ve ilk kullanımda yaklaşık 493 MB indirir."
+  "ui_191c50d2": {
+    "message": "İsteğe bağlı. Bu cihazda sabit arka plan gürültüsünü indirme olmadan azaltır."
   },
   "ui_026775c1": {
     "message": "Ön ayar adı"
@@ -1440,5 +1432,8 @@
   },
   "ui_ce24479d": {
     "message": "Bu PDF açılamadı."
+  },
+  "ui_eeaf74e7": {
+    "message": "Bu PDF, karakter verilerinin bir kez indirilmesini gerektiriyor. İnternete bağlanın ve yeniden açın."
   }
 }

@@ -58,8 +58,8 @@ describe('named Separation axial and radial composite shading', () => {
   it('composes sampled four-channel CMYK tint through the retained ICC policy', async () => {
     const command = await commandOf(shadingPdf({ alternate: '/DeviceCMYK', transform: stream(Uint8Array.of(0, 0, 0, 0, 0, 51, 153, 204), '/FunctionType 0 /Domain [0 1] /Range [0 1 0 1 0 1 0 1] /Size [2] /BitsPerSample 8'), fn: '<< /FunctionType 2 /Domain [0 1] /C0 [1] /C1 [1] /N 1 >>' })), target = canvas(1, 1);
     await renderPdfShading(command, target.ctx);
-    // Existing independent LittleCMS fixture: CMYK8(0,51,153,204)->sRGB8(87,69,33).
-    expect(target.written[0]).toEqual([87, 69, 33, 255]);
+    // The original press model evaluated directly: CMYK8(0,51,153,204)->sRGB8(90,74,46).
+    expect(target.written[0]).toEqual([90, 74, 46, 255]);
   });
 
   it('transfers owned nested sampled tint/shading functions and ICC once and rebuilds after detachment', async () => {

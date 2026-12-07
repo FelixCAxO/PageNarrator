@@ -122,14 +122,6 @@
   "ui_34c2939b": {
     "message": "A reduzir ruído de fundo…"
   },
-  "ui_cd4b50fc": {
-    "message": "A transferir modelo de redução de ruído… $arg1$%",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      }
-    }
-  },
   "ui_db322cc7": {
     "message": "Pode ouvir ou guardar a amostra tratada."
   },
@@ -174,11 +166,11 @@
   "ui_3c91213b": {
     "message": "Selecionada para leitura."
   },
-  "ui_1113ba39": {
-    "message": "A preparar a amostra da voz…"
-  },
   "ui_e0513158": {
     "message": "A amostra da voz está pronta."
+  },
+  "ui_1113ba39": {
+    "message": "A preparar a amostra da voz…"
   },
   "ui_24e89fdd": {
     "message": "Predefinição de voz eliminada."
@@ -347,6 +339,9 @@
         "content": "$1"
       }
     }
+  },
+  "ui_3e922f09": {
+    "message": "Crie uma predefinição de voz pessoal nas configurações de voz."
   },
   "ui_2c9ef2b2": {
     "message": "A ler: $arg1$",
@@ -836,9 +831,6 @@
       }
     }
   },
-  "ui_3e922f09": {
-    "message": "Crie uma predefinição de voz pessoal nas configurações de voz."
-  },
   "ui_b7e3509c": {
     "message": "Saltar excertos de código"
   },
@@ -940,8 +932,8 @@
   "ui_ad9033da": {
     "message": "OmniVoice Voice Cloning"
   },
-  "ui_e762d1dd": {
-    "message": "Dez vozes em inglês. Outros idiomas mudam para o OmniVoice quando suportado. Configuração inicial: cerca de 93 MB na CPU ou 326 MB na GPU. Outra voz requer cerca de 0,5 MB. A voz guardada é mantida."
+  "ui_19645774": {
+    "message": "Dez vozes em inglês. Outros idiomas mudam para o OmniVoice quando suportado. Configuração inicial: cerca de 98 MB na CPU ou 331 MB na GPU. Outra voz requer cerca de 0,5 MB. A voz guardada é mantida."
   },
   "ui_2c04fde6": {
     "message": "Definições de voz"
@@ -1048,6 +1040,9 @@
   "ui_1688a6f4": {
     "message": "Opacidade da palavra"
   },
+  "ui_0ec24245": {
+    "message": "Detalhes"
+  },
   "ui_0583096b": {
     "message": "Transcrição"
   },
@@ -1092,9 +1087,6 @@
   },
   "ui_048ca959": {
     "message": "Como resolver"
-  },
-  "ui_0ec24245": {
-    "message": "Detalhes"
   },
   "ui_4ff448da": {
     "message": "Retomar leitura"
@@ -1276,8 +1268,8 @@
   "ui_905bc62f": {
     "message": "Usar amostra original"
   },
-  "ui_67b9602a": {
-    "message": "Opcional. Funciona neste dispositivo com WebGPU e transfere cerca de 493 MB na primeira utilização."
+  "ui_191c50d2": {
+    "message": "Opcional. Reduz o ruído de fundo constante neste dispositivo, sem transferências."
   },
   "ui_026775c1": {
     "message": "Nome da predefinição"
@@ -1440,5 +1432,8 @@
   },
   "ui_ce24479d": {
     "message": "Não foi possível abrir este PDF."
+  },
+  "ui_eeaf74e7": {
+    "message": "Este PDF precisa de transferir dados de caracteres uma única vez. Ligue-se à Internet e abra-o novamente."
   }
 }

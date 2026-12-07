@@ -57,8 +57,12 @@ describe('native CMYK image source-only ownership', () => {
   ])('retains explicit unsupported first-scope rejection: %j', async changes => {
     const budget = createPdfNativeImageSourceBudget(); await expect(readNative(await imagePdf(changes), budget)).rejects.toMatchObject({ code: 'pdf_unsupported' }); expect(budget.bytes).toBe(0); expect(budget.pixels).toBe(0);
   });
-  it.each([{ base: '/Decode [0 1]' }, { base: '/Interpolate /Invalid' }, { mask: true, base: '/Mask [0 1 0 1 0 1 0 1]' }, { mask: true, maskEntry: '/SMask 7 0 R' }])('keeps malformed image data corrupt: %j', async changes => {
+  it.each([{ base: '/Decode [0 1]' }, { base: '/Interpolate /Invalid' }, { mask: true, maskEntry: '/SMask 7 0 R' }])('keeps malformed image data corrupt: %j', async changes => {
     const budget = createPdfNativeImageSourceBudget(); await expect(readNative(await imagePdf(changes), budget)).rejects.toMatchObject({ code: 'pdf_corrupt' }); expect(budget.bytes).toBe(0);
+  });
+  it('gives a native image soft mask precedence over a color-key mask', async () => {
+    const image = await readNative(await imagePdf({ mask: true, base: '/Mask [0 1 0 1 0 1 0 1]' }));
+    expect(image.softMask.bytes).toEqual(sampleMask(48, 8));
   });
   it('accepts explicit defaults and optional null entries without executing a second Decode', async () => {
     const image = await readNative(await imagePdf({ mask: true, base: '/Decode [0 1 0 1 0 1 0 1] /Interpolate false /Matte null', maskEntry: '/Decode [0 1] /Interpolate null /Matte null' }));

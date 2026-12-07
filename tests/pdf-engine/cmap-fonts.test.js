@@ -12,7 +12,7 @@ import { miniatureCidCff, verticalCidCffPdf } from './cmap-cff-fixture.js';
 import { parseCffFont } from '../../src/pdf/cff-font.js';
 
 async function cidPdf(content, { encoding = 'Identity-H', encodingData = null, encodingDictionary = '', unicode = null, system = 'Identity', widths = '', vertical = '', mapping = null, fontBytes = null } = {}) {
-  const font = fontBytes ?? await loadAsset('standard_fonts/LiberationSans-Regular.ttf');
+  const font = fontBytes ?? await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf');
   return simplePdf(content, { font: `/Type /Font /Subtype /Type0 /BaseFont /OriginalCID /Encoding ${encodingData ? '11 0 R' : `/${encoding}`} /DescendantFonts [6 0 R] ${unicode ? '/ToUnicode 9 0 R' : ''}`,
     extra: [`<< /Type /Font /Subtype /CIDFontType2 /BaseFont /OriginalCID /CIDSystemInfo << /Registry (Adobe) /Ordering (${system}) /Supplement 7 >> /FontDescriptor 7 0 R /DW 1000 ${widths} ${vertical} ${mapping ? '/CIDToGIDMap 10 0 R' : ''} >>`,
       '<< /Type /FontDescriptor /FontName /OriginalCID /Flags 4 /FontBBox [-500 -500 1500 1500] /Ascent 1000 /Descent -200 /StemV 80 /FontFile2 8 0 R >>', stream(font), stream(unicode ?? 'begincmap endcmap'), stream(mapping ?? new Uint8Array()), stream(encodingData ?? 'begincmap endcmap', encodingDictionary)] });
@@ -34,7 +34,7 @@ function withoutCmap(bytes) {
 
 describe('CID source associations and vertical metrics', () => {
   it('uses Identity CID glyphs and ToUnicode when an embedded TrueType subset omits cmap', async () => {
-    const source = await loadAsset('standard_fonts/LiberationSans-Regular.ttf'), metrics = readTrueTypeMetrics(source);
+    const source = await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf'), metrics = readTrueTypeMetrics(source);
     const a = metrics.glyphId(65), b = metrics.glyphId(66), hex = gid => gid.toString(16).padStart(4, '0');
     const fontBytes = withoutCmap(source), unchanged = fontBytes.slice();
     const data = await cidPdf(`BT /F1 12 Tf <${hex(a)}${hex(b)}> Tj ET`, { fontBytes, widths: `/W [${a} [500] ${b} [800]]`,
@@ -48,7 +48,7 @@ describe('CID source associations and vertical metrics', () => {
     expect((await referenceText(data)).map(item => item.str).join('')).toBe('ΩЖ');
   });
   it('keeps nonidentity CIDToGIDMap and multi-character ToUnicode independent of an omitted font cmap', async () => {
-    const source = await loadAsset('standard_fonts/LiberationSans-Regular.ttf'), metrics = readTrueTypeMetrics(source), a = metrics.glyphId(65), b = metrics.glyphId(66);
+    const source = await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf'), metrics = readTrueTypeMetrics(source), a = metrics.glyphId(65), b = metrics.glyphId(66);
     const mapping = new Uint8Array(200); putGlyph(mapping, 12, b); putGlyph(mapping, 99, a);
     const data = await cidPdf('BT /F1 12 Tf <000C0063> Tj ET', { fontBytes: withoutCmap(source), mapping, widths: '/W [12 [400] 99 [700]]',
       unicode: 'begincmap 2 beginbfchar <000C> <0058> <0063> <00660069> endbfchar endcmap' });
@@ -60,16 +60,16 @@ describe('CID source associations and vertical metrics', () => {
     expect((await referenceText(data)).map(item => item.str).join('')).toBe('Xfi');
   });
   it('retains exact CID outlines without inventing Unicode when both cmap and text maps are absent', async () => {
-    const source = await loadAsset('standard_fonts/LiberationSans-Regular.ttf'), gid = readTrueTypeMetrics(source).glyphId(65);
+    const source = await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf'), gid = readTrueTypeMetrics(source).glyphId(65);
     const actual = await payload(await cidPdf(`BT /F1 12 Tf 1 Tr <${gid.toString(16).padStart(4, '0')}> Tj ET`, { fontBytes: withoutCmap(source) }));
     expect(actual.inspection.unmappedGlyphs).toBe(1);
     expect(actual.items[0].str).toBe(String.fromCodePoint(privateGlyphCode(gid)));
     const glyph = actual.commands.find(command => command.op === 'text').glyphs[0];
     expect(glyph.renderText).toBe(String.fromCodePoint(privateGlyphCode(gid)));
-    expect(glyph.outline).toHaveLength(21); expect(glyph.fontMatrix).toEqual([1 / 2048, 0, 0, 1 / 2048, 0, 0]);
+    expect(glyph.outline.filter(segment => segment.op === 4)).toHaveLength(2); expect(glyph.fontMatrix).toEqual([1 / 1000, 0, 0, 1 / 1000, 0, 0]);
   });
   it('continues rejecting a simple embedded TrueType font without cmap', async () => {
-    const fontBytes = withoutCmap(await loadAsset('standard_fonts/LiberationSans-Regular.ttf'));
+    const fontBytes = withoutCmap(await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf'));
     expect(() => readTrueTypeMetrics(fontBytes)).toThrow(/Missing font cmap/);
     await expect(payload(simplePdf('BT /F1 12 Tf (A) Tj ET', { font: '/Type /Font /Subtype /TrueType /BaseFont /NoCmap /FontDescriptor 6 0 R',
       extra: ['<< /Type /FontDescriptor /FontFile2 7 0 R >>', stream(fontBytes)] }))).rejects.toMatchObject({ code: 'pdf_corrupt', message: 'Missing font cmap table.' });
@@ -84,16 +84,16 @@ describe('CID source associations and vertical metrics', () => {
     expect(independent[0]).toMatchObject({ dir: 'ttb', height: 90, transform: [30, 0, 0, 30, 400, 700] });
   });
   it('extracts missing-ToUnicode Identity text through the actual embedded Unicode glyph cmap', async () => {
-    const metrics = readTrueTypeMetrics(await loadAsset('standard_fonts/LiberationSans-Regular.ttf')), gid = metrics.glyphId(65);
+    const metrics = readTrueTypeMetrics(await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf')), gid = metrics.glyphId(65);
     expect(metrics.unicodeForGlyph(gid)).toBe('A');
     const data = await cidPdf(`BT /F1 12 Tf <${gid.toString(16).padStart(4, '0')}> Tj ET`), actual = await payload(data);
     expect(actual.items[0].str).toBe('A'); expect(actual.inspection.unmappedGlyphs).toBe(0);
-    // The independent reference echoes CID36 as '$' here. The actual declared GID36
-    // is 'A' in the retained font's Unicode cmap; this fallback is not reference parity.
-    expect((await referenceText(data)).map(item => item.str).join('')).toBe('$');
+    // The independent reference echoes the CID as a character code. The declared glyph
+    // is 'A' in the font's Unicode cmap; this fallback is not reference parity.
+    expect((await referenceText(data)).map(item => item.str).join('')).toBe(String.fromCharCode(gid));
   });
   it('maps variable source bytes to CIDs, Unicode records, PDF widths and declared glyph IDs independently', async () => {
-    const metrics = readTrueTypeMetrics(await loadAsset('standard_fonts/LiberationSans-Regular.ttf')), mapping = new Uint8Array(1270);
+    const metrics = readTrueTypeMetrics(await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf')), mapping = new Uint8Array(1270);
     putGlyph(mapping, 264, metrics.glyphId(65)); putGlyph(mapping, 634, metrics.glyphId(66));
     const data = await cidPdf('BT /F1 12 Tf <418141> Tj ET', { encoding: '90ms-RKSJ-H', system: 'Japan1', widths: '/W [264 [500] 634 [700]]', mapping });
     const actual = await payload(data), glyphs = actual.commands.find(command => command.op === 'text').glyphs;
@@ -102,7 +102,7 @@ describe('CID source associations and vertical metrics', () => {
     expect((await referenceText(data)).map(item => item.str).join('')).toBe('A、');
   });
   it('uses vertical code substitutions and W2/DW2 advances with the correct unscaled Y displacement', async () => {
-    const metrics = readTrueTypeMetrics(await loadAsset('standard_fonts/LiberationSans-Regular.ttf')), mapping = new Uint8Array(15776);
+    const metrics = readTrueTypeMetrics(await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf')), mapping = new Uint8Array(15776);
     putGlyph(mapping, 264, metrics.glyphId(65)); putGlyph(mapping, 7887, metrics.glyphId(66));
     const data = await cidPdf('BT /F1 10 Tf 50 Tz 1 0 0 1 100 200 Tm <418141> Tj <41> Tj ET', { encoding: '90ms-RKSJ-V', system: 'Japan1', mapping,
       vertical: '/DW2 [880 -1000] /W2 [264 [-1000 250 900] 7887 7887 -1200 500 800]' });
@@ -122,14 +122,14 @@ describe('CID source associations and vertical metrics', () => {
     expect(horizontal.items[0].width).toBe(20);
   });
   it('executes embedded CMap records/base inheritance and rejects cyclic base streams', async () => {
-    const metrics = readTrueTypeMetrics(await loadAsset('standard_fonts/LiberationSans-Regular.ttf')), gid = metrics.glyphId(65);
+    const metrics = readTrueTypeMetrics(await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf')), gid = metrics.glyphId(65);
     const encodingData = `begincmap 1 begincidchar <0041> ${gid} endcidchar endcmap`;
     const actual = await payload(await cidPdf('BT /F1 12 Tf <0041> Tj ET', { encodingData, encodingDictionary: '/UseCMap /Identity-H' }));
     expect(actual.items[0].str).toBe('A');
     await expect(payload(await cidPdf('BT /F1 12 Tf <0041> Tj ET', { encodingData, encodingDictionary: '/UseCMap 11 0 R' }))).rejects.toThrow(/Cyclic/);
   });
   it('keeps vertical Canvas baselines and selectable source spans at the declared per-glyph positions', async () => {
-    const metrics = readTrueTypeMetrics(await loadAsset('standard_fonts/LiberationSans-Regular.ttf')), mapping = new Uint8Array(15776);
+    const metrics = readTrueTypeMetrics(await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf')), mapping = new Uint8Array(15776);
     putGlyph(mapping, 264, metrics.glyphId(65)); putGlyph(mapping, 7887, metrics.glyphId(66));
     const actual = await payload(await cidPdf('BT /F1 10 Tf 50 Tz 1 0 0 1 100 200 Tm <418141> Tj ET', { encoding: '90ms-RKSJ-V', system: 'Japan1', mapping,
       vertical: '/W2 [264 [-1000 250 900] 7887 7887 -1200 500 800]' }));

@@ -23,7 +23,7 @@ export async function loadBrowserKokoroBackend(modelId = KOKORO_DATA.modelId, { 
   const decode = (/** @type {Uint8Array} */ bytes) => JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
   const graphFile = dtype === 'q8' ? 'onnx/model_quantized.onnx' : 'onnx/model.onnx';
   const work = await Promise.allSettled([load(graphFile), load('tokenizer.json'), load('tokenizer_config.json'),
-    phonemizerFactory({ runtime })]);
+    phonemizerFactory({ runtime, signal, onProgress: progress_callback })]);
   const failed = work.find(result => result.status === 'rejected');
   if (failed) {
     if (work[3].status === 'fulfilled') await work[3].value.dispose();

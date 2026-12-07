@@ -21,7 +21,7 @@ export async function loadFallbackCidFont(reader, id, descendant, descriptor, lo
   if (!Number.isFinite(defaultWidth)) throw new PdfEngineError('Invalid default CID width.', 'pdf_corrupt');
   const width = cid => widths.get(cid) ?? defaultWidth;
   const vertical = encoding.vertical ? readCidVerticalMetrics(reader, descendant, width, budget) : null;
-  const asset = 'LiberationSans-Regular.ttf', bytes = await loadAsset(`standard_fonts/${asset}`), metrics = readTrueTypeMetrics(bytes);
+  const asset = 'PageNarratorSans-Regular.ttf', bytes = await loadAsset(`standard_fonts/${asset}`), metrics = readTrueTypeMetrics(bytes);
   const readOutline = retainOutlines ? createTrueTypeGlyphReader(reader, bytes, metrics) : null;
   let warned = false;
   return { bytes, family: `PageNarratorPdf${id}`, ascent: metrics.ascent, descent: metrics.descent, vertical: encoding.vertical,

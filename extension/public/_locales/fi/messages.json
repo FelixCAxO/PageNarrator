@@ -122,14 +122,6 @@
   "ui_34c2939b": {
     "message": "Poistetaan taustamelua…"
   },
-  "ui_cd4b50fc": {
-    "message": "Ladataan melunpoistomallia… $arg1$%",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      }
-    }
-  },
   "ui_db322cc7": {
     "message": "Voit kuunnella tai tallentaa puhdistetun näytteen."
   },
@@ -174,11 +166,11 @@
   "ui_3c91213b": {
     "message": "Valittu ääneenlukuun."
   },
-  "ui_1113ba39": {
-    "message": "Valmistellaan ääninäytettä…"
-  },
   "ui_e0513158": {
     "message": "Ääninäyte on valmis."
+  },
+  "ui_1113ba39": {
+    "message": "Valmistellaan ääninäytettä…"
   },
   "ui_24e89fdd": {
     "message": "Äänen esiasetus poistettiin."
@@ -347,6 +339,9 @@
         "content": "$1"
       }
     }
+  },
+  "ui_3e922f09": {
+    "message": "Luo henkilökohtainen äänen esikatselu Voice-asetuksissa."
   },
   "ui_2c9ef2b2": {
     "message": "Luetaan: $arg1$",
@@ -836,9 +831,6 @@
       }
     }
   },
-  "ui_3e922f09": {
-    "message": "Luo henkilökohtainen äänen esikatselu Voice-asetuksissa."
-  },
   "ui_b7e3509c": {
     "message": "Ohita koodikatkelmat"
   },
@@ -940,8 +932,8 @@
   "ui_ad9033da": {
     "message": "OmniVoice Voice Cloning"
   },
-  "ui_e762d1dd": {
-    "message": "Kymmenen englanninkielistä ääntä. Muut kielet vaihtuvat OmniVoiceen, jos sitä tuetaan. Ensiasennus: noin 93 MB CPU:lla tai 326 MB GPU:lla. Lisä-ääni tarvitsee noin 0,5 MB. Tallennettu äänivalinta säilyy."
+  "ui_19645774": {
+    "message": "Kymmenen englanninkielistä ääntä. Muut kielet vaihtuvat OmniVoiceen, jos sitä tuetaan. Ensiasennus: noin 98 MB CPU:lla tai 331 MB GPU:lla. Lisä-ääni tarvitsee noin 0,5 MB. Tallennettu äänivalinta säilyy."
   },
   "ui_2c04fde6": {
     "message": "Ääniasetukset"
@@ -1048,6 +1040,9 @@
   "ui_1688a6f4": {
     "message": "Sanan peittävyys"
   },
+  "ui_0ec24245": {
+    "message": "Tiedot"
+  },
   "ui_0583096b": {
     "message": "Tekstiversio"
   },
@@ -1092,9 +1087,6 @@
   },
   "ui_048ca959": {
     "message": "Ongelman ratkaiseminen"
-  },
-  "ui_0ec24245": {
-    "message": "Tiedot"
   },
   "ui_4ff448da": {
     "message": "Jatka lukemista"
@@ -1276,8 +1268,8 @@
   "ui_905bc62f": {
     "message": "Käytä alkuperäistä näytettä"
   },
-  "ui_67b9602a": {
-    "message": "Valinnainen. Toimii tällä laitteella WebGPU:n avulla ja lataa ensimmäisellä kerralla noin 493 Mt."
+  "ui_191c50d2": {
+    "message": "Valinnainen. Vähentää tasaista taustakohinaa tällä laitteella ilman latausta."
   },
   "ui_026775c1": {
     "message": "Esiasetuksen nimi"
@@ -1440,5 +1432,8 @@
   },
   "ui_ce24479d": {
     "message": "Tätä PDF:ää ei voitu avata."
+  },
+  "ui_eeaf74e7": {
+    "message": "Tämä PDF tarvitsee merkkitietojen kertalatauksen. Muodosta internetyhteys ja avaa se uudelleen."
   }
 }

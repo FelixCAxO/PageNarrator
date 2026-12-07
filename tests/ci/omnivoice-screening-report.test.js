@@ -51,12 +51,12 @@ it('reports the current catalog and stable voice captures while retaining missin
   const result = report(directory, '--require-pass');
   expect(result.status, result.stderr).toBe(1);
   const summary = read(join(directory, 'summary.json'));
-  expect(summary.rows.filter(row => !row.replayOf)).toHaveLength(831);
+  expect(summary.rows.filter(row => !row.replayOf)).toHaveLength(617);
   expect(summary.languages).toHaveLength(32);
   expect(summary.rows.find(row => row.id === item.id)).toMatchObject({
     voiceId: item.omniVoice.voices.en, status: 'automatic-sample-pass', integrityPassed: true, fixedReferencePassed: true,
   });
-  expect(summary.counts['not-captured']).toBe(830);
+  expect(summary.counts['not-captured']).toBe(616);
   expect(summary.captureComplete).toBe(false);
   expect(summary.sameDeviceReplayPassed).toBe(false);
   expect(readFileSync(join(directory, 'review.html'), 'utf8')).toContain(item.omniVoice.voices.en);

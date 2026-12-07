@@ -72,6 +72,7 @@ describe('release ZIP', () => {
     const sourceReadme = entries['SOURCE-README.txt'].toString();
     expect(sourceReadme).toContain('OmniVoice source code is Apache-2.0');
     expect(sourceReadme).toContain('OmniVoice pretrained weights are CC BY-NC');
+    expect(sourceReadme).toContain('pronunciation dictionaries and Adobe\'s PDF character data are not included');
     const manifest = JSON.parse(entries['SOURCE-MANIFEST.json']);
     expect(manifest.candidateId).toBe(commit); expect(manifest.binary).toEqual(binary);
     for (const row of manifest.files) expect(row.sha256).toBe(createHash('sha256').update(entries[row.path]).digest('hex'));
@@ -104,7 +105,8 @@ describe('release ZIP', () => {
       git(['add', '.']); git(['commit', '-m', 'Fixture']);
       mkdirSync(join(root, path, '..'), { recursive: true });
       writeFileSync(join(root, path), 'uncommitted build input');
-      expect(() => createSourceArchive(root, { name: 'extension.zip', sha256: 'a'.repeat(64) }))
+      // Pass the fixture's own commit so an ambient PN_CANDIDATE_ID or GITHUB_SHA cannot mask the untracked-input check.
+      expect(() => createSourceArchive(root, { name: 'extension.zip', sha256: 'a'.repeat(64) }, git(['rev-parse', 'HEAD'])))
         .toThrow(/Commit source changes/);
     },
   );

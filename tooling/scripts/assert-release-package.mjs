@@ -2,6 +2,8 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ORIGINAL_RUNTIME_FILES, verifyOriginalEngineFiles } from './lib/release-engine-files.mjs';
+import { findViteBrowserRuntime } from '../build/module-loading.js';
+import { readCourierQualification, verifyQualifiedCourierFiles } from './lib/courier-qualification.mjs';
 
 export const DEFAULT_RELEASE_ARTIFACT_BUDGETS = Object.freeze({
   rawBuildBytes: 200 * 1024 * 1024,
@@ -15,46 +17,18 @@ export const REQUIRED_RELEASE_FILES = [
   'legal/THIRD_PARTY_NOTICES.txt',
   'legal/Boson-Higgs-Audio-2-LICENSE.txt',
   'legal/Meta-Llama-3-LICENSE.txt',
-  'legal/ONNX-Runtime-MIT.txt',
-  'legal/Eigen-MPL-2.0.txt',
-  'legal/Sidon-NOTICE.txt',
-  'legal/Sidon-MIT.txt',
-  'legal/Descript-Audio-Codec-MIT.txt',
-  'legal/CC-BY-4.0.txt',
-  'legal/LibriTTS-R-NOTICE.txt',
-  'legal/FLEURS-NOTICE.txt',
-  'legal/SpiCE-NOTICE.txt',
-  'legal/JVNV-NOTICE.txt',
-  'legal/NST-NOTICE.txt',
-  'legal/CommonVoice-NOTICE.txt',
-  'legal/MLS-NOTICE.txt',
-  'legal/NST-Danish-Norwegian-NOTICE.txt',
-  'legal/AISHELL-3-NOTICE.txt',
-  'legal/Samromur-NOTICE.txt',
-  'legal/CC-BY-SA-4.0.txt',
-  'legal/CMUdict-LICENSE.txt',
-  'legal/Pronunciation-DATA-NOTICE.txt',
-  'legal/Adobe-CMap-Resources-LICENSE.txt',
-  'legal/Adobe-PDF-Mapping-LICENSE.txt',
-  'legal/Adobe-Glyph-List-LICENSE.txt',
-  'legal/Unicode-LICENSE.txt',
-  'legal/IETF-Stringprep-NOTICE.txt',
-  'legal/Vite-MIT.txt',
-  'legal/Font-Awesome-LICENSE.txt',
-  'legal/MarVoSym-OFL.txt',
-  'legal/PDF-Symbols-NOTICE.txt',
   'src/content.js',
   'src/pdf-viewer.html',
   ...ORIGINAL_RUNTIME_FILES.map(file => file.path),
   'assets/pdf-data/manifest.json',
-  'assets/pdf-cmaps/manifest.json',
+  ...['PageNarratorSerif-Roman.cff', 'PageNarratorSerif-Bold.cff', 'PageNarratorSerif-Italic.cff', 'PageNarratorSerif-BoldItalic.cff', 'PageNarratorSymbol.cff',
+    'PageNarratorDingbats.cff', 'PageNarratorSans-Regular.ttf', 'PageNarratorSans-Bold.ttf', 'PageNarratorSans-Italic.ttf', 'PageNarratorSans-BoldItalic.ttf', 'PageNarratorStandardFonts-NOTICE.txt'].map(name => 'assets/pdf-data/standard_fonts/' + name),
   'assets/ocr/models.json',
-  'assets/ocr/tiny-det.onnx',
-  'assets/ocr/small-rec.onnx',
-  'assets/ocr/uvdoc.onnx',
-  'assets/ocr/english-lstm.json',
-  'assets/ocr/english-lstm-COPYING.txt',
-  'assets/ocr/english-lstm-LICENSE.txt',
+  'assets/ocr/line-detector.onnx',
+  'assets/ocr/line-recognizer.onnx',
+  'assets/ocr/page-unwarp.onnx',
+  'assets/ocr/line-checker.onnx',
+  'assets/ocr/line-recognizer-alphabet.json',
   'voice-packs/selected-manifest.json',
   '_locales/en/messages.json',
 ];
@@ -73,6 +47,9 @@ export const RELEASE_PACKAGE_CLEAN_ASSERTIONS = Object.freeze([
   'GPL-3.0 license and retained-data notices present',
   'original executable artifacts match checked source artifacts and import no runtime',
   'retired executable runtimes absent',
+  'upstream Vite browser helpers absent',
+  'qualified original Courier fonts and notice present',
+  'retired Courier assets absent',
 ]);
 
 const REQUIRED_MANIFEST_POLICIES = Object.freeze([
@@ -118,12 +95,23 @@ export async function assertReleasePackage(packageDir, options = {}) {
   }
 
   const files = listFiles(checkedPath);
+  for (const path of files.filter(file => /\.(?:[cm]?js|html?|xhtml)$/i.test(file))) {
+    if (findViteBrowserRuntime(path, readFileSync(resolve(checkedPath, path), 'utf8'))) {
+      throw new Error('Vite browser runtime remains in the release package: ' + path);
+    }
+  }
   const privateFile = files.find((path) => /(^|\/)(?:\.env(?:\..*)?|\.dev\.vars.*|[^/]+\.(?:pem|key|p12))$/i.test(path));
   if (privateFile) throw new Error(`Release package contains a private configuration or key file: ${privateFile}`);
   const retiredRuntime = files.find((filePath) => /^(?:onnx\/chatterbox\/|assets\/(?:local-voice|custom-voice)[^/]*\.js$)/i.test(filePath));
   if (retiredRuntime) throw new Error(`Release package contains retired custom voice runtime: ${retiredRuntime}`);
   const retiredEngine = files.find(path => RETIRED_EXECUTABLE_PATH.test(path));
   if (retiredEngine) throw new Error(`Release package contains retired executable runtime: ${retiredEngine}`);
+  const retiredCourier = files.find(path => /^assets\/pdf-data\/standard_fonts\/FoxitFixed(?:Bold)?(?:Italic)?\.pfb$/i.test(path));
+  if (retiredCourier) throw new Error('Release package contains retired Courier font: ' + retiredCourier);
+  // Any remaining Foxit or Liberation program or notice means a retired standard font was packaged.
+  const retiredStandard = files.find(path => /^assets\/pdf-data\/standard_fonts\/(?:Foxit[^/]*|Liberation[^/]*|LICENSE_FOXIT|LICENSE_LIBERATION)$/i.test(path));
+  if (retiredStandard) throw new Error('Release package contains retired standard font material: ' + retiredStandard);
+  await verifyQualifiedCourierFiles(resolve(checkedPath, 'assets/pdf-data'), await readCourierQualification());
   verifyOriginalEngineFiles(checkedPath, files);
   const sourcemap = files.find((filePath) => filePath.endsWith('.map'));
   if (sourcemap) {

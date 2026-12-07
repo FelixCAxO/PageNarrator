@@ -50,7 +50,7 @@ describe('scoped inherited-RGB CMYK rectangle compatibility', () => {
       expect(group).toMatchObject({ rgbCompatibility: PDF_INHERITED_RGB_RECTANGLE, declaredColorSpace: 'DeviceCMYK', effectiveColorSpace: 'DeviceRGB', isolated: false,
         colorProfile: null, alphaIsShape: true, sourceAlphaIsShape: true });
       expect(group.alpha).toBeCloseTo(.625, 14); group.sourceCmyk.forEach((v, i) => expect(v).toBeCloseTo([.2, .4, .6, .8][i], 14));
-      const profile = parseIccProfile(await options.loadAsset('iccs/CGATS001Compat-v2-micro.icc'));
+      const profile = parseIccProfile(await options.loadAsset('iccs/PageNarratorCMYK.icc'));
       const expected = profile.convert(group.sourceCmyk);
       group.commands[7].nativeColor.forEach((v, i) => expect(v).toBeCloseTo(expected[i], 14));
       expect(group.commands[9].blend).toBe('multiply'); expect(() => assertPdfInheritedRgbRectangle(group)).not.toThrow();

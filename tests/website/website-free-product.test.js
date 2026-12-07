@@ -42,7 +42,7 @@ describe('free website', () => {
     const terms = readFileSync(join(publicDir, 'terms.html'), 'utf8');
 
     expect(terms).toContain('GPL-3.0-or-later');
-    expect(terms).toContain('MIT License');
+    expect(terms).not.toContain('MIT License');
     expect(terms).toContain('Apache License 2.0');
     expect(terms).toContain('These Terms do not restrict rights granted by those licenses');
     expect(terms).not.toMatch(/revocable|non-transferable/);

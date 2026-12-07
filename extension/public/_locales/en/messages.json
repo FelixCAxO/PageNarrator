@@ -110,6 +110,9 @@
       }
     }
   },
+  "ui_eeaf74e7": {
+    "message": "This PDF needs a one-time download of character data. Connect to the internet and reopen it."
+  },
   "ui_27c010d6": {
     "message": "Cancelled."
   },
@@ -121,14 +124,6 @@
   },
   "ui_34c2939b": {
     "message": "Cleaning up background noise…"
-  },
-  "ui_cd4b50fc": {
-    "message": "Downloading noise cleanup model… $arg1$%",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      }
-    }
   },
   "ui_db322cc7": {
     "message": "Cleaned clip ready to play or save."
@@ -174,11 +169,11 @@
   "ui_3c91213b": {
     "message": "Selected for reading."
   },
-  "ui_1113ba39": {
-    "message": "Preparing voice preview…"
-  },
   "ui_e0513158": {
     "message": "Voice preview ready."
+  },
+  "ui_1113ba39": {
+    "message": "Preparing voice preview…"
   },
   "ui_24e89fdd": {
     "message": "Voice preset deleted."
@@ -347,6 +342,9 @@
         "content": "$1"
       }
     }
+  },
+  "ui_3e922f09": {
+    "message": "Create a personal voice preset in Voice settings."
   },
   "ui_2c9ef2b2": {
     "message": "Reading: $arg1$",
@@ -836,9 +834,6 @@
       }
     }
   },
-  "ui_3e922f09": {
-    "message": "Create a personal voice preset in Voice settings."
-  },
   "ui_b7e3509c": {
     "message": "Skip code snippets?"
   },
@@ -940,8 +935,8 @@
   "ui_ad9033da": {
     "message": "OmniVoice Voice Cloning"
   },
-  "ui_e762d1dd": {
-    "message": "Ten English voices. Other languages switch to OmniVoice when supported. First setup: about 93 MB on CPU or 326 MB on GPU. Another voice needs about 0.5 MB. Your saved voice is kept."
+  "ui_19645774": {
+    "message": "Ten English voices. Other languages switch to OmniVoice when supported. First setup: about 98 MB on CPU or 331 MB on GPU. Another voice needs about 0.5 MB. Your saved voice is kept."
   },
   "ui_2c04fde6": {
     "message": "Voice settings"
@@ -1048,6 +1043,9 @@
   "ui_1688a6f4": {
     "message": "Word opacity"
   },
+  "ui_0ec24245": {
+    "message": "Details"
+  },
   "ui_0583096b": {
     "message": "Transcript"
   },
@@ -1092,9 +1090,6 @@
   },
   "ui_048ca959": {
     "message": "Recovery steps"
-  },
-  "ui_0ec24245": {
-    "message": "Details"
   },
   "ui_4ff448da": {
     "message": "Resume reading"
@@ -1276,8 +1271,8 @@
   "ui_905bc62f": {
     "message": "Use original clip"
   },
-  "ui_67b9602a": {
-    "message": "Optional. Runs on this device using WebGPU and downloads about 493 MB on first use."
+  "ui_191c50d2": {
+    "message": "Optional. Reduces steady background noise on this device, with no download."
   },
   "ui_026775c1": {
     "message": "Preset name"

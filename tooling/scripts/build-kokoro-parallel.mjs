@@ -12,7 +12,7 @@ for (const [path, expected] of Object.entries(original.sourceSha256)) {
   if (hash(path) !== expected) throw new Error(`Original speech source changed: ${path}. Rebuild its single-worker engine first.`);
 }
 if (hash('extension/public/native/kokoro-engine.wasm') !== original.wasmSha256) throw new Error('Original speech binary does not match its source manifest.');
-const sources = ['native/kokoro-parallel.cpp', ...Object.keys(original.sourceSha256)];
+const sources = ['native/kokoro-parallel.cpp', ...Object.keys(original.sourceSha256), 'tooling/scripts/build-kokoro-parallel.mjs'];
 const sourceSha256 = () => Object.fromEntries(sources.map(path => [path, hash(path)]));
 const flags = [...original.flags, '-matomics', '-mbulk-memory',
   '-Wl,--shared-memory,--import-memory,--export=__stack_pointer,--export=pn_parallel_abi_version,--export=pn_kokoro_conv_integer_rows'];
@@ -36,7 +36,7 @@ if (process.argv.includes('--check')) {
   const version = spawnSync(compiler, ['version'], { encoding: 'utf8' });
   if (version.status !== 0 || version.stdout.trim() !== '0.17.0') throw new Error('Set PN_ZIG to Zig 0.17.0.');
   mkdirSync(file('extension/public/native/'), { recursive: true });
-  const built = spawnSync(compiler, [...flags, fileURLToPath(file('engines/' + sources[0])), '-o', fileURLToPath(output)], { cwd: root, stdio: 'inherit' });
+  const built = spawnSync(compiler, [...flags, fileURLToPath(file('engines/native/kokoro-parallel.cpp')), '-o', fileURLToPath(output)], { cwd: root, stdio: 'inherit' });
   if (built.status !== 0) throw new Error(`Parallel speech C++ compilation failed (${built.status}).`);
   writeFileSync(metadata, `${JSON.stringify({ abi: 1, parallelAbi, compiler: 'Zig 0.17.0 (Clang C++)',
     flags, sourceSha256: sourceSha256(), originalWasmSha256: original.wasmSha256,

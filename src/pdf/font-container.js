@@ -6,6 +6,54 @@ function checksum(bytes) {
   let sum = 0; for (let i = 0; i < bytes.length; i += 4) sum = (sum + ((bytes[i] || 0) * 2 ** 24 + (bytes[i + 1] || 0) * 65536 + (bytes[i + 2] || 0) * 256 + (bytes[i + 3] || 0))) >>> 0; return sum;
 }
 export const privateGlyphCode = gid => 0xf0000 + gid;
+const OPENTYPE_CFF_SIGNATURE = 0x4f54544f; // OTTO
+
+function readSfntTables(bytes, view) {
+  if (bytes.length < 12) throw new PdfEngineError('Truncated sfnt table directory.', 'pdf_corrupt');
+  const count = view.getUint16(4), tables = new Map(), directoryEnd = 12 + count * 16;
+  if (count > 256 || directoryEnd > bytes.length) throw new PdfEngineError('Invalid sfnt table directory.', 'pdf_corrupt');
+  for (let i = 0; i < count; i++) {
+    const row = 12 + i * 16, tag = String.fromCharCode(...bytes.subarray(row, row + 4));
+    const offset = view.getUint32(row + 8), length = view.getUint32(row + 12);
+    if (offset + length > bytes.length) throw new PdfEngineError('Font table exceeds its input.', 'pdf_corrupt');
+    tables.set(tag, bytes.subarray(offset, offset + length));
+  }
+  return tables;
+}
+
+export function readOpenTypeCff(bytes) {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  if (bytes.length < 4 || view.getUint32(0) !== OPENTYPE_CFF_SIGNATURE) return null;
+  const tables = readSfntTables(bytes, view), cff = tables.get('CFF ');
+  if (!cff && tables.has('CFF2')) throw new PdfEngineError('OpenType CFF2 outlines are not implemented yet.');
+  if (!cff || cff.length < 4 || cff.byteOffset - bytes.byteOffset < 12 + view.getUint16(4) * 16) {
+    throw new PdfEngineError('Invalid OpenType CFF table.', 'pdf_corrupt');
+  }
+  return cff;
+}
+
+export function readTrueTypeCustomGlyphNames(bytes, glyphCount) {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.length);
+  const post = readSfntTables(bytes, view).get('post'), names = new Map();
+  if (!post || post.length < 4) return names;
+  const data = new DataView(post.buffer, post.byteOffset, post.length);
+  if (data.getUint32(0) !== 0x20000) return names;
+  const start = 34 + glyphCount * 2;
+  if (start > post.length || data.getUint16(32) !== glyphCount) throw new PdfEngineError('Invalid TrueType post glyph indices.', 'pdf_corrupt');
+  const indices = Array.from({ length: glyphCount }, (_, gid) => data.getUint16(34 + gid * 2));
+  const last = indices.reduce((max, index) => Math.max(max, index), 257);
+  if (last > 32767) throw new PdfEngineError('Invalid TrueType post name index.', 'pdf_corrupt');
+  const custom = [], decoder = new TextDecoder();
+  let offset = start;
+  for (let index = 258; index <= last; index++) {
+    const length = post[offset++];
+    if (length === undefined || offset + length > post.length) throw new PdfEngineError('Truncated TrueType post glyph name.', 'pdf_corrupt');
+    custom.push(decoder.decode(post.subarray(offset, offset + length)));
+    offset += length;
+  }
+  indices.forEach((index, gid) => { if (index >= 258) names.set(custom[index - 258], gid); });
+  return names;
+}
 
 function cmapTable(glyphCount, aliases = new Map()) {
   const mappings = new Map();
@@ -56,7 +104,7 @@ export function buildCffOpenType(font, widths, aliases = new Map()) {
   maxp.view.setUint32(0, 0x5000); maxp.view.setUint16(4, widths.length);
   os2.view.setInt16(2, 500); os2.view.setUint16(4, 400); os2.view.setUint16(6, 5); os2.view.setUint16(62, 0x40); os2.view.setUint16(64, 32); os2.view.setUint16(66, 65535); os2.view.setInt16(68, 1000); os2.view.setInt16(70, -250); os2.view.setUint16(74, 1000); os2.view.setUint16(76, 250);
   post.view.setUint32(0, 0x30000); post.view.setInt16(8, -100); post.view.setInt16(10, 50);
-  return writeSfnt(new Map([['CFF ', cff], ['head', head.bytes], ['hhea', hhea.bytes], ['hmtx', hmtx.bytes], ['maxp', maxp.bytes], ['OS/2', os2.bytes], ['post', post.bytes], ['name', nameTable(font.name)], ['cmap', cmapTable(widths.length, aliases)]]), 0x4f54544f);
+  return writeSfnt(new Map([['CFF ', cff], ['head', head.bytes], ['hhea', hhea.bytes], ['hmtx', hmtx.bytes], ['maxp', maxp.bytes], ['OS/2', os2.bytes], ['post', post.bytes], ['name', nameTable(font.name)], ['cmap', cmapTable(widths.length, aliases)]]), OPENTYPE_CFF_SIGNATURE);
 }
 function completeTrueTypeMetrics(tables, glyphCount, aliases) {
   // PDF subsets may omit this table, but browser OpenType sanitizers require it.
@@ -84,13 +132,8 @@ function completeTrueTypeMetrics(tables, glyphCount, aliases) {
   tables.set('OS/2', out.bytes);
 }
 export function remapTrueTypeCmap(bytes, glyphCount, aliases = new Map()) {
-  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.length), count = view.getUint16(4), tables = new Map();
-  if (count > 256 || 12 + count * 16 > bytes.length) throw new PdfEngineError('Invalid sfnt table directory.', 'pdf_corrupt');
-  for (let i = 0; i < count; i++) {
-    const row = 12 + i * 16, tag = String.fromCharCode(...bytes.subarray(row, row + 4)), offset = view.getUint32(row + 8), length = view.getUint32(row + 12);
-    if (offset + length > bytes.length) throw new PdfEngineError('Font table exceeds its input.', 'pdf_corrupt');
-    if (tag !== 'DSIG') tables.set(tag, bytes.subarray(offset, offset + length));
-  }
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.length), tables = readSfntTables(bytes, view);
+  tables.delete('DSIG');
   completeTrueTypeMetrics(tables, glyphCount, aliases);
   if (tables.has('glyf') && tables.get('glyf').length === 0) {
     // Empty PDF subsets need a nonempty browser table; glyph 0 still has no contours.

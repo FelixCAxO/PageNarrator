@@ -47,27 +47,20 @@ describe('original native TrueType outlines', () => {
     } finally { reader.destroy(); }
   });
 
-  it('outlines the retained Liberation Sans A with both contours and its original font units', async () => {
-    const bytes = await loadAsset('standard_fonts/LiberationSans-Regular.ttf');
+  it('outlines the original fallback A with both contours in its own font units', async () => {
+    const bytes = await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf');
     const metrics = readTrueTypeMetrics(bytes), reader = await NativePdfReader.create(simplePdf(''), options);
     try {
       const glyph = createTrueTypeGlyphReader(reader, bytes, metrics)(metrics.glyphId(65));
-      expect(metrics.glyphId(65)).toBe(36);
-      expect(glyph.fontMatrix).toEqual([1 / 2048, 0, 0, 1 / 2048, 0, 0]);
-      expect(glyph.outline).toHaveLength(21);
-      expect(glyph.outline.slice(0, 9)).toEqual([
-        { op: 1, points: [1167, 0] },
-        { op: 2, points: [1006, 412] },
-        { op: 2, points: [364, 412] },
-        { op: 2, points: [202, 0] },
-        { op: 2, points: [4, 0] },
-        { op: 2, points: [579, 1409] },
-        { op: 2, points: [796, 1409] },
-        { op: 2, points: [1362, 0] },
-        { op: 4, points: [] },
-      ]);
-      expect(glyph.outline.filter(segment => segment.op === 3)).toHaveLength(8);
+      expect(metrics.glyphId(65)).toBeGreaterThan(0); expect(metrics.width(65)).toBe(667);
+      expect(glyph.fontMatrix).toEqual([1 / 1000, 0, 0, 1 / 1000, 0, 0]);
+      // The letter and its counter: two closed contours, starting with a move, inside the advance.
+      expect(glyph.outline[0].op).toBe(1);
+      expect(glyph.outline.filter(segment => segment.op === 1)).toHaveLength(2);
       expect(glyph.outline.filter(segment => segment.op === 4)).toHaveLength(2);
+      const xs = glyph.outline.flatMap(segment => segment.points.filter((_, i) => i % 2 === 0)), ys = glyph.outline.flatMap(segment => segment.points.filter((_, i) => i % 2 === 1));
+      expect(Math.min(...xs)).toBeGreaterThanOrEqual(0); expect(Math.max(...xs)).toBeLessThanOrEqual(667);
+      expect(Math.abs(Math.min(...ys))).toBeLessThanOrEqual(10); expect(Math.abs(Math.max(...ys) - 650)).toBeLessThanOrEqual(10);
     } finally { reader.destroy(); }
   });
 });

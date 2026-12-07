@@ -13,6 +13,8 @@ Use Node.js 26.12.1 with npm 12.2.1. `.nvmrc` selects this tested Current releas
 
 Run `npm test`, `npm run lint`, `npm run typecheck`, `npm run typecheck:boundaries`, and `npm run build`.
 
+`npm test` rebuilds the original Courier fonts, so it needs Python 3.10+ with `tooling/scripts/lib/courier-requirements.txt` installed in a virtual environment at `.cache/toolchain/courier-vector`, or `PN_COURIER_PYTHON` pointing at such an interpreter. See [original Courier](original-courier.md). The build does not need it.
+
 For browser tests, run `npx playwright install chromium` and `npm run test:models`, then `npm run verify:integration`. The full `npm run verify:release` also requires independent listening and physical-hardware evidence. See [verification status](release-readiness.md). Run performance measurements alone; simulated limits do not prove physical hardware support or listening quality.
 
 Run `npm run test:e2e:omnivoice` for the required packaged OmniVoice journeys. It verifies the pinned synthesis and voice encoder models, plays new built-in voices, and imports, previews, and narrates with a saved clone. Missing GPU support or skipped journeys fail this release check. The ordinary local browser suite keeps expensive model journeys opt-in.

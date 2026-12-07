@@ -9,12 +9,12 @@ const { DOMParser } = new JSDOM('').window;
 const htmlParser = new DOMParser();
 const publicDir = fileURLToPath(new URL('../../website/public/', import.meta.url));
 const requiredText = {
-  '/': ['PageNarrator 1.0.5', 'Read webpages and PDFs aloud.', 'No account or usage quota', 'Hugging Face', 'Independent listening reviews and physical hardware tests were not performed. The maintainer waived these two checks for this version; listening quality and hardware performance remain unverified.'],
-  '/chrome-extension': ['Install v1.0.5', 'Download the ZIP and extract it.', '93 MB', '326 MB', 'Update an unpacked installation', 'Independent listening reviews and physical hardware tests were not performed. The maintainer waived these two checks for this version; listening quality and hardware performance remain unverified.'],
+  '/': ['PageNarrator 1.0.6', 'Read webpages and PDFs aloud.', 'No account or usage quota', 'Hugging Face', 'Independent listening reviews and physical hardware tests were not performed. The maintainer waived these two checks for this version; listening quality and hardware performance remain unverified.'],
+  '/chrome-extension': ['Install v1.0.6', 'Download the ZIP and extract it.', '98 MB', '331 MB', 'Update an unpacked installation', 'Independent listening reviews and physical hardware tests were not performed. The maintainer waived these two checks for this version; listening quality and hardware performance remain unverified.'],
   '/support': ['source installation steps', 'Update without losing your place', 'Independent listening reviews and physical hardware tests were not performed. The maintainer waived these two checks for this version; listening quality and hardware performance remain unverified.'],
-  '/changelog': ['Version 1.0.5', 'Voice cloning, 831 OmniVoice voices in 32 languages, and voices that follow the page language.', 'Independent listening reviews and physical hardware tests were not performed. The maintainer waived these two checks for this version; listening quality and hardware performance remain unverified.'],
-  '/privacy': ['Chrome Web Store User Data Policy', 'Limited Use requirements', 'Built-in voice downloads', 'Online documents'],
-  '/terms': ['GPL-3.0-or-later', 'MIT License', 'Apache License 2.0', 'These Terms do not restrict rights granted by those licenses'],
+  '/changelog': ['Version 1.0.6', '617 OmniVoice voices in 32 languages', 'Kokoro audio is equivalent to v1.0.5 but not bit-identical', 'Independent listening reviews and physical hardware tests were not performed. The maintainer waived these two checks for this version; listening quality and hardware performance remain unverified.'],
+  '/privacy': ['Chrome Web Store User Data Policy', 'Limited Use requirements', 'Built-in voice downloads', 'Online documents', 'raw.githubusercontent.com'],
+  '/terms': ['GPL-3.0-or-later', 'Apache License 2.0', 'These Terms do not restrict rights granted by those licenses'],
 };
 // Pages serves 404.html for unmatched routes. Audit it through an unknown URL so a soft 404
 // (the homepage with HTTP 200) fails the check.
@@ -56,10 +56,10 @@ export function loadPageContracts(directory = publicDir) {
         indexable,
         requiredText: requiredText[path] || [],
         requiredLinks: /(?:\/(?:chrome-extension|changelog|support)$|\/$)/u.test(path)
-          ? ['https://github.com/FelixCAxO/PageNarrator/releases/download/v1.0.5/pagenarrator-1.0.5.zip',
-            'https://github.com/FelixCAxO/PageNarrator/releases/download/v1.0.5/pagenarrator-1.0.5-source.zip',
-            'https://github.com/FelixCAxO/PageNarrator/releases/tag/v1.0.5',
-            'https://github.com/FelixCAxO/PageNarrator/releases/download/v1.0.5/pagenarrator-1.0.5-verification.md'] : [],
+          ? ['https://github.com/FelixCAxO/PageNarrator/releases/download/v1.0.6/pagenarrator-1.0.6.zip',
+            'https://github.com/FelixCAxO/PageNarrator/releases/download/v1.0.6/pagenarrator-1.0.6-source.zip',
+            'https://github.com/FelixCAxO/PageNarrator/releases/tag/v1.0.6',
+            'https://github.com/FelixCAxO/PageNarrator/releases/download/v1.0.6/pagenarrator-1.0.6-verification.md'] : [],
         forbiddenText: path === '/changelog' ? [] : ['Piper', 'browser voice', 'system voice'],
       };
       return contract;

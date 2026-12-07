@@ -6,9 +6,9 @@ import { orderPdfOcrMarginalLines } from '../lib/pdf-ocr-lines.js';
 import { initializeNativeKernels } from '../lib/native-kernels.js';
 
 const FILES = Object.freeze({
-  'tiny-det.onnx': '193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8',
-  'small-rec.onnx': 'c3a4550768b962131ed08dde81e73e2258f2c1d32a0e2ecb0fd80a223c6252f5',
-  'small-rec-alphabet.json': 'b50d01361bea9087ccb896a6381c1a8334e2af14ae0f1036571bd06cdc3832bf',
+  'line-detector.onnx': 'fc31e23e48e0442a401c8db988f98c1575b388d2d9b1a304250a1f062e840b26',
+  'line-recognizer.onnx': '0a9b059a1609e7c29c91c4cb325c391eb6ec56699707e1fb35095d1d292f6c2a',
+  'line-recognizer-alphabet.json': '345bfc7ae794cf449ff17e008da67923c636c2909273778c4bc263d158cd6daf',
 });
 
 async function fetchData(url, expectedHash = null) {
@@ -22,7 +22,7 @@ async function fetchData(url, expectedHash = null) {
   return bytes;
 }
 
-/** One English CPU fallback, using the same licensed neural weights, without Tesseract. */
+/** One English CPU fallback, using the same original models as the GPU path. */
 export async function createWasmOcrRuntime(runtimeRoot, { engine: sharedEngine = null, verifyLine = null } = {}) {
   const root = new URL(runtimeRoot);
   if (!['chrome-extension:', 'moz-extension:', 'http:', 'https:'].includes(root.protocol)) throw new Error('Invalid OCR runtime root.');
@@ -36,7 +36,7 @@ export async function createWasmOcrRuntime(runtimeRoot, { engine: sharedEngine =
     detector = await InferenceSession.create(models[0], { executionProviders: ['wasm'], engine });
     recognizer = await InferenceSession.create(models[1], { executionProviders: ['wasm'], engine });
     const alphabet = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(models[2]));
-    if (!Array.isArray(alphabet) || alphabet.length !== 18710 || alphabet[0] !== '' || alphabet.at(-1) !== ' '
+    if (!Array.isArray(alphabet) || alphabet.length < 2 || alphabet[0] !== '' || alphabet.at(-1) !== ' '
       || alphabet.some(value => typeof value !== 'string')) throw new Error('Invalid OCR recognition alphabet.');
     await initializeNativeKernels(new URL('native/kernels.wasm', root).href);
     let closed = false;

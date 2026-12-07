@@ -153,7 +153,7 @@ it('reuses cached primary sessions and gives each source crop a fresh four-line 
     expect(worker.recognize).not.toHaveBeenCalled();
     expect(worker.recognizeLine).toHaveBeenCalledTimes(8);
     expect(requestAdapter).toHaveBeenCalledTimes(1); expect(fetch).toHaveBeenCalledTimes(1);
-    expect(mocks.create.mock.calls.map(([url]) => url)).toEqual(['assets/ocr/tiny-det.onnx', 'assets/ocr/small-rec.onnx']);
+    expect(mocks.create.mock.calls.map(([url]) => url)).toEqual(['assets/ocr/line-detector.onnx', 'assets/ocr/line-recognizer.onnx']);
     expect([source.width, source.height]).toEqual([1299, 112]);
   } finally { await unwarp.destroy(); }
   expect(detector.release).toHaveBeenCalledTimes(1); expect(recognizer.release).toHaveBeenCalledTimes(1);

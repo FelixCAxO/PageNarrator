@@ -122,14 +122,6 @@
   "ui_34c2939b": {
     "message": "Usuwanie szumu tła…"
   },
-  "ui_cd4b50fc": {
-    "message": "Pobieranie modelu redukcji szumu… $arg1$%",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      }
-    }
-  },
   "ui_db322cc7": {
     "message": "Oczyszczoną próbkę można odtworzyć lub zapisać."
   },
@@ -174,11 +166,11 @@
   "ui_3c91213b": {
     "message": "Wybrano do czytania."
   },
-  "ui_1113ba39": {
-    "message": "Przygotowywanie próbki głosu…"
-  },
   "ui_e0513158": {
     "message": "Próbka głosu jest gotowa."
+  },
+  "ui_1113ba39": {
+    "message": "Przygotowywanie próbki głosu…"
   },
   "ui_24e89fdd": {
     "message": "Usunięto ustawienie głosu."
@@ -347,6 +339,9 @@
         "content": "$1"
       }
     }
+  },
+  "ui_3e922f09": {
+    "message": "Utwórz osobiste ustawienie głosu w ustawieniach głosu."
   },
   "ui_2c9ef2b2": {
     "message": "Czytanie: $arg1$",
@@ -836,9 +831,6 @@
       }
     }
   },
-  "ui_3e922f09": {
-    "message": "Utwórz osobiste ustawienie głosu w ustawieniach głosu."
-  },
   "ui_b7e3509c": {
     "message": "Pomijaj fragmenty kodu"
   },
@@ -940,8 +932,8 @@
   "ui_ad9033da": {
     "message": "OmniVoice Voice Cloning"
   },
-  "ui_e762d1dd": {
-    "message": "Dziesięć angielskich głosów. Inne języki przełączają się na OmniVoice, jeśli jest obsługiwany. Pierwsza konfiguracja: około 93 MB dla CPU lub 326 MB dla GPU. Kolejny głos wymaga około 0,5 MB. Zapisany głos zostaje zachowany."
+  "ui_19645774": {
+    "message": "Dziesięć angielskich głosów. Inne języki przełączają się na OmniVoice, jeśli jest obsługiwany. Pierwsza konfiguracja: około 98 MB dla CPU lub 331 MB dla GPU. Kolejny głos wymaga około 0,5 MB. Zapisany głos zostaje zachowany."
   },
   "ui_2c04fde6": {
     "message": "Ustawienia głosu"
@@ -1048,6 +1040,9 @@
   "ui_1688a6f4": {
     "message": "Krycie słowa"
   },
+  "ui_0ec24245": {
+    "message": "Szczegóły"
+  },
   "ui_0583096b": {
     "message": "Transkrypcja"
   },
@@ -1092,9 +1087,6 @@
   },
   "ui_048ca959": {
     "message": "Jak rozwiązać problem"
-  },
-  "ui_0ec24245": {
-    "message": "Szczegóły"
   },
   "ui_4ff448da": {
     "message": "Wznów czytanie"
@@ -1276,8 +1268,8 @@
   "ui_905bc62f": {
     "message": "Użyj oryginalnej próbki"
   },
-  "ui_67b9602a": {
-    "message": "Opcjonalne. Działa na tym urządzeniu przez WebGPU i pobiera około 493 MB przy pierwszym użyciu."
+  "ui_191c50d2": {
+    "message": "Opcjonalne. Ogranicza stały szum tła na tym urządzeniu, bez pobierania."
   },
   "ui_026775c1": {
     "message": "Nazwa ustawienia"
@@ -1440,5 +1432,8 @@
   },
   "ui_ce24479d": {
     "message": "Nie udało się otworzyć tego pliku PDF."
+  },
+  "ui_eeaf74e7": {
+    "message": "Ten plik PDF wymaga jednorazowego pobrania danych znaków. Połącz się z internetem i otwórz go ponownie."
   }
 }

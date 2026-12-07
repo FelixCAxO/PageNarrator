@@ -59,7 +59,7 @@ try {
     const native = await import(candidateNative);
     const detectorRecords = { reference: [], candidate: [] };
     function capture(session, source, lane) {
-      if (!String(source).endsWith('tiny-det.onnx')) return session;
+      if (!String(source).endsWith('line-detector.onnx')) return session;
       const run = session.run.bind(session);
       session.run = async feeds => {
         const output = await run(feeds), tensor = output[session.outputNames[0]];

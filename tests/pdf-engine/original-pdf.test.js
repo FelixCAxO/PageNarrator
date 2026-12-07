@@ -314,7 +314,7 @@ describe('original PDF stream decoders and geometry', () => {
     for (const point of [[10, 20], [200, 300], [40, 90]]) expect(view.convertToPdfPoint(...view.convertToViewportPoint(...point))).toEqual(point);
   });
   it('reads actual licensed TrueType metrics and bounds font table offsets', async () => {
-    const font = await loadAsset('standard_fonts/LiberationSans-Regular.ttf'), metrics = readTrueTypeMetrics(font);
+    const font = await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf'), metrics = readTrueTypeMetrics(font);
     expect(metrics.width(65)).toBeGreaterThan(600); expect(metrics.width(105)).toBeLessThan(300);
     expect(() => readTrueTypeMetrics(font.subarray(0, 30))).toThrow(/Truncated|Invalid/);
   });

@@ -6,7 +6,7 @@
     "path": "ipa-dict/data/en_UK.txt",
     "sha256": "221394caef0cf723b4f2df81a98ac33191293257b88aed5b1fb89466d3a0dc77",
     "revision": "43c3570eb3553bdd19fccd2bd0091534889af023",
-    "license": "Retained UK lexical records remain GPL-3.0-only; see ipa-dict/GPL-3.0.txt. Classification prose is PageNarrator GPL-3.0-or-later.",
+    "license": "The UK records are downloaded at runtime from the pinned upstream revision and are not distributed; the few records quoted here are cited as evidence. Classification prose is PageNarrator GPL-3.0-or-later.",
     "accentLabel": "The source labels en_UK as Received Pronunciation; its fixed citation-form IPA records were generated via ipacards/eSpeak, not a human recording of these words."
   },
   "primarySources": [
@@ -24,7 +24,7 @@
     "word": "record",
     "source": "cmudict/cmudict.dict",
     "rawRecord": "record R AH0 K AO1 R D",
-    "license": "Original CMU permissive license retained at cmudict/LICENSE",
+    "license": "CMU permissive license; downloaded at runtime from the pinned upstream revision, not distributed",
     "interpretation": "The US unstressed prefix ə is a retained legitimate verb variant alongside ɪ (record(3)); the v2 manual verb gold initially listed only ɪ. That narrow-vowel discrepancy does not excuse the real noun/verb stress-selection failures exposed by v2. Original v2 gold and first failure report remain unchanged."
   }
 }

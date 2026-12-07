@@ -23,7 +23,7 @@ function composite({ encoding = 'Identity-H', unicode = 'begincmap 2 beginbfchar
     extra: [`<< /Type /Font /Subtype /CIDFontType2 /BaseFont /UnknownCJK /CIDSystemInfo << ${collection} >> ${widths} >>`, ...(unicode !== null ? [stream(unicode)] : [])],
   });
 }
-const substitution = { filter: 'FontSubstitution', sourceFont: 'UnknownFont', replacement: 'LiberationSans-Regular.ttf' };
+const substitution = { filter: 'FontSubstitution', sourceFont: 'UnknownFont', replacement: 'PageNarratorSans-Regular.ttf' };
 
 describe('missing PDF font fallback', () => {
   it('delivers narratable speech through the app extraction pipeline with an unfamiliar font', async () => {
@@ -57,7 +57,7 @@ describe('missing PDF font fallback', () => {
     const actual = await payload(simple({ widths: '' }));
     expect(actual.items[0].str).toBe('AB'); expect(actual.items[0].width).toBeGreaterThan(0);
   });
-  it.each([['Unknown-Bold', 32, 'LiberationSans-Bold.ttf'], ['Unknown-Italic', 32, 'LiberationSans-Italic.ttf'], ['UnknownFont', 262208, 'LiberationSans-BoldItalic.ttf']])('selects a usable visual style for %s with descriptor flags %i', async (name, flags, replacement) => {
+  it.each([['Unknown-Bold', 32, 'PageNarratorSans-Bold.ttf'], ['Unknown-Italic', 32, 'PageNarratorSans-Italic.ttf'], ['UnknownFont', 262208, 'PageNarratorSans-BoldItalic.ttf']])('selects a usable visual style for %s with descriptor flags %i', async (name, flags, replacement) => {
     const actual = await payload(simple({ name, flags }));
     expect(actual.items[0].str).toBe('AB');
     expect(actual.inspection.decodingWarnings).toContainEqual({ ...substitution, sourceFont: name, replacement });
@@ -101,7 +101,7 @@ describe('missing PDF font fallback', () => {
   });
   it('never substitutes corrupt embedded font data', async () => {
     await expect(payload(simple({ program: new Uint8Array([0, 1, 2, 3]) }))).rejects.toMatchObject({ code: 'pdf_unsupported', message: expect.stringContaining('embedded font') });
-    const program = await loadAsset('standard_fonts/LiberationSans-Italic.ttf');
+    const program = await loadAsset('standard_fonts/PageNarratorSans-Italic.ttf');
     expect((await payload(simple({ program }))).inspection.decodingWarnings).not.toContainEqual(substitution);
   });
   it('still rejects corrupt glyph widths and Unicode mappings', async () => {

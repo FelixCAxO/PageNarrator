@@ -3,6 +3,7 @@
 import { openPdfDocument, renderPdfTextLayer } from './browser-pdf.js';
 import { PdfEngineError } from './native-reader.js';
 import { PDF_WASM_ASSET_PATH, PDF_DATA_ASSET_PATH, pdfExtensionAssetUrl } from './assets.js';
+import { withAdobeData } from './adobe-data.js';
 
 export const isPageNarratorPdfEngine = true;
 import { binaryResource, MAX_SOURCE_BYTES } from './binary-resource.js';
@@ -30,10 +31,10 @@ export function getDocument(input) {
     if (!params.wasm && !wasmUrl) throw new PdfEngineError('Supply PDF parser bytes or wasmUrl outside the extension.', 'pdf_configuration');
     const wasm = params.wasm || await read(wasmUrl, 16 * 1024 * 1024);
     const assetBaseUrl = params.assetBaseUrl || (params.standardFontDataUrl ? new URL('../', params.standardFontDataUrl).href : pdfExtensionAssetUrl(PDF_DATA_ASSET_PATH));
-    const loadAsset = params.loadAsset || (relative => {
+    const loadAsset = params.loadAsset || withAdobeData(relative => {
       if (!assetBaseUrl) throw new PdfEngineError('Supply PDF font data through loadAsset or assetBaseUrl outside the extension.', 'pdf_configuration');
       return read(new URL(relative, assetBaseUrl), 2 * 1024 * 1024);
-    });
+    }, signal);
     if (closed) throw closedError();
     const useWorker = params.disableWorker ? false : params.useWorker ?? (typeof Worker === 'function' && !params.loadAsset && !globalThis.process?.versions?.node);
     document = await openPdfDocument(data, { wasm, loadAsset: useWorker ? undefined : loadAsset,

@@ -885,7 +885,10 @@ function reconcilePdfRenderWindow(centerPage, { force = false } = {}) {
     }
   };
   const reportError = error => {
-    if (isCurrent()) pdfViewerLogger.error('PDF render window failed.', error);
+    if (!isCurrent()) return;
+    pdfViewerLogger.error('PDF render window failed.', error);
+    // Adobe character data is downloaded on first need (src/pdf/adobe-data.js); offline, say so instead of a blank page.
+    if (error?.code === 'pdf_network') statusEl.textContent = t('This PDF needs a one-time download of character data. Connect to the internet and reopen it.');
   };
 
   // Readiness and layout anchoring depend only on the requested page. Keep

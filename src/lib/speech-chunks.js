@@ -21,12 +21,6 @@ export function chunkText(
   return chunkNormalizedSpeechBlocks(sourceBlocks, maxLen, { targetMinLen, initialMaxChunkLength, initialTargetMinLength });
 }
 
-function chunkPreparedSpeechText(speech, maxLen, options = {}) {
-  const normalized = normalizeSpeech(speech);
-  if (!normalized) return [];
-  return chunkNormalizedSpeechBlocks([normalized], maxLen, options);
-}
-
 function chunkNormalizedSpeechBlocks(
   sourceBlocks,
   maxLen,
@@ -269,6 +263,10 @@ function chunkSpeechItems(items, maxLen, options = {}) {
   return items.flatMap((item) => {
     const speech = stripNonSpokenTokens(normalizeSpeech(item?.speech ?? item?.text));
     if (!speech) return [];
+    const { anchorId: itemAnchorId, globalDomWordStartIndex: itemGlobalDomWordStartIndex, speechBlocks, ...rest } = item;
+    const blocks = Array.isArray(speechBlocks)
+      ? speechBlocks.map(block => stripNonSpokenTokens(normalizeSpeech(block))).filter(Boolean)
+      : [speech];
 
     let anchorSearchOffset = 0;
     let remainingPrefixWords = Number.isFinite(item?.speechPrefixWords)
@@ -276,7 +274,7 @@ function chunkSpeechItems(items, maxLen, options = {}) {
       : 0;
     let pdfSpeechWordOffset = getBaseDomWordOffset(item);
     let speechWordsBefore = 0;
-    const speechChunks = chunkPreparedSpeechText(speech, maxLen, options);
+    const speechChunks = chunkNormalizedSpeechBlocks(blocks, maxLen, options);
     const anchorText = normalizeSpeech(item?.anchorText);
     return speechChunks.map((text) => {
       const chunkWordCount = countWords(text);
@@ -291,7 +289,6 @@ function chunkSpeechItems(items, maxLen, options = {}) {
       if (anchorMatch) anchorSearchOffset = anchorMatch.end;
       const keepsStructuredAnchor = shouldKeepAnchorForSplit(speech, text)
         || Boolean(item?.anchorId && item?.anchorText);
-      const { anchorId: itemAnchorId, globalDomWordStartIndex: itemGlobalDomWordStartIndex, ...rest } = item;
       const base = {
         ...rest,
         speech: text,

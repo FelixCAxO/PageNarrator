@@ -17,10 +17,17 @@
     "-Wl,-z,stack-size=65536,--no-entry,--export=pn_abi_version,--export=pn_unary,--export=pn_ocr_unary,--export=pn_ocr_binary,--export=pn_ocr_matmul,--export=pn_ocr_conv,--export=pn_ocr_reduce,--export=pn_ocr_pool,--export=pn_ocr_resize,--export=pn_ocr_index,--export=pn_ocr_concat,--export=pn_ocr_gather,--export=pn_ocr_norm,--export=pn_ocr_softmax,--export=pn_ocr_argmax,--export=pn_ocr_copy,--export=pn_kokoro_unary,--export=pn_kokoro_layer_norm,--export=pn_kokoro_lstm,--export=pn_kokoro_stft,--export=pn_kokoro_resize_linear,--export=pn_kokoro_snake,--export=pn_kokoro_cumsum,--export=pn_kokoro_scatter,--export=pn_kokoro_conv_transpose,--export=pn_kokoro_dynamic_quantize,--export=pn_kokoro_dequantize,--export=pn_kokoro_matmul_integer,--export=pn_kokoro_conv_integer,--export=pn_kokoro_dynamic_lstm,--export=pn_kokoro_cast,--export=pn_kokoro_compare,--export=pn_kokoro_where,--export=pn_kokoro_pad,--export=pn_kokoro_gather,--export=pn_kokoro_integer_binary,--export=pn_kokoro_range,--export=pn_kokoro_fill,--export=pn_kokoro_power,--export=__heap_base,--export-memory,--initial-memory=131072,--max-memory=536870912,--strip-all"
   ],
   "sourceSha256": {
-    "native/kokoro-engine.cpp": "d0cd2ff2260900d3cba2034f0062bd4be502bab0ca09e064cdedb76b0c898d00",
-    "native/ocr-engine.cpp": "a0f1e2e93345b68e9bb774821663940edfcd6ad57756420e1adbfa083d57e616",
-    "native/engine.cpp": "916a235940ba419dc5dcbe73eafafe286d4c2e386d04d53c0594eb9c169d7616"
+    "native/kokoro-engine.cpp": "9ddb0889e4d4a7f98c891fb4771cbf53b99d4be8bd885d2b8505360f47aaa198",
+    "native/speech-tensor-kernels.cpp": "403a68c38ac07c432ddb2bcfa9798decf101490d9c98fa905b7a84bf1dec0a09",
+    "native/engine.cpp": "916a235940ba419dc5dcbe73eafafe286d4c2e386d04d53c0594eb9c169d7616",
+    "native/speech-arithmetic.h": "dc94af979f165906fb7b8a6361766b7290f0553611adc8db45073d3c1bdb19ff",
+    "native/speech-independent-math.h": "2f2791fcc8f6b5374abb3071834dea25d52be860a711e81ae3fd458cd2a14490",
+    "native/speech-independent-constants.h": "c593a8264d4a9d06789d469b9e18d72742dad5b0e5d1497c1fe78efd43f14ce6",
+    "native/speech-independent-operators.h": "46ea004f542babb6b160a90d084386b9a785d80dc7fadb13b8a7d6941812b071",
+    "native/original-speech-fma.h": "5017ebc7073e64180c6d9b14a2a091a239f5af92e08575f4b947742a5e1edb1e",
+    "native/original-speech-transpose.h": "9261ab62262c26f8eee335853680a4f1b2895f568958f5b0d91c89d7ecd23197",
+    "tooling/scripts/build-kokoro-engine.mjs": "a7a06b0a5f19aeecd4676b979a09a1ef981e24339bfacb2cd39c5307bba69a31"
   },
-  "wasmSha256": "e3503ab6131f842091ee726dcbc58822872ce564139528efeac1e4ed160b033d",
+  "wasmSha256": "63a8a88bdc38c5dcfbbc524ae4da9e8cd521540be85a30a7ad3f868d25ebdec7",
   "imports": []
 }

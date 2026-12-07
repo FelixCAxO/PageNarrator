@@ -179,7 +179,17 @@ export async function decodePdfStream(reader, streamId, { image = false, imageSa
       if (!image || i !== sequence.length - 1) corrupt('JPXDecode must be the final filter of an image XObject.');
       return { ...decodeJpx(reader, bytes), jpx: true };
     }
-    if (filter === 'FlateDecode' || filter === 'Fl') bytes = await inflate(bytes, reader.signal, maximum, !!finalSamples);
+    if (filter === 'FlateDecode' || filter === 'Fl') {
+      // Some packed one-bit images carry a zero-filled tail beyond the declared rows.
+      const paddingBudget = finalSamples && imageSamples.allowMonochromePadding && predictor === 1 ? Math.min(16 * 1024, maximum) : 0;
+      bytes = await inflate(bytes, reader.signal, maximum + paddingBudget, !!finalSamples);
+      if (paddingBudget && bytes.length > maximum) {
+        const padding = bytes.subarray(maximum);
+        if (padding.some(byte => byte !== 0)) corrupt('Nonzero data beyond the declared monochrome image samples.');
+        (reader.codecWarnings ||= []).push({ filter: 'FlateDecode', discardedMonochromePaddingBytes: padding.length });
+        bytes = bytes.slice(0, maximum);
+      }
+    }
     else if (filter === 'ASCIIHexDecode' || filter === 'AHx') bytes = decodeAsciiHex(bytes, maximum);
     else if (filter === 'ASCII85Decode' || filter === 'A85') bytes = decodeAscii85(bytes, maximum);
     else if (filter === 'RunLengthDecode' || filter === 'RL') bytes = decodeRunLength(bytes, maximum);

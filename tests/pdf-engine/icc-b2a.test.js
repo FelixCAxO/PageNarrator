@@ -17,7 +17,7 @@ describe('explicit CMYK Lab B2A0 inverse', () => {
     for (const lab of [[0, -128, -128], [100, 127, 127], [50, 0, 0], [25, -64, 32], [75, 64, -32]]) near(profile.fromXyz(labToXyz(lab)), syntheticB2aExpected(lab, options.sixteen));
   });
   it('leaves forward-only CGATS and missing/unsupported B2A formats without an invented inverse', async () => {
-    const cgats = parseIccProfile(await loadAsset('iccs/CGATS001Compat-v2-micro.icc')); expect(cgats.fromXyz).toBeUndefined(); expect(cgats.toXyz([0, 0, 0, 0]).every(Number.isFinite)).toBe(true);
+    const cgats = parseIccProfile(await loadAsset('iccs/PageNarratorCMYK.icc')); expect(cgats.fromXyz).toBeUndefined(); expect(cgats.toXyz([0, 0, 0, 0]).every(Number.isFinite)).toBe(true);
     for (const options of [{ inverse: false }, { inverseType: 'mBA ' }]) { const profile = parseIccProfile(syntheticCmykB2aProfile(options)); expect(profile.fromXyz).toBeUndefined(); expect(profile.toXyz([0, 0, 0, 0]).every(Number.isFinite)).toBe(true); }
   });
   it('preserves the existing forward lookup with or without a B2A tag', () => {

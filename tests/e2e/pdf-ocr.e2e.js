@@ -303,7 +303,7 @@ for (const gpuFailure of ['unavailable', 'adapter-rejection', 'model-rejection']
         if (mode === 'model-rejection') {
           const fetch = globalThis.fetch.bind(globalThis);
           globalThis.fetch = (...args) => {
-            if (String(args[0]?.url || args[0]).endsWith('/assets/ocr/tiny-det.onnx')) {
+            if (String(args[0]?.url || args[0]).endsWith('/assets/ocr/line-detector.onnx')) {
               globalThis.__ocrModelAttempts++;
               return Promise.reject(new Error('Injected model loading failure'));
             }

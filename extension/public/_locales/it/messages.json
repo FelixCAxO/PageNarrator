@@ -122,14 +122,6 @@
   "ui_34c2939b": {
     "message": "Riduzione del rumore di fondo…"
   },
-  "ui_cd4b50fc": {
-    "message": "Download del modello di riduzione del rumore… $arg1$%",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      }
-    }
-  },
   "ui_db322cc7": {
     "message": "Puoi ascoltare o salvare il campione ripulito."
   },
@@ -174,11 +166,11 @@
   "ui_3c91213b": {
     "message": "Selezionata per la lettura."
   },
-  "ui_1113ba39": {
-    "message": "Preparazione dell’anteprima vocale…"
-  },
   "ui_e0513158": {
     "message": "Anteprima vocale pronta."
+  },
+  "ui_1113ba39": {
+    "message": "Preparazione dell’anteprima vocale…"
   },
   "ui_24e89fdd": {
     "message": "Profilo vocale eliminato."
@@ -347,6 +339,9 @@
         "content": "$1"
       }
     }
+  },
+  "ui_3e922f09": {
+    "message": "Creare una preimpostazione vocale personale nelle impostazioni vocali."
   },
   "ui_2c9ef2b2": {
     "message": "Lettura: $arg1$",
@@ -836,9 +831,6 @@
       }
     }
   },
-  "ui_3e922f09": {
-    "message": "Creare una preimpostazione vocale personale nelle impostazioni vocali."
-  },
   "ui_b7e3509c": {
     "message": "Salta i frammenti di codice"
   },
@@ -940,8 +932,8 @@
   "ui_ad9033da": {
     "message": "OmniVoice Voice Cloning"
   },
-  "ui_e762d1dd": {
-    "message": "Dieci voci inglesi. Le altre lingue passano a OmniVoice, se supportato. Prima configurazione: circa 93 MB con CPU o 326 MB con GPU. Ogni altra voce richiede circa 0,5 MB. La voce salvata viene mantenuta."
+  "ui_19645774": {
+    "message": "Dieci voci inglesi. Le altre lingue passano a OmniVoice, se supportato. Prima configurazione: circa 98 MB con CPU o 331 MB con GPU. Ogni altra voce richiede circa 0,5 MB. La voce salvata viene mantenuta."
   },
   "ui_2c04fde6": {
     "message": "Impostazioni vocali"
@@ -1048,6 +1040,9 @@
   "ui_1688a6f4": {
     "message": "Opacità della parola"
   },
+  "ui_0ec24245": {
+    "message": "Dettagli"
+  },
   "ui_0583096b": {
     "message": "Trascrizione"
   },
@@ -1092,9 +1087,6 @@
   },
   "ui_048ca959": {
     "message": "Come risolvere il problema"
-  },
-  "ui_0ec24245": {
-    "message": "Dettagli"
   },
   "ui_4ff448da": {
     "message": "Riprendi la lettura"
@@ -1276,8 +1268,8 @@
   "ui_905bc62f": {
     "message": "Usa il campione originale"
   },
-  "ui_67b9602a": {
-    "message": "Facoltativo. Funziona sul dispositivo con WebGPU e scarica circa 493 MB al primo utilizzo."
+  "ui_191c50d2": {
+    "message": "Facoltativo. Riduce il rumore di fondo costante sul dispositivo, senza download."
   },
   "ui_026775c1": {
     "message": "Nome del profilo"
@@ -1440,5 +1432,8 @@
   },
   "ui_ce24479d": {
     "message": "Impossibile aprire questo PDF."
+  },
+  "ui_eeaf74e7": {
+    "message": "Questo PDF richiede un download unico dei dati dei caratteri. Connettiti a Internet e riaprilo."
   }
 }

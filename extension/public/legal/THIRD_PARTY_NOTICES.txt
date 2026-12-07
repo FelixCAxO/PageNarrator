@@ -1,4 +1,5 @@
 PageNarrator - Third-Party Notices
+Version 1.0.6.
 
 Copyright (c) 2026 Felix Olsson.
 PageNarrator's own code is free software: you can redistribute it and/or modify it under
@@ -11,36 +12,16 @@ copyright and license notices below.
 
 Original browser implementation and retained third-party material
 
-Speech/OCR numerical schedules and polynomial constants
-PageNarrator's freestanding kernels contain adaptations of numerical algorithms
-and constants from the following references. No external inference runtime is
-packaged or loaded by these kernels.
-
-ONNX Runtime MLAS, v1.31.1
-Copyright (c) Microsoft Corporation. All rights reserved.
-Source: https://github.com/microsoft/onnxruntime/tree/v1.31.1/onnxruntime/core/mlas/lib
-License: MIT (see ONNX-Runtime-MIT.txt).
-References: layer normalization, activation polynomials, softmax accumulation,
-matrix projection blocking and quantized recurrent scale/bias evaluation.
-
-Eigen, revision 1d8b82b0740839c0de7f1242a3585e3390ff5f33
-Copyright (C) 2007 Julien Pommier
-Copyright (C) 2014 Pedro Gonnet
-Copyright (C) 2009-2019 Gael Guennebaud
-Copyright (C) 2008 Gael Guennebaud
-Copyright (C) 2006-2008 Benoit Jacob
-Source: https://github.com/eigen-mirror/eigen/tree/1d8b82b0740839c0de7f1242a3585e3390ff5f33
-Upstream license: Mozilla Public License 2.0 (see Eigen-MPL-2.0.txt).
-References: packet reduction order, trigonometric range reduction and rational
-arctangent approximation. The complete modified files are available under
-MPL-2.0 or, alternatively, GPL-3.0-or-later (see GPL-3.0.txt), including
-PageNarrator's modifications. The matching source archive supplies:
-engines/native/kokoro-engine.cpp
-engines/native/ocr-engine.cpp
-src/engines/kokoro-trigonometry-shader.js
-src/engines/kokoro-reduction-shaders.js
-Original MIT notices for MLAS material in these files also remain applicable.
-
+The browser module loader, OCR numerical binaries and OCR models, Kokoro speech kernels (CPU
+WebAssembly and WebGPU shaders), personal-voice noise cleanup and the PDF fonts
+are original PageNarrator implementations under GPL-3.0-or-later. The speech
+kernels evaluate Maclaurin series, exponential identities and tensor loops
+written from the ONNX operator definitions; they contain no ONNX Runtime/MLAS
+or Eigen code or fitted coefficients, and no external inference runtime is
+packaged or loaded. To match ONNX Runtime results, layer normalization and
+some row sums add terms in the same order that runtime does; only that
+arithmetic order is shared. Notices below remain applicable to material
+retained in the other components.
 PageNarrator OmniVoice browser bridge (new implementation)
 Copyright 2026 Felix Olsson.
 Algorithm reference: k2-fsa/OmniVoice, Copyright 2026 Xiaomi Corp. (Han Zhu).
@@ -49,19 +30,50 @@ Reference revision: 08be0b4ccbac3e13e374e86fbfead4b4cac343e2
 Implementation license: GPL-3.0-or-later (see GPL-3.0.txt).
 Algorithm reference and adapted upstream material: Apache License 2.0
 (see Apache-2.0.txt).
-New JavaScript implementation of prompt preparation, multilingual duration estimation,
-guided iterative unmasking and ONNX decoding with cancellation/resource cleanup.
-Language IDs/names and Unicode script weights are adapted from the same licensed reference.
-Recorded speaker references retain their source licenses and attribution.
-See CommonVoice-NOTICE.txt,
-LibriTTS-R-NOTICE.txt, FLEURS-NOTICE.txt, JVNV-NOTICE.txt, SpiCE-NOTICE.txt,
-NST-NOTICE.txt, NST-Danish-Norwegian-NOTICE.txt, MLS-NOTICE.txt,
-Samromur-NOTICE.txt, and AISHELL-3-NOTICE.txt for source details.
-RE-USE source: https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE
-RE-USE revision: 31f82f2efad1095034492f236e8dac9239ba713b (OpenMDW-1.1).
+New JavaScript implementation of prompt preparation, guided iterative unmasking and
+ONNX decoding with cancellation/resource cleanup. Language IDs and names are adapted
+from the same licensed reference. The duration estimate is original, fitted to CC0
+recordings (Common Voice 17, NST and VoxPopuli; courtesy credits below).
 The former vendored OmniVoice bridge is not included.
 See engines/vendor/omnivoice/PROVENANCE.md in the matching source archive for
 references and browser-specific changes.
+
+OmniVoice voice cards
+Each bundled voice card holds OmniVoice-generated codec tokens and synthesis
+text, not source recordings. A card is either designed by OmniVoice from a
+gender cue with no recording, or generated from a parent reference derived
+from one of these recordings, all released under CC0 1.0 Universal (public
+domain dedication, https://creativecommons.org/publicdomain/zero/1.0/legalcode).
+CC0 requires no attribution; these credits are a courtesy.
+- Mozilla Common Voice Corpus 17.0, Mozilla Common Voice contributors,
+  https://commonvoice.mozilla.org/, via
+  https://huggingface.co/datasets/fsicoli/common_voice_17_0
+  (revision 8262c16bf297c87a9cd88c51997c4758ed7a8ba2). The archived terms
+  prohibit attempts to identify speakers or link recordings to personal
+  information; PageNarrator uses pseudonymous identifiers and makes no
+  identification attempt. Archived terms:
+  https://raw.githubusercontent.com/common-voice/common-voice/c1683e7aea4464656904113d05afae8a6cf3f785/web/locales/en/messages.ftl
+- NST Swedish, Danish and Norwegian ASR databases, Nordic Language Technology,
+  distributed by Språkbanken at the National Library of Norway (licence: CC
+  Zero): https://www.nb.no/sprakbanken/ressurskatalog/en/oai-nb-no-sbr-56/,
+  oai-nb-no-sbr-19/ and oai-nb-no-sbr-13/. Mirrors used:
+  https://huggingface.co/datasets/KTH/nst (d3c2c6283b824266b4a6fac10b7b9aae3bad4293),
+  https://huggingface.co/datasets/alexandrainst/nst-da (0f14ad2005e0aab8f56cf3213b7689da1faf23c2),
+  https://huggingface.co/datasets/NbAiLab/NST (f57f05c811f41c08204541f86b63597243ec1622).
+  The NbAiLab mirror labels its repackaging Apache-2.0 (Apache-2.0.txt); the
+  recordings and transcripts are CC0 as released by Språkbanken.
+- VoxPopuli transcribed speech, Meta AI (CC0 1.0), via
+  https://huggingface.co/datasets/facebook/voxpopuli
+  (revision 42f01879c780b4a2e90ec0b4f616c2ece526e4f1). Only the timing of these
+  recordings and of the Common Voice and NST clips above was used, to fit the
+  OmniVoice duration estimate; no voice card derives from VoxPopuli.
+src/tts/omnivoice/speaker-data.js keeps each derived card's dataset revision,
+reader ID, source filename, source-audio and encoder hashes, parent reference
+and generation settings; it is not a complete source archive.
+RE-USE source: https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE
+RE-USE revision: 31f82f2efad1095034492f236e8dac9239ba713b (OpenMDW-1.1).
+RE-USE was used during reference preparation; OpenMDW-1.1 places no
+restrictions or obligations on model outputs.
 
 On-demand voice models
 
@@ -86,14 +98,6 @@ Meta Llama 3 is licensed under the Meta Llama 3 Community License, Copyright
 Boson Higgs Audio 2 is licensed under the Boson Community License, Copyright
 © Boson AI USA, Inc. All Rights Reserved.
 See Boson-Higgs-Audio-2-LICENSE.txt and Meta-Llama-3-LICENSE.txt.
-
-Sidon optional personal-voice noise cleanup
-Source: https://huggingface.co/soniqo/Sidon-ONNX
-Revision: a6dce244cbcd0361ef79c030e246e6f9671770c1
-License: MIT per the publisher model cards. See Sidon-NOTICE.txt,
-Sidon-MIT.txt and Descript-Audio-Codec-MIT.txt for component-specific sources,
-original agreements and copyright notices, including w2v-BERT 2.0 and DAC.
-Model weights download on demand; they are excluded from both release ZIPs.
 
 Kokoro-82M
 Source: https://huggingface.co/hexgrad/Kokoro-82M
@@ -122,110 +126,62 @@ phase correction creates a separate in-memory graph; cached model/weight bytes
 remain unchanged.
 
 The full Apache License 2.0 is included in Apache-2.0.txt. PageNarrator's own code
-is GPL-3.0-or-later. See GPL-3.0.txt for the full license. Convey the
-GPL-covered work that incorporates the retained UK pronunciation records
-under GPL version 3. Individual data notices follow.
+is GPL-3.0-or-later. See GPL-3.0.txt for the full license. Individual data
+notices follow.
 
-Bundled OCR neural models (Apache License 2.0)
-PaddlePaddle/UVDoc_onnx
-Source: https://huggingface.co/PaddlePaddle/UVDoc_onnx
-Revision: 3bcf535371727d11e783101f79a504c68848aae3
-Modified to expose the existing deformation grid as an additional output.
+Bundled OCR models
+The page-unwarp, line-detection and both line-recognition models in assets/ocr
+are original PageNarrator models under GPL-3.0-or-later. They were trained
+from scratch on synthetic images rendered from PageNarrator's own text in
+locally installed fonts and the original PageNarrator fonts, with no
+pretrained weights, third-party datasets or teacher outputs. assets/ocr/models.json
+records each file's hash and training script. No PaddleOCR model and no
+Tesseract learned data are included.
 
-PaddlePaddle/PP-OCRv6_tiny_det_onnx
-Source: https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_det_onnx
-Revision: 2ba1506c0380b8f0b03dd142459aac66d4421f6c
-Model redistributed without modification.
+English pronunciation dictionaries (downloaded on first use, not included)
+No pronunciation dictionary is included. On first Kokoro use the browser
+downloads two files from their publishers at pinned revisions, checks their
+SHA-256 and converts them on the device with PageNarrator's original code:
+CMUdict (Carnegie Mellon University) cmudict.dict, revision
+74790861f652b15e4ac49015a90074ad62a27690, from github.com/cmusphinx/cmudict,
+and the ipa-dict en_UK.txt records (credited to ipacards, Melissa Boiko, with
+eSpeak-generated transcriptions), revision
+43c3570eb3553bdd19fccd2bd0091534889af023, from github.com/open-dict-data/ipa-dict.
+Each remains under its publisher's own terms.
 
-PaddlePaddle/PP-OCRv6_small_rec_onnx
-Source: https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec_onnx
-Revision: b8f84f0b80c529de40b4fbb3544b84fa7233a513
-Modified to return compact ArgMax labels and ReduceMax scores; weights unchanged.
-The recognition alphabet is extracted from the model configuration.
-Shipped file hashes and provenance are recorded in assets/ocr/models.json.
+PDF base fonts and color profile
+The DeviceCMYK profile assets/pdf-data/iccs/PageNarratorCMYK.icc is original
+(GPL-3.0-or-later), generated from PageNarrator's own press model. PDF parsing,
+font handling, image decoding and color execution are PageNarrator's own
+implementation.
+Every bundled PDF font is an original PageNarrator font under
+GPL-3.0-or-later: four Courier faces, four serif faces used for Times, four
+general fallback faces used for Helvetica, Arial and unembedded CID fonts, and
+the Symbol and Dingbats fonts. Their notices are
+standard_fonts/PageNarratorCourier-NOTICE.txt and
+standard_fonts/PageNarratorStandardFonts-NOTICE.txt under assets/pdf-data/.
+No Foxit/PDFium or Liberation font program is included.
+Adobe Standard 14 font metrics
+No AFM file is included here or in the source archive. The original serif,
+fallback, Symbol and Dingbats fonts take glyph names, advance widths and glyph
+bounding boxes from the Helvetica (four styles), Times (four styles), Symbol and
+ZapfDingbats AFM files, which the font build downloads at pinned hashes
+(tooling/metrics/adobe-core14/SOURCE.json). Unembedded Helvetica-family text
+takes its advances from the original fallback fonts.
 
-Static English pronunciation dictionaries
-CMUdict revision 74790861f652b15e4ac49015a90074ad62a27690:
-Carnegie Mellon University's permissive redistribution license.
-See CMUdict-LICENSE.txt and Pronunciation-DATA-NOTICE.txt.
-ipa-dict UK revision 43c3570eb3553bdd19fccd2bd0091534889af023:
-GPL-3.0-only (conservative interpretation of the dataset's specific notice).
-Upstream credits: ipacards, Melissa Boiko (formerly leoboiko/Leonardo Boiko),
-with eSpeak-generated static lexical transcriptions. Full license: GPL-3.0.txt.
-These records do not contain an executable rule interpreter or dictionary program.
-
-Retained PDF base fonts and color profile
-The owned assets/pdf-data/manifest.json pins ten Foxit/PDFium font files,
-four Liberation Sans font files and the CGATS001Compat-v2-micro ICC profile.
-The original PDFium BSD-style notice is in standard_fonts/LICENSE_FOXIT;
-Liberation's SIL Open Font License 1.1 is in standard_fonts/LICENSE_LIBERATION;
-the profile's CC0 1.0 statement is in iccs/LICENSE, all under assets/pdf-data/.
-Fonts and profile bytes are unchanged data; PDF parsing, font handling,
-image decoding and color execution are PageNarrator's own implementation.
-
-Retained Adobe Standard 14 font metrics
-Four unmodified Helvetica AFM data files retain their Adobe copyright notices.
-The accompanying Adobe permission is in
-assets/pdf-data/standard14_metrics/LICENSE_ADOBE_AFM.txt.
-The manifest and standard14_metrics/SOURCE.json pin the original data,
-source revision and permission excerpt. PageNarrator reads glyph advances
-with its own bounded parser; no upstream font runtime is included.
-
-Retained English LSTM OCR learned data
-Source: https://github.com/tesseract-ocr/tessdata/tree/590567f20dc044f6948a8e2c61afc714c360ad0e
-License: Apache License 2.0. Only learned matrices, scales and character recoder
-data are retained for PageNarrator's original independent line recognition.
-The imported learned-data manifest identifies the exact original bytes,
-transformation, weights hash and both notice files. Original notice and full
-license: assets/ocr/english-lstm-COPYING.txt and english-lstm-LICENSE.txt.
-No upstream executor is part of this new learned-data implementation.
-
-Adobe textual PDF character mappings
-Sources: https://github.com/adobe-type-tools/cmap-resources/tree/f5cf3bca7fdfeaceb77aa82847e974f2306c20b4
+Adobe PDF character data (downloaded when needed, not included)
+No Adobe CMap, CID-to-Unicode map or glyph list is included. Glyph names in the
+PDF built-in encodings, accented Latin and Greek names are read by
+PageNarrator's own rules. When a PDF needs a predefined CMap, a CID-to-Unicode
+map or a glyph name those rules do not cover, the engine downloads that file
+from Adobe's repository at a pinned revision, checks its SHA-256, caches it and
+parses it with PageNarrator's original bounded parser:
+https://github.com/adobe-type-tools/cmap-resources/tree/f5cf3bca7fdfeaceb77aa82847e974f2306c20b4
 https://github.com/adobe-type-tools/mapping-resources-pdf/tree/2dd5e53fb74a01718b9dfd448a0d1cce6fff2aa5
-Copyright Adobe. Redistribution is subject to the original BSD-style notices
-included unchanged in Adobe-CMap-Resources-LICENSE.txt and
-Adobe-PDF-Mapping-LICENSE.txt. The source data manifest pins each mapping by
-immutable source revision, Git blob, byte count and SHA-256.
-PageNarrator parses these declarative records using its original bounded parser.
+https://github.com/adobe-type-tools/agl-aglfn/tree/4036a9ca80a62f64f9de4f7321a9a045ad0ecfd6
+These files remain under Adobe's terms.
 
-Adobe glyph-name and ITC Zapf Dingbats character mappings
-Source: https://github.com/adobe-type-tools/agl-aglfn/tree/4036a9ca80a62f64f9de4f7321a9a045ad0ecfd6
-Copyright 2002-2019 Adobe (http://www.adobe.com/).
-The full copyright and BSD-3-Clause conditions from the original data are
-retained in Adobe-Glyph-List-LICENSE.txt. The source package retains the data manifest,
-immutable source URLs/hashes and original importer for 4,281 AGL and 201
-Dingbats name-to-Unicode records. These are font character data; the PDF
-glyph-name parser and executable font handling are PageNarrator's own code.
-
-Unicode 3.2 normalization and IETF stringprep tables for PDF passwords
-Sources: https://www.unicode.org/Public/3.2-Update/UnicodeData-3.2.0.txt
-https://www.unicode.org/Public/3.2-Update/CompositionExclusions-3.2.0.txt
-https://www.rfc-editor.org/rfc/rfc3454.txt
-The original Unicode-3.0 license and IETF copyright/permission statement are
-included unchanged in Unicode-LICENSE.txt and IETF-Stringprep-NOTICE.txt.
-The source package preserves reformatted normative data, pinned upstream source
-URLs/hashes and an original importer.
-PageNarrator implements normalization and revision 6 PDF password preparation
-with original code; the retained tables contain no upstream executable runtime.
-
-Font-scoped PDF symbol character data
-Font Awesome Free 5.15.4, Copyright Fonticons, Inc.
-Source: https://github.com/FortAwesome/Font-Awesome/tree/7d3d774145ac38663f6d1effc6def0334b68ab7e
-Only declarative name, Unicode, style and label metadata is retained under the
-MIT terms for non-font, non-icon files. No icon artwork, font programs or
-upstream executable code is included. See Font-Awesome-LICENSE.txt.
-MarVoSym 3.10: one documented non-Unicode Letter symbol mapping fact is retained
-under SIL Open Font License 1.1. See MarVoSym-OFL.txt and PDF-Symbols-NOTICE.txt.
-The source package retains exact source/output hashes and the original importer
-under engines/vendor/pdf-symbols. Recognized nontext objects preserve selectable source
-geometry and are identified separately from ordinary narration text.
-
-Vite browser module loading helpers
-The build includes Vite's module-preload polyfill and dynamic-import preload helper.
-Source: https://github.com/vitejs/vite/tree/v8.3.5
-Copyright (c) 2019-present, VoidZero Inc. and Vite contributors.
-License: MIT; the full core notice is included in Vite-MIT.txt.
-These build-generated browser helpers are separate from the replaced speech,
-inference, document and OCR engines. Installed development dependencies are not
-included in the extension.
+PDF icon-font recognition
+Icon glyphs in Font Awesome and MarVoSym fonts embedded in a PDF are identified
+by PageNarrator's own rule over the font and glyph names. No Font Awesome or
+MarVoSym metadata, artwork or font program is included.

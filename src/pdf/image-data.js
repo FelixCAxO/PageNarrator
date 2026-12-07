@@ -11,6 +11,10 @@ import { readPdfNativeCmykImage, readPdfNativeIcc4Image } from './native-cmyk-im
 import { readPdfNativeRgbImage } from './native-rgb-image.js';
 const corrupt = message => { throw new PdfEngineError(message, 'pdf_corrupt'); };
 const clamp = n => Math.max(0, Math.min(1, n));
+function optional(reader, id, key) {
+  const value = reader.field(id, key);
+  return value && reader.node(value).kind !== 'null' ? value : null;
+}
 
 function requireGrayJpeg(bytes, width, height) {
   const header = readJpegHeader(bytes);
@@ -57,7 +61,8 @@ export async function readPdfImage(reader, id, { resources, loadAsset, fill = [0
     const colorId = reader.field(target, 'ColorSpace'), filterId = reader.field(target, 'Filter'), filters = filterId ? reader.node(filterId).kind === 'array' ? reader.array(filterId) : [filterId] : [];
     const isJpx = filters.some(filter => reader.name(filter) === 'JPXDecode'), sourceBits = reader.number(reader.field(target, 'BitsPerComponent'), stencil ? 1 : 8);
     const sourceSpace = isJpx ? null : await resolvePdfColorSpace(reader, resources, stencil || mask && !colorId ? 'DeviceGray' : colorId, loadAsset, 0, profileMemo);
-    const imageSamples = isJpx ? null : { bytes: pdfImageSampleBytes(width, height, sourceSpace.components, sourceBits), rows: height };
+    const imageSamples = isJpx ? null : { bytes: pdfImageSampleBytes(width, height, sourceSpace.components, sourceBits), rows: height,
+      allowMonochromePadding: sourceBits === 1 && sourceSpace.name === 'DeviceGray' };
     let decoded = await decodePdfStream(reader, target, { image: true, imageSamples });
     if (mask && decoded.format === 'jpeg') {
       if (mask !== 'soft' || stencil || reader.name(colorId) !== 'DeviceGray' || sourceBits !== 8) throw new PdfEngineError('This PDF JPEG mask format is not implemented yet.');
@@ -98,8 +103,8 @@ export async function readPdfImage(reader, id, { resources, loadAsset, fill = [0
   }
   if (nativeIcc4) return readPdfNativeIcc4Image(reader, id, { resources, sourceBudget, nativeIcc4 }, plane);
   if (nativeCmyk) return (reader.name(reader.field(id, 'ColorSpace')) === 'DeviceRGB' ? readPdfNativeRgbImage : readPdfNativeCmykImage)(reader, id, { resources, sourceBudget }, plane);
-  const base = await plane(id), maskId = reader.field(id, 'Mask'), softId = reader.field(id, 'SMask');
-  if (maskId && softId) corrupt('PDF image declares both Mask and SMask.');
+  // ISO 32000-1 Table 89: the soft mask overrides the image's Mask entry.
+  const base = await plane(id), softId = optional(reader, id, 'SMask'), maskId = softId ? null : optional(reader, id, 'Mask');
   let alpha = null, alphaAt = null, alphaBytes = null, matte = null, colorKey = null;
   if (base.embeddedAlpha && (maskId || softId)) corrupt('JPEG2000 embedded opacity cannot be combined with a PDF Mask or SMask.');
   if (maskId && reader.node(maskId).kind === 'array') {

@@ -1529,7 +1529,7 @@ const RECORDS = [
     "id": "fixture-title-single-column",
     "source": "tests/fixtures/pdfs/acceptance/title-single-column.pdf",
     "pageNumber": 1,
-    "sha256": "2da6fc48b9f385eb16fa6f0aa741ac2178ddf50434acf073c3ed3e71c47e8dcc",
+    "sha256": "f4279b1eed9aacec3eb3cc2ef0791c6ac07bd738d0d9f16b59dc167a9b40de46",
     "categories": [
       "title",
       "ltr"
@@ -1548,7 +1548,7 @@ const RECORDS = [
     "id": "fixture-ltr-two-column",
     "source": "tests/fixtures/pdfs/acceptance/ltr-two-column.pdf",
     "pageNumber": 1,
-    "sha256": "ac58634b1e0710d3c11318549248ae62ef05788797da3c83e27357faed1b0890",
+    "sha256": "0ae79edd84bff37e57a56e3a3425266448989652807424a5754abd678ea86590",
     "categories": [
       "title",
       "columns",
@@ -1568,7 +1568,7 @@ const RECORDS = [
     "id": "fixture-rtl-two-column",
     "source": "tests/fixtures/pdfs/acceptance/rtl-two-column.pdf",
     "pageNumber": 1,
-    "sha256": "cd021f251f9174bb965f9c2656679424c1337ff1faf8c4826c6fcca7d21f94ea",
+    "sha256": "501ea71bd2a2fb6c443680c11b50905ed5358c0b84474cf0d3eed1d1523319f2",
     "categories": [
       "title",
       "columns",
@@ -1588,7 +1588,7 @@ const RECORDS = [
     "id": "fixture-mixed-direction",
     "source": "tests/fixtures/pdfs/acceptance/mixed-direction.pdf",
     "pageNumber": 1,
-    "sha256": "03283e9026906821d02085257d6bc3a45bd29e98fe02ff3c197c63e834f32cbd",
+    "sha256": "8ab602937cd7e5c27c2d5c3bcbe2bad652300f6153708ca6a77a881d879cdf28",
     "categories": [
       "title",
       "columns",
@@ -1609,7 +1609,7 @@ const RECORDS = [
     "id": "fixture-list",
     "source": "tests/fixtures/pdfs/acceptance/list.pdf",
     "pageNumber": 1,
-    "sha256": "9ec8f74950078de79c9ba1f441c9170d7a28353d5d1181860c1722acdad30133",
+    "sha256": "13684e1f2d615b19c7992b1c2d9a376ed1a8b47681853c5467955e3402e2e2a6",
     "categories": [
       "title",
       "ltr",
@@ -1629,7 +1629,7 @@ const RECORDS = [
     "id": "fixture-table",
     "source": "tests/fixtures/pdfs/acceptance/table.pdf",
     "pageNumber": 1,
-    "sha256": "72fba9130f7a8f876585e24f3c76f3ebd59d9adffa038293c8de298d4d400460",
+    "sha256": "073da6f24bca652ff1165ed073adf7b642f65580b0449380d82c82cb6542e617",
     "categories": [
       "title",
       "ltr",
@@ -1650,7 +1650,7 @@ const RECORDS = [
     "id": "fixture-caption-after-columns",
     "source": "tests/fixtures/pdfs/acceptance/caption-after-columns.pdf",
     "pageNumber": 1,
-    "sha256": "4f5163ccbac49830c30128bf45c48a1c16994fda0007e503d2afca39ae1177cb",
+    "sha256": "d9a7d37f8afe4b6b031c0fdb426e95ce3e29fa85edcc69de950a0a1fdce59a10",
     "categories": [
       "title",
       "columns",
@@ -1671,7 +1671,7 @@ const RECORDS = [
     "id": "fixture-running-content",
     "source": "tests/fixtures/pdfs/acceptance/running-content.pdf",
     "pageNumber": 5,
-    "sha256": "38cb89e09600147f8174432b5c1609f5e257cb9bca6cc132fdaa6cd986ce5626",
+    "sha256": "c2712ef366cf570589dee488b7c2f1bd27213ccb9424dbdad97d42abe2bd7462",
     "categories": [
       "title",
       "ltr"
@@ -1690,7 +1690,7 @@ const RECORDS = [
     "id": "fixture-citations-decorations",
     "source": "tests/fixtures/pdfs/acceptance/citations-decorations.pdf",
     "pageNumber": 1,
-    "sha256": "1a2aecfaca72c5e763f50d30aaf6e28c9a2813cde4c43750b29abf8088d06118",
+    "sha256": "d869814e439b66d8c4121f10f8656e9662cd8e4f92c1929e6aa56f1336acdda1",
     "categories": [
       "title",
       "ltr"
@@ -1715,7 +1715,7 @@ const RECORDS = [
     "id": "fixture-split-words",
     "source": "tests/fixtures/pdfs/acceptance/split-words.pdf",
     "pageNumber": 1,
-    "sha256": "08a95f2270b1f1f94ebd8663b63b7c2c38b2d1553fe718d5486a51fdfc4f79a3",
+    "sha256": "696d173aac60d9c79df2a3186fccc9a1f03925a0edbd6d5a4b35fcf1427cb243",
     "categories": [
       "title",
       "ltr"

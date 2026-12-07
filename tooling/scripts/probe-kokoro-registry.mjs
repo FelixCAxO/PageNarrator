@@ -11,6 +11,7 @@ import { chromium } from '@playwright/test';
 import { execFile } from 'node:child_process';
 import { cpus, freemem, totalmem } from 'node:os';
 import { KOKORO_DATA } from '../../src/tts/kokoro/model-data.js';
+import { pronunciationResponse } from './lib/pronunciation-route.mjs';
 import { browserAdapterConfiguration, verifyBrowserAdapter } from './lib/browser-adapter.mjs';
 import { runKokoroWorkerBenchmark } from './lib/kokoro-worker-benchmark.mjs';
 import { runKokoroQualityCandidate } from './lib/kokoro-quality-candidate.mjs';
@@ -47,7 +48,7 @@ const sourceFiles = [...(await Promise.all(['src/engines', 'src/tts/kokoro'].map
   'src/tts/voices/voice-registry.js', 'src/lib/kokoro-multilingual.js', 'src/lib/voice-model.js', 'tooling/scripts/probe-kokoro-registry.mjs',
   'tooling/scripts/lib/kokoro-performance-worker.mjs', 'tooling/scripts/lib/kokoro-worker-benchmark.mjs',
   'engines/native/kokoro-parallel.cpp', 'extension/public/native/kokoro-engine.wasm', 'extension/public/native/kokoro-parallel.wasm', 'extension/public/native/kokoro-parallel.json',
-  'extension/public/assets/phonemizer/english.wasm', 'extension/public/assets/phonemizer/pronunciations.bin'].sort();
+  'extension/public/assets/phonemizer/english.wasm', '.cache/pronunciation/pronunciations.bin'].sort();
 const pins = async () => Object.fromEntries(await Promise.all(sourceFiles.map(async file => [file, createHash('sha256').update(await readFile(resolve(root, file))).digest('hex')])));
 const report = { status: 'incomplete', scope: 'Real app registry and original packaged worker transport, UI heartbeat, streaming source association, active CPU termination/offline recovery and required-style corruption. Correctness only; no performance or quality acceptance.',
   modelRevision: KOKORO_DATA.revision, modelPins: files, implementationPins: await pins(), cases: [], downloads: [], consoleErrors: [], expectedOfflineErrors: [], unexpectedRequests: [] };
@@ -118,6 +119,8 @@ try {
         return offline ? route.abort() : route.fulfill({ status: 307, headers: { Location: `${origin}/data/${file.path}`, 'Access-Control-Allow-Origin': '*' } });
       }
     }
+    const dictionary = await pronunciationResponse(url);
+    if (dictionary) { report.downloads.push({ path: url.split('/').pop(), blocked: offline }); return offline ? route.abort() : route.fulfill(dictionary); }
     report.unexpectedRequests.push(url); return route.abort();
   });
   page = await context.newPage();

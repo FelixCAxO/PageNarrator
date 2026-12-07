@@ -53,7 +53,7 @@ Only verified immutable model bytes enter persistent cache. Pinned runtime corre
 | Type0 metrics / ActualText | 500,000 cumulative W/W2 expansion operations; two million ActualText decode-work units with a shared retained-text limit |
 | Document faces | 1,024 families and 128 MiB actual font bytes, including in-flight reservations; aliases/local faces share reservations and are released |
 
-Exceeding a bound returns an error. Admission estimates are not heap measurements. Revision 6 passwords use original Unicode 3.2 normalization/stringprep with retained normative data and independent controls.
+Exceeding a bound returns an error. Admission estimates are not heap measurements. Revision 6 passwords use original SASLprep mapping with the browser's NFKC normalization; no Unicode or stringprep tables are bundled.
 
 ## Reproduction
 

@@ -6,6 +6,37 @@ import {
 } from '../../src/lib/pdf-page-model.js';
 
 describe('PDF page model', () => {
+  it.each([
+    ['Оглавление', 'Введение', '······', '12'],
+    ['目次', 'はじめに', '・・・・・・', '１２'],
+    ['目录', '序言', '…………', 'ⅳ'],
+    ['Inhaltsverzeichnis', 'Einführung', '------', '12'],
+    ['Contenido', 'Introducción', '＿＿＿＿＿＿', 'iv'],
+    ['विषयसूची', 'परिचय', '․․․․․․', '१२'],
+  ])('speaks only the entry and page number under %s', (title, entry, leader, page) => {
+    const model = createPdfPageModel([
+      item(title, 72, 720, 100),
+      item(`${entry}${leader}${page}`, 72, 700, 430),
+    ]);
+    expect(model.speech).toBe(`${title}. ${entry}, ${page}.`);
+    expect(model.anchorText).toContain(`${entry}${leader}${page}`);
+  });
+
+  it.each([
+    ['المقدمة', '١٢'],
+    ['מבוא', '12'],
+  ])('keeps a right-to-left contents row together for %s', (entry, page) => {
+    const leader = '.'.repeat(90);
+    const model = createPdfPageModel([
+      item(page, 72, 700, 18),
+      item(`${entry}${leader}`, 260, 700, 246),
+      item(page, 72, 680, 18),
+      item(entry, 420, 680, 86),
+      item(leader, 96, 680, 320),
+    ], { direction: 'rtl' });
+    expect(model.speech).toBe(`${entry}, ${page}. ${entry}, ${page}.`);
+  });
+
   it('preserves an observed compound in a list continuation and when rerendered', () => {
     const model = createPdfPageModel([
       item('The carbon-rich layer is visible.', 54, 700, 300),

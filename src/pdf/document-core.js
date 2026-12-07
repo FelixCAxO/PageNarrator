@@ -1,8 +1,9 @@
 // Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later
 import { NativePdfReader, PdfEngineError } from './native-reader.js';
-import { buildPdfDisplayList } from './display-list.js';
+import { buildPdfDisplayList, PdfPageOperationLimit } from './display-list.js';
 import { decodePdfString } from './pdf-string.js';
 import { PDF_DATA_ASSET_PATH, pdfExtensionAssetUrl } from './assets.js';
+import { withAdobeData } from './adobe-data.js';
 
 export async function createPdfDocumentCore(bytes, options = {}) {
   const reader = await NativePdfReader.create(bytes, options);
@@ -14,13 +15,13 @@ export async function createPdfDocumentCore(bytes, options = {}) {
     const info = reader.field(reader.trailer, 'Info'), titleId = info && reader.field(info, 'Title');
     const titleBytes = titleId ? reader.bytes(titleId) : null;
     const title = titleBytes ? decodePdfString(titleBytes) : '';
-    const loadAsset = options.loadAsset || (async relative => {
+    const loadAsset = options.loadAsset || withAdobeData(async relative => {
       const base = options.assetBaseUrl || pdfExtensionAssetUrl(PDF_DATA_ASSET_PATH);
       if (!base) throw new PdfEngineError('PDF font data needs loadAsset or assetBaseUrl outside the extension.', 'pdf_configuration');
       const response = await fetch(new URL(relative, base), { signal: options.signal });
       if (!response.ok) throw new PdfEngineError(`Could not load PDF font data (${response.status}).`, 'pdf_network');
       const data = new Uint8Array(await response.arrayBuffer()); if (data.length > 2 * 1024 * 1024) throw new PdfEngineError('PDF font data limit exceeded.', 'pdf_limit'); return data;
-    });
+    }, options.signal);
     const cached = new Map(); let closed = false;
     const check = () => { reader.check(); if (closed) throw new PdfEngineError('PDF document has been destroyed.', 'pdf_closed'); };
     function findPage(target) {
@@ -61,8 +62,10 @@ export async function createPdfDocumentCore(bytes, options = {}) {
       const info = pageInfo(pageNumber), build = settings => buildPdfDisplayList(reader, info.id, info.resources, loadAsset, info.view, options.fontPrefix, settings);
       const promise = build({ recoverUnsupportedArtwork: options.recoverUnsupportedArtwork === true }).catch(async error => {
         check();
-        if (options.recoverUnsupportedArtwork !== true || error.code !== 'pdf_unsupported' || reader.api.pn_pdf_error()) throw error;
-        const recovered = await build({ textOnly: true }); check();
+        const operationLimit = error instanceof PdfPageOperationLimit;
+        if (options.recoverUnsupportedArtwork !== true || (error.code !== 'pdf_unsupported' && !operationLimit)
+          || reader.api.pn_pdf_error()) throw error;
+        const recovered = await build({ textOnly: true, skipRepeatedVectorForms: operationLimit }); check();
         if (!recovered.items.some(item => item.str.trim()) || recovered.inspection.unmappedGlyphs || recovered.inspection.unknownType3Glyphs) throw error;
         recovered.inspection.textOnly = true;
         recovered.inspection.artworkWarnings = [{ kind: 'page', code: error.code, message: error.message }];

@@ -1,11 +1,22 @@
-import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { KOKORO_PHONEMES } from '../../src/tts/kokoro/phoneme-vocabulary.js';
 import { createKokoroTokenizer } from '../../src/tts/kokoro/tokenizer.js';
+import { PRONUNCIATION_SOURCES } from '../../src/tts/kokoro/pronunciation-data.js';
+import { KOKORO_DATA } from '../../src/tts/kokoro/model-data.js';
+import { kokoroTokenizerJson as model, kokoroTokenizerConfig as config } from '../helpers/kokoro-tokenizer-data.js';
 
-// Model data schema, no imported tokenizer implementation.
-const model = JSON.parse(readFileSync('engines/vendor/pronunciation/kokoro-tokenizer.json'));
-const config = JSON.parse(readFileSync('engines/vendor/pronunciation/kokoro-tokenizer_config.json'));
+// Filled by tests/global-setup.js from the pinned model revision; absent offline on a fresh checkout.
+const cached = `.cache/kokoro/${KOKORO_DATA.modelId}/`;
+
+it.skipIf(!existsSync(`${cached}tokenizer.json`) || !existsSync(`${cached}tokenizer_config.json`))('rebuilds exactly the pinned tokenizer files the browser downloads', () => {
+  for (const [path, data] of [['tokenizer.json', model], ['tokenizer_config.json', config]]) {
+    const bytes = readFileSync(cached + path);
+    expect(createHash('sha256').update(bytes).digest('hex')).toBe(KOKORO_DATA.files.find(file => file.path === path)?.sha256);
+    expect(JSON.parse(bytes.toString('utf8'))).toEqual(data);
+  }
+});
 
 it('maps exact phoneme character IDs with both boundaries and no downloaded regex execution', () => {
   const tokenizer = createKokoroTokenizer(model, config);
@@ -24,7 +35,6 @@ it('preserves the final boundary under explicit truncation and refuses implicit 
   expect(() => createKokoroTokenizer({ ...model, normalizer: { ...model.normalizer, pattern: { Regex: '.*' } } }, config)).toThrow('Unsupported');
 });
 it('checks the pinned vocabulary data rather than assuming contiguous token IDs', () => {
-  const sources = JSON.parse(readFileSync('engines/vendor/pronunciation/sources.json'));
-  expect(sources.sources.map(source => source.id)).toEqual(['cmudict', 'ipa-dict']);
+  expect(PRONUNCIATION_SOURCES.map(source => source.id)).toEqual(['cmudict', 'ipa-dict']);
   expect(KOKORO_PHONEMES.ɡ).toBe(92); expect(Object.values(KOKORO_PHONEMES)).not.toContain(49);
 });

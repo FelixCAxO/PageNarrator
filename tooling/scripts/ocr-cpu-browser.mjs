@@ -4,15 +4,13 @@ import { readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
-import { createHash } from 'node:crypto';
-import { debugOutputModel } from './lib/onnx-debug-outputs.mjs';
 import { browserAdapterConfiguration, verifyBrowserAdapter } from './lib/browser-adapter.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const types = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm', '.onnx': 'application/octet-stream' };
 
 /** Test/build helper only: the actual browser CPU pipeline, with no third-party OCR engine. */
-export async function createCpuOcrBrowser({ candidate = false, beam = false, sourceOverrides = {}, backend = 'cpu', observe = false, expectedVendor = null } = {}) {
+export async function createCpuOcrBrowser({ candidate = false, beam = false, sourceOverrides = {}, assetOverrides = {}, backend = 'cpu', observe = false, expectedVendor = null } = {}) {
   if(!['cpu','webgpu'].includes(backend)||backend==='webgpu'&&candidate!=='verified-retained')throw new Error('Invalid actual OCR audit backend.');
   const adapterConfiguration={...browserAdapterConfiguration(),...(expectedVendor?{expectedVendor}: {})};
   if(observe){
@@ -31,28 +29,8 @@ export async function createCpuOcrBrowser({ candidate = false, beam = false, sou
   sourceOverrides={...sourceOverrides,'/src/ocr-worker-result-capture.js':await readFile(resolve(root,'tooling/scripts/lib/ocr-worker-result-capture.mjs'))};
   const images = new Map(); let nextId = 0, browser;
   const candidateAssets = new Map();
-  if (candidate === 'english-lstm' || candidate === 'verified-retained') {
-    const cache = resolve(root, '.cache/tesseract-english-candidate');
-    for (const path of ['model.json', 'weights.bin']) candidateAssets.set(`/candidate/${path}`, await readFile(resolve(cache, path)));
-    candidateAssets.set('/assets/ocr/english-lstm.json', await readFile(resolve(root, 'extension/public/assets/ocr/english-lstm.json')));
-    candidateAssets.set('/assets/ocr/english-lstm.bin', await readFile(resolve(root, 'extension/public/assets/ocr/english-lstm.bin')));
-  } else if (candidate === 'retained-dense') {
-    const bytes = await readFile(resolve(root, 'extension/public/assets/ocr/small-rec.onnx'));
-    if (createHash('sha256').update(bytes).digest('hex') !== 'c3a4550768b962131ed08dde81e73e2258f2c1d32a0e2ecb0fd80a223c6252f5') throw new Error('Retained OCR model differs.');
-    candidateAssets.set('/candidate/inference.onnx', debugOutputModel(bytes, ['fetch_name_0']));
-    const alphabet = await readFile(resolve(root, 'extension/public/assets/ocr/small-rec-alphabet.json'));
-    if (createHash('sha256').update(alphabet).digest('hex') !== 'b50d01361bea9087ccb896a6381c1a8334e2af14ae0f1036571bd06cdc3832bf') throw new Error('Retained OCR alphabet differs.');
-    candidateAssets.set('/candidate/alphabet.json', alphabet);
-  } else if (candidate) {
-    const kind = candidate === 'latin' ? 'latin' : 'english';
-    const manifest = JSON.parse(await readFile(new URL(`../../tests/fixtures/ocr/${kind}-rec-candidate.json`, import.meta.url), 'utf8'));
-    const cache = resolve(process.env.PN_OCR_CANDIDATE_DIR || resolve(root, `.cache/ocr-${kind}-candidate`), manifest.modelId);
-    for (const file of [...manifest.files, manifest.derivedAlphabet]) {
-      const bytes = await readFile(resolve(cache, file.path));
-      if (bytes.length !== file.bytes || createHash('sha256').update(bytes).digest('hex') !== file.sha256) throw new Error(`Pinned OCR candidate differs: ${file.path}`);
-      candidateAssets.set(`/candidate/${file.path}`, bytes);
-    }
-  }
+  // Probe-only replacement bytes for packaged assets, e.g. a recognizer under evaluation.
+  for (const [path, bytes] of Object.entries(assetOverrides)) candidateAssets.set(path, bytes);
   const server = createServer(async (request, response) => {
     const headers = { 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Embedder-Policy': 'require-corp' };
     try {
@@ -76,7 +54,7 @@ export async function createCpuOcrBrowser({ candidate = false, beam = false, sou
         file = resolve(root, `.${pathname}`);
         if (!file.startsWith(`${resolve(root, 'src')}${sep}`) || !['.js', '.mjs'].includes(extname(file))) file = null;
       }
-      else if (/^\/(?:native\/(?:engine|ocr-engine|ocr-lstm-engine|kernels)\.wasm|assets\/ocr\/(?:tiny-det\.onnx|small-rec\.onnx|small-rec-alphabet\.json|uvdoc\.onnx))$/.test(pathname)) file = resolve(root, `extension/public${pathname}`);
+      else if (/^\/(?:native\/(?:engine|ocr-engine|kernels)\.wasm|assets\/ocr\/(?:line-detector\.onnx|line-recognizer\.onnx|line-recognizer-alphabet\.json|page-unwarp\.onnx|line-checker\.onnx))$/.test(pathname)) file = resolve(root, `extension/public${pathname}`);
       if (!file || !file.startsWith(`${resolve(root)}${sep}`)) { response.writeHead(404, headers); response.end(); return; }
       const bytes = await readFile(file);
       response.writeHead(200, { ...headers, 'Content-Type': types[extname(file)] || 'application/octet-stream' }); response.end(bytes);
@@ -98,36 +76,7 @@ export async function createCpuOcrBrowser({ candidate = false, beam = false, sou
         globalThis.pnCpuOcr = createOcrWorkerRuntime(`${location.origin}/`);
         return;
       }
-      if (candidate === 'english-lstm') {
-        const moduleUrl = new URL('/src/engines/ocr-tesseract-candidate.js', location.href);
-        const { createTesseractOcrCandidate } = await import(moduleUrl.href);
-        const get = async path => {
-          const response = await fetch(path); if (!response.ok) throw new Error('Pinned English LSTM candidate is unavailable.'); return response.arrayBuffer();
-        };
-        const [detectorBytes, learnedBytes, wasmBytes, metadata] = await Promise.all([
-          get('/assets/ocr/tiny-det.onnx'), get('/candidate/weights.bin'), get('/native/ocr-lstm-engine.wasm'), get('/candidate/model.json'),
-        ]);
-        const kernelsUrl = new URL('/src/lib/native-kernels.js', location.href);
-        await (await import(kernelsUrl.href)).initializeNativeKernels(`${location.origin}/native/kernels.wasm`);
-        globalThis.pnCpuOcr = await createTesseractOcrCandidate({ detectorBytes, learnedBytes: new Uint8Array(learnedBytes), wasmBytes,
-          manifest: JSON.parse(new TextDecoder().decode(metadata)), beam });
-        return;
-      }
-      if (candidate) {
-        const moduleUrl = new URL('/src/engines/ocr-english-candidate.js', location.href);
-        const { createEnglishOcrCandidate } = await import(moduleUrl.href);
-        const get = async path => {
-          const response = await fetch(path); if (!response.ok) throw new Error('Pinned OCR candidate is unavailable.'); return response.arrayBuffer();
-        };
-        const [detectorBytes, recognizerBytes, wasmBytes, dictionary] = await Promise.all([
-          get('/assets/ocr/tiny-det.onnx'), get('/candidate/inference.onnx'), get('/native/ocr-engine.wasm'), get('/candidate/alphabet.json'),
-        ]);
-        const kernelsUrl = new URL('/src/lib/native-kernels.js', location.href);
-        await (await import(kernelsUrl.href)).initializeNativeKernels(`${location.origin}/native/kernels.wasm`);
-        globalThis.pnCpuOcr = await createEnglishOcrCandidate({ detectorBytes, recognizerBytes, wasmBytes,
-          alphabet: JSON.parse(new TextDecoder().decode(dictionary)), bgr: candidate !== 'retained-dense', beam });
-        return;
-      }
+      if (candidate) throw new Error('Unknown OCR pipeline selection.');
       const moduleUrl = new URL('/src/engines/wasm-ocr-runtime.js', location.href);
       const { createWasmOcrRuntime } = await import(moduleUrl.href);
       globalThis.pnCpuOcr = await createWasmOcrRuntime(`${location.origin}/`);
@@ -221,46 +170,6 @@ export async function createCpuOcrBrowser({ candidate = false, beam = false, sou
           }, {imagePath,backend,observe,adapter});
           if(result.resources)result.resources.errors=errors.slice(errorsBefore);
           return result;
-        } finally { images.delete(imagePath); }
-      },
-      async inspectEnglishConfidence(bytes, render = null) {
-        if (closed || candidate !== 'english-lstm') throw new Error('English confidence inspection requires the explicit English candidate.');
-        const imagePath = `/image/${++nextId}.png`; images.set(imagePath, bytes);
-        try {
-          return await page.evaluate(async ({ imagePath, render }) => {
-            const { TesseractLineModel } = await import(new URL('/src/engines/tesseract-line-model.js', location.href).href);
-            const original = TesseractLineModel.prototype.runPixels, captures = [];
-            TesseractLineModel.prototype.runPixels = async function(...args) {
-              const result = await original.apply(this, args), words = []; let previous = 110, runs = [], run;
-              const finish = () => { if (runs.length) words.push({ text: runs.map(value => value.text).join(''),
-                firstConfidence: 100 * runs.reduce((sum, value) => sum + value.first, 0) / runs.length,
-                peakConfidence: 100 * runs.reduce((sum, value) => sum + value.peak, 0) / runs.length, runs }); runs = []; run = null; };
-              for (let step = 0; step < result.dims[0]; step++) {
-                let label = 0;
-                for (let c = 1; c < 111; c++) if (result.data[step * 111 + c] > result.data[step * 111 + label]) label = c;
-                const confidence = result.data[step * 111 + label];
-                if (label !== previous && label !== 110) {
-                  if (label === 0) finish();
-                  else { run = { text: this.manifest.alphabet[label], first: confidence, peak: confidence, frames: 1 }; runs.push(run); }
-                } else if (label !== 0 && label !== 110 && run) { run.peak = Math.max(run.peak, confidence); run.frames++; }
-                if (label === 110) run = null;
-                previous = label;
-              }
-              finish(); captures.push({ width: args[1], words }); return result;
-            };
-            const bitmap = await createImageBitmap(await (await fetch(imagePath)).blob());
-            const canvas = new OffscreenCanvas(render?.width || bitmap.width, render?.height || bitmap.height);
-            try {
-              const context = canvas.getContext('2d');
-              if (render) { context.setTransform(...render.transform); context.drawImage(bitmap, 0, 0, bitmap.width * render.scale / 3, bitmap.height * render.scale / 3); }
-              else context.drawImage(bitmap, 0, 0);
-              const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
-              const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', pixels))].map(value => value.toString(16).padStart(2, '0')).join('');
-              const started = performance.now(), output = await globalThis.pnCpuOcr.recognize(canvas, { mode: render ? 'crop' : 'page' });
-              const lines = output.data.blocks.flatMap(block => block.paragraphs).flatMap(part => part.lines);
-              return { captures, lines, render, rgbaSha256: hash, elapsedMs: performance.now() - started };
-            } finally { TesseractLineModel.prototype.runPixels = original; bitmap.close(); canvas.width = canvas.height = 0; }
-          }, { imagePath, render });
         } finally { images.delete(imagePath); }
       },
       async inspectIndependentRejection(bytes, syntheticPrimaryText) {

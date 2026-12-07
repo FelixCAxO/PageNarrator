@@ -2,7 +2,7 @@
 import { PdfEngineError } from './native-reader.js';
 import { parseCffFont, readCffWidths } from './cff-font.js';
 import { retainCffOutlines } from './cff-outline.js';
-import { buildCffOpenType, privateGlyphCode } from './font-container.js';
+import { buildCffOpenType, privateGlyphCode, readOpenTypeCff } from './font-container.js';
 import { glyphNameText, isDingbatsFont } from './type1-font.js';
 import { readToUnicode, unicodeText, pdfFontResourceBytes } from './fonts.js';
 import { readFontCmap, readCidUnicodeMap, cidUnicodeText } from './cmap-loader.js';
@@ -32,24 +32,28 @@ export function readCidWidths(reader, descriptor, budget = { used: 0 }) {
   return widths;
 }
 
-export async function loadCffPdfFont(reader, id, bytes, { descendant = null, descriptor = null, loadAsset = null, predefinedEncoding = null, retainOutlines = false } = {}) {
+export async function loadCffPdfFont(reader, id, bytes, { descendant = null, descriptor = null, loadAsset = null, predefinedEncoding = null, retainOutlines = false, openType = false } = {}) {
   const glyphOptions = { dingbats: isDingbatsFont(reader.name(reader.field(id, 'BaseFont'))) };
-  const font = parseCffFont(bytes), advances = readCffWidths(reader, font), encoding = reader.field(id, 'Encoding');
+  // Some producers wrap CIDFontType0C in OpenType despite the stream subtype.
+  const wrapped = descendant ? readOpenTypeCff(bytes) : null;
+  if (openType && !wrapped) throw new PdfEngineError('Invalid OpenType font signature for CIDFontType0.', 'pdf_corrupt');
+  const font = parseCffFont(wrapped ?? bytes), advances = readCffWidths(reader, font), encoding = reader.field(id, 'Encoding');
   const negativeAdvances = advances.filter(width => width < 0).length;
   if (negativeAdvances) (reader.codecWarnings ||= []).push({ filter: 'CFF', clampedBrowserAdvanceWidths: negativeAdvances });
   if (font.nameRepairs.length) (reader.codecWarnings ||= []).push({ filter: 'CFF', sanitizedFontNameBytes: font.nameRepairs.length });
   const unicodeId = reader.field(id, 'ToUnicode'), unicode = unicodeId ? await readToUnicode(reader, unicodeId) : null;
-  const names = new Map(), mapping = new Map(font.encoding), textByCode = new Map(), sourceTextByCode = new Map(), symbolsByCode = new Map(), aliases = new Map();
+  const names = new Map(), mapping = descendant ? new Map() : new Map(font.encoding), textByCode = new Map(), sourceTextByCode = new Map(), symbolsByCode = new Map(), aliases = new Map();
   let widths, defaultWidth, cidEncoding, cidUnicode, verticalMetrics;
   const metricBudget = { used: 0 };
   if (descendant) {
-    if (!font.cid) throw new PdfEngineError('CID CFF requires a CID-keyed font program.');
     cidEncoding = await readFontCmap(reader, encoding, loadAsset);
     cidUnicode = await readCidUnicodeMap(reader, descendant, cidEncoding, loadAsset);
     widths = readCidWidths(reader, descendant, metricBudget); defaultWidth = reader.number(reader.field(descendant, 'DW'), 1000);
     if (!Number.isFinite(defaultWidth)) throw new PdfEngineError('Invalid default CID CFF width.', 'pdf_corrupt');
     if (cidEncoding.vertical) verticalMetrics = readCidVerticalMetrics(reader, descendant, cid => widths.get(cid) ?? defaultWidth, metricBudget);
-    for (const [cid, gid] of font.byCid) mapping.set(cid, gid);
+    // ISO 32000-1 9.7.4.2 maps a name-keyed CFF descendant's CIDs directly to GIDs.
+    if (font.cid) for (const [cid, gid] of font.byCid) mapping.set(cid, gid);
+    else for (let gid = 0; gid < font.glyphs.length; gid++) mapping.set(gid, gid);
     for (const [cid, gid] of mapping) { const target = cidUnicodeText(cidUnicode, cid); if (target && [...target].length === 1) aliases.set(target.codePointAt(0), gid); }
     for (const [source, target] of unicode ?? []) {
       const gid = mapping.get(cmapCid(cidEncoding, source)); if (gid !== undefined && [...target].length === 1) aliases.set(target.codePointAt(0), gid);

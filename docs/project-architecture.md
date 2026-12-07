@@ -13,16 +13,48 @@ The product problem is keeping speech, the original page, and reading position t
 
 See [verification status](release-readiness.md) for current hardware, listening, and PDF coverage.
 
-## Main flow
+## Playback lifecycle
 
-See the [reading model](reading-model.md) for extraction, scrolling, and resume behavior.
+The toolbar popup sends controls to the extension service worker. The worker starts or reuses the offscreen reader, which owns the reading queue, synthesis, audio, and cancellation. Playback continues when the popup closes.
 
-1. The toolbar popup sends an action through `src/lib/reader-engine-host.js`.
-2. The service worker starts the offscreen reader. Speech keeps running when the popup closes.
-3. An on-demand content script extracts text and draws reversible highlights. PDFs use the extension's viewer, parser, renderer, and English OCR.
-4. The reader owns synthesis, audio, preloading, cancellation, and reading position.
+```mermaid
+sequenceDiagram
+    accTitle: Playback outlives the toolbar popup
+    accDescr: The popup sends a command through the service worker to the offscreen reader. The reader continues playing after the popup closes and reports compact playback state through the service worker.
+    participant Popup as Toolbar popup
+    participant Worker as Extension service worker
+    participant Reader as Offscreen reader
+    Popup->>Worker: Start reading
+    Worker->>Reader: Start or reuse reader<br/>Forward command
+    Reader-->>Popup: Update open popup
+    Note over Popup,Reader: Playback continues when the popup closes
+    Reader-->>Worker: Playback state updates
+    Note over Worker: Save compact state in session storage
+    Popup->>Worker: Reopen and request current state
+    Worker-->>Popup: Return compact snapshot
+```
 
-PDF scripts never execute. Highlights leave the host page's layout intact.
+The service worker also relays tab and storage requests from the offscreen reader. The [popup](../src/popup.js), [service worker](../src/background.js), and [reader host](../src/lib/reader-engine-host.js) implement these boundaries.
+
+## From source text to audio
+
+The on-demand content script extracts webpage text or a selection. The extension's PDF viewer supplies selections and bounded batches of page text. Its local parser and renderer handle PDFs, with English OCR available when text extraction needs it.
+
+```mermaid
+flowchart TB
+    accTitle: On-device narration pipeline
+    accDescr: The webpage content script and the PDF viewer provide anchored text to the offscreen reader. Local speech workers use verified model files and return audio to the reader for playback.
+    Web["Webpage content script"] -->|"Text and DOM anchors"| Queue
+    PDF["PDF viewer<br/>Parser and optional OCR"] -->|"Text and page anchors"| Queue
+    subgraph Device["On-device playback"]
+        Queue["Offscreen reader<br/>Queue and preloading"] -->|"Text sections"| Voice["OmniVoice or Kokoro<br/>Local speech worker"]
+        Voice -->|"Audio samples"| Audio["Offscreen audio output"]
+        Cache["Verified local model cache"] -->|"Model files"| Voice
+    end
+    Registry["Hugging Face"] -.->|"Pinned model files on demand"| Cache
+```
+
+The reader sends highlight updates back to the content script or PDF viewer using source anchors. PDF scripts never execute, and webpage highlights leave the host page's layout intact. See the [reading model](reading-model.md) for extraction, scrolling, and resume behavior.
 
 ## Engines and storage
 

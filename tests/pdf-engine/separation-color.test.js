@@ -30,7 +30,7 @@ describe('named Separation colours through the declared alternate space', () => 
   it('interpolates four-channel sampled tints and uses the existing CMYK profile', async () => {
     const samples = Uint8Array.of(0, 0, 0, 0, 0, 64, 128, 255);
     const space = await resolve('[/Separation /Ink /DeviceCMYK 7 0 R]', [stream(samples, '/FunctionType 0 /Domain [0 1] /Range [0 1 0 1 0 1 0 1] /Size [2] /BitsPerSample 8')]);
-    const profile = parseIccProfile(await options.loadAsset('iccs/CGATS001Compat-v2-micro.icc'));
+    const profile = parseIccProfile(await options.loadAsset('iccs/PageNarratorCMYK.icc'));
     for (const tint of [0, .25, .5, .75, 1]) {
       const expected = [0, tint * 64 / 255, tint * 128 / 255, tint];
       space.convert([tint]).forEach((value, i) => expect(value).toBeCloseTo(profile.convert(expected)[i], 12));

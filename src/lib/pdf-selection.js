@@ -1,4 +1,5 @@
 import { PDF_TEXT_LAYER_ORDER_ATTRIBUTE } from './pdf-extraction.js';
+import { formatPdfContentsSelection } from './pdf-contents.js';
 import { tokenizeSpokenWords } from './speech-tokenization.js';
 
 export const PDF_SELECTION_REQUIRED_MESSAGE = 'Select text in the PageNarrator PDF viewer first.';
@@ -100,7 +101,7 @@ function createSelectionChunkForPage(pageEl, ranges, documentRef) {
   const anchorId = pageEl.dataset?.pagenarratorId || `pdf-page-${pageNumber}`;
   return {
     type: 'pdf-selection',
-    speech: text,
+    speech: formatPdfContentsSelection(text),
     text,
     anchorText: text,
     anchorId,
@@ -217,7 +218,7 @@ function normalizeSelectionChunks(pdfSelection) {
   const anchorId = pdfSelection?.anchorId || (pageNumber ? `pdf-page-${pageNumber}` : null);
   return [{
     type: 'pdf-selection',
-    speech: text,
+    speech: formatPdfContentsSelection(text),
     text,
     anchorText: text,
     ...(anchorId ? { anchorId } : {}),

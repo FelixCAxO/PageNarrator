@@ -6,7 +6,7 @@
   "records": [
     {
       "path": "tests/fixtures/pdfs/acceptance/caption-after-columns.pdf",
-      "sha256": "4f5163ccbac49830c30128bf45c48a1c16994fda0007e503d2afca39ae1177cb",
+      "sha256": "d9a7d37f8afe4b6b031c0fdb426e95ce3e29fa85edcc69de950a0a1fdce59a10",
       "producer": "ReportLab PDF Library - (opensource)",
       "embeddedFonts": [
         {
@@ -14,17 +14,13 @@
           "fontName": "AAAAAA+Arial-BoldMT",
           "format": "ttf",
           "kind": "TrueType",
-          "bytes": 48644,
-          "sha256": "e69d66fd1afde3212b7f88a6a0c9a84c4ad7fd64bf69a8c14dea826902784272",
-          "fsType": 8,
+          "bytes": 47520,
+          "sha256": "8fe0c4da7b04fac9e6f496038cb6b520a89bba24ce7a7727b0dacc9cf86b1156",
+          "fsType": 0,
           "retainedNames": {
-            "0": "© 2026 The Monotype Corporation. All Rights Reserved. \r\n\r\nHebrew OpenType Layout logic copyright © 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.",
-            "1": "Arial",
-            "6": "Arial-BoldMT",
-            "13": {
-              "present": true,
-              "byteSha256": "69863b1c1f0f1b3aac205df58a42c9f857c46522c8e1f116e7d47173d518422e"
-            }
+            "0": "Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later",
+            "1": "PageNarrator Sans",
+            "6": "PageNarratorSans-Bold"
           }
         },
         {
@@ -32,24 +28,20 @@
           "fontName": "AAAAAA+ArialMT",
           "format": "ttf",
           "kind": "TrueType",
-          "bytes": 65796,
-          "sha256": "9dfa37c3b47f9cdb7d94b566e6c43a8a3f01603e1dc77e36e8171c91b00e1e68",
-          "fsType": 8,
+          "bytes": 48300,
+          "sha256": "1d5848540d154bcfc68c3b322ab7fc83b83c6e1c094c6317c84b1cc84c49d823",
+          "fsType": 0,
           "retainedNames": {
-            "0": "© 2026 The Monotype Corporation. All Rights Reserved. \r\n\r\nHebrew OpenType Layout logic copyright © 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.",
-            "1": "Arial",
-            "6": "ArialMT",
-            "13": {
-              "present": true,
-              "byteSha256": "69863b1c1f0f1b3aac205df58a42c9f857c46522c8e1f116e7d47173d518422e"
-            }
+            "0": "Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later",
+            "1": "PageNarrator Sans",
+            "6": "PageNarratorSans-Regular"
           }
         }
       ]
     },
     {
       "path": "tests/fixtures/pdfs/acceptance/citations-decorations.pdf",
-      "sha256": "1a2aecfaca72c5e763f50d30aaf6e28c9a2813cde4c43750b29abf8088d06118",
+      "sha256": "d869814e439b66d8c4121f10f8656e9662cd8e4f92c1929e6aa56f1336acdda1",
       "producer": "ReportLab PDF Library - (opensource)",
       "embeddedFonts": [
         {
@@ -57,17 +49,13 @@
           "fontName": "AAAAAA+Arial-BoldMT",
           "format": "ttf",
           "kind": "TrueType",
-          "bytes": 48644,
-          "sha256": "e69d66fd1afde3212b7f88a6a0c9a84c4ad7fd64bf69a8c14dea826902784272",
-          "fsType": 8,
+          "bytes": 47520,
+          "sha256": "8fe0c4da7b04fac9e6f496038cb6b520a89bba24ce7a7727b0dacc9cf86b1156",
+          "fsType": 0,
           "retainedNames": {
-            "0": "© 2026 The Monotype Corporation. All Rights Reserved. \r\n\r\nHebrew OpenType Layout logic copyright © 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.",
-            "1": "Arial",
-            "6": "Arial-BoldMT",
-            "13": {
-              "present": true,
-              "byteSha256": "69863b1c1f0f1b3aac205df58a42c9f857c46522c8e1f116e7d47173d518422e"
-            }
+            "0": "Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later",
+            "1": "PageNarrator Sans",
+            "6": "PageNarratorSans-Bold"
           }
         },
         {
@@ -75,17 +63,13 @@
           "fontName": "AAAAAA+ArialMT",
           "format": "ttf",
           "kind": "TrueType",
-          "bytes": 65796,
-          "sha256": "9dfa37c3b47f9cdb7d94b566e6c43a8a3f01603e1dc77e36e8171c91b00e1e68",
-          "fsType": 8,
+          "bytes": 48300,
+          "sha256": "1d5848540d154bcfc68c3b322ab7fc83b83c6e1c094c6317c84b1cc84c49d823",
+          "fsType": 0,
           "retainedNames": {
-            "0": "© 2026 The Monotype Corporation. All Rights Reserved. \r\n\r\nHebrew OpenType Layout logic copyright © 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.",
-            "1": "Arial",
-            "6": "ArialMT",
-            "13": {
-              "present": true,
-              "byteSha256": "69863b1c1f0f1b3aac205df58a42c9f857c46522c8e1f116e7d47173d518422e"
-            }
+            "0": "Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later",
+            "1": "PageNarrator Sans",
+            "6": "PageNarratorSans-Regular"
           }
         },
         {
@@ -93,25 +77,20 @@
           "fontName": "AAAAAA+SegoeUISymbol",
           "format": "ttf",
           "kind": "TrueType",
-          "bytes": 28364,
-          "sha256": "61fde334787ec5d2741482e153ee0f889ab69df614fd9c664bbb356565c34b38",
-          "fsType": 8,
+          "bytes": 48540,
+          "sha256": "a11ec0aa74f60d35787316280e32ec72a5168a044db0f5933a25983874388192",
+          "fsType": 0,
           "retainedNames": {
-            "0": "© 2022 Microsoft Corporation. All Rights Reserved.",
-            "1": "Segoe UI Symbol",
-            "6": "SegoeUISymbol",
-            "13": {
-              "present": true,
-              "byteSha256": "86ffc62398854f912277e9bd3af35150e8bd0d85c0c72d8fac2dc748424fa57d"
-            },
-            "14": "https://docs.microsoft.com/typography/"
+            "0": "Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later",
+            "1": "PageNarrator Sans",
+            "6": "PageNarratorSans-Regular"
           }
         }
       ]
     },
     {
       "path": "tests/fixtures/pdfs/acceptance/list.pdf",
-      "sha256": "9ec8f74950078de79c9ba1f441c9170d7a28353d5d1181860c1722acdad30133",
+      "sha256": "13684e1f2d615b19c7992b1c2d9a376ed1a8b47681853c5467955e3402e2e2a6",
       "producer": "ReportLab PDF Library - (opensource)",
       "embeddedFonts": [
         {
@@ -119,17 +98,13 @@
           "fontName": "AAAAAA+Arial-BoldMT",
           "format": "ttf",
           "kind": "TrueType",
-          "bytes": 48644,
-          "sha256": "e69d66fd1afde3212b7f88a6a0c9a84c4ad7fd64bf69a8c14dea826902784272",
-          "fsType": 8,
+          "bytes": 47520,
+          "sha256": "8fe0c4da7b04fac9e6f496038cb6b520a89bba24ce7a7727b0dacc9cf86b1156",
+          "fsType": 0,
           "retainedNames": {
-            "0": "© 2026 The Monotype Corporation. All Rights Reserved. \r\n\r\nHebrew OpenType Layout logic copyright © 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.",
-            "1": "Arial",
-            "6": "Arial-BoldMT",
-            "13": {
-              "present": true,
-              "byteSha256": "69863b1c1f0f1b3aac205df58a42c9f857c46522c8e1f116e7d47173d518422e"
-            }
+            "0": "Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later",
+            "1": "PageNarrator Sans",
+            "6": "PageNarratorSans-Bold"
           }
         },
         {
@@ -137,24 +112,20 @@
           "fontName": "AAAAAA+ArialMT",
           "format": "ttf",
           "kind": "TrueType",
-          "bytes": 65892,
-          "sha256": "e8f383be284c716ffb1d5c0845395f853fa2e0a07751cb8b06d43a4c197ca7f1",
-          "fsType": 8,
+          "bytes": 48416,
+          "sha256": "c509afad5dcddaaeb721ad911f1adbf104ec2dc94ee61f7cfbe87f5c75393b96",
+          "fsType": 0,
           "retainedNames": {
-            "0": "© 2026 The Monotype Corporation. All Rights Reserved. \r\n\r\nHebrew OpenType Layout logic copyright © 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.",
-            "1": "Arial",
-            "6": "ArialMT",
-            "13": {
-              "present": true,
-              "byteSha256": "69863b1c1f0f1b3aac205df58a42c9f857c46522c8e1f116e7d47173d518422e"
-            }
+            "0": "Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later",
+            "1": "PageNarrator Sans",
+            "6": "PageNarratorSans-Regular"
           }
         }
       ]
     },
     {
       "path": "tests/fixtures/pdfs/acceptance/ltr-two-column.pdf",
-      "sha256": "ac58634b1e0710d3c11318549248ae62ef05788797da3c83e27357faed1b0890",
+      "sha256": "0ae79edd84bff37e57a56e3a3425266448989652807424a5754abd678ea86590",
       "producer": "ReportLab PDF Library - (opensource)",
       "embeddedFonts": [
         {
@@ -162,17 +133,13 @@
           "fontName": "AAAAAA+Arial-BoldMT",
           "format": "ttf",
           "kind": "TrueType",
-          "bytes": 48644,
-          "sha256": "e69d66fd1afde3212b7f88a6a0c9a84c4ad7fd64bf69a8c14dea826902784272",
-          "fsType": 8,
+          "bytes": 47520,
+          "sha256": "8fe0c4da7b04fac9e6f496038cb6b520a89bba24ce7a7727b0dacc9cf86b1156",
+          "fsType": 0,
           "retainedNames": {
-            "0": "© 2026 The Monotype Corporation. All Rights Reserved. \r\n\r\nHebrew OpenType Layout logic copyright © 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.",
-            "1": "Arial",
-            "6": "Arial-BoldMT",
-            "13": {
-              "present": true,
-              "byteSha256": "69863b1c1f0f1b3aac205df58a42c9f857c46522c8e1f116e7d47173d518422e"
-            }
+            "0": "Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later",
+            "1": "PageNarrator Sans",
+            "6": "PageNarratorSans-Bold"
           }
         },
         {
@@ -180,24 +147,20 @@
           "fontName": "AAAAAA+ArialMT",
           "format": "ttf",
           "kind": "TrueType",
-          "bytes": 65796,
-          "sha256": "9dfa37c3b47f9cdb7d94b566e6c43a8a3f01603e1dc77e36e8171c91b00e1e68",
-          "fsType": 8,
+          "bytes": 48300,
+          "sha256": "1d5848540d154bcfc68c3b322ab7fc83b83c6e1c094c6317c84b1cc84c49d823",
+          "fsType": 0,
           "retainedNames": {
-            "0": "© 2026 The Monotype Corporation. All Rights Reserved. \r\n\r\nHebrew OpenType Layout logic copyright © 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.",
-            "1": "Arial",
-            "6": "ArialMT",
-            "13": {
-              "present": true,
-              "byteSha256": "69863b1c1f0f1b3aac205df58a42c9f857c46522c8e1f116e7d47173d518422e"
-            }
+            "0": "Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later",
+            "1": "PageNarrator Sans",
+            "6": "PageNarratorSans-Regular"
           }
         }
       ]
     },
     {
       "path": "tests/fixtures/pdfs/acceptance/mixed-direction.pdf",
-      "sha256": "03283e9026906821d02085257d6bc3a45bd29e98fe02ff3c197c63e834f32cbd",
+      "sha256": "8ab602937cd7e5c27c2d5c3bcbe2bad652300f6153708ca6a77a881d879cdf28",
       "producer": "ReportLab PDF Library - (opensource)",
       "embeddedFonts": [
         {
@@ -205,17 +168,13 @@
           "fontName": "AAAAAA+Arial-BoldMT",
           "format": "ttf",
           "kind": "TrueType",
-          "bytes": 52120,
-          "sha256": "d6f84fb5308e86f3197d49c0b46f05f82c78abc401c16dd64d1ddf833e0f9afa",
-          "fsType": 8,
+          "bytes": 47992,
+          "sha256": "cad7e58d63e4e5e98934626c019112891512956a77d40e6ceb2a314250f893cf",
+          "fsType": 0,
           "retainedNames": {
-            "0": "© 2026 The Monotype Corporation. All Rights Reserved. \r\n\r\nHebrew OpenType Layout logic copyright © 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.",
-            "1": "Arial",
-            "6": "Arial-BoldMT",
-            "13": {
-              "present": true,
-              "byteSha256": "69863b1c1f0f1b3aac205df58a42c9f857c46522c8e1f116e7d47173d518422e"
-            }
+            "0": "Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later",
+            "1": "PageNarrator Sans",
+            "6": "PageNarratorSans-Bold"
           }
         },
         {
@@ -223,24 +182,20 @@
           "fontName": "AAAAAA+ArialMT",
           "format": "ttf",
           "kind": "TrueType",
-          "bytes": 70928,
-          "sha256": "ee30d74581b14e3c5bc8e5d3a8eb7dac1241d7edf87e98b10bc480655179d618",
-          "fsType": 8,
+          "bytes": 49336,
+          "sha256": "a0efc613f7a5280ac0fd5b8e2d797d2f86a247f9032146c2db35e6f43a3cece9",
+          "fsType": 0,
           "retainedNames": {
-            "0": "© 2026 The Monotype Corporation. All Rights Reserved. \r\n\r\nHebrew OpenType Layout logic copyright © 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.",
-            "1": "Arial",
-            "6": "ArialMT",
-            "13": {
-              "present": true,
-              "byteSha256": "69863b1c1f0f1b3aac205df58a42c9f857c46522c8e1f116e7d47173d518422e"
-            }
+            "0": "Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later",
+            "1": "PageNarrator Sans",
+            "6": "PageNarratorSans-Regular"
           }
         }
       ]
     },
     {
       "path": "tests/fixtures/pdfs/acceptance/rtl-two-column.pdf",
-      "sha256": "cd021f251f9174bb965f9c2656679424c1337ff1faf8c4826c6fcca7d21f94ea",
+      "sha256": "501ea71bd2a2fb6c443680c11b50905ed5358c0b84474cf0d3eed1d1523319f2",
       "producer": "ReportLab PDF Library - (opensource)",
       "embeddedFonts": [
         {
@@ -248,17 +203,13 @@
           "fontName": "AAAAAA+Arial-BoldMT",
           "format": "ttf",
           "kind": "TrueType",
-          "bytes": 52432,
-          "sha256": "a84bd453723280a22aebf7a016835c08a8c9248963e8f7cd8d0107b82438d285",
-          "fsType": 8,
+          "bytes": 48064,
+          "sha256": "7b82922fb64adcb54a96b33b8693c88c0eb54a84583644a8bbdf11f37f4f94da",
+          "fsType": 0,
           "retainedNames": {
-            "0": "© 2026 The Monotype Corporation. All Rights Reserved. \r\n\r\nHebrew OpenType Layout logic copyright © 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.",
-            "1": "Arial",
-            "6": "Arial-BoldMT",
-            "13": {
-              "present": true,
-              "byteSha256": "69863b1c1f0f1b3aac205df58a42c9f857c46522c8e1f116e7d47173d518422e"
-            }
+            "0": "Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later",
+            "1": "PageNarrator Sans",
+            "6": "PageNarratorSans-Bold"
           }
         },
         {
@@ -266,24 +217,20 @@
           "fontName": "AAAAAA+ArialMT",
           "format": "ttf",
           "kind": "TrueType",
-          "bytes": 72048,
-          "sha256": "d40484c58268415df30aadf3c7a5d4e1c59923d75ae16363c01617678a7b8fac",
-          "fsType": 8,
+          "bytes": 49536,
+          "sha256": "b6116270462d804d968183d14af21d14949b5918d804f872dc8047ffef91769e",
+          "fsType": 0,
           "retainedNames": {
-            "0": "© 2026 The Monotype Corporation. All Rights Reserved. \r\n\r\nHebrew OpenType Layout logic copyright © 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.",
-            "1": "Arial",
-            "6": "ArialMT",
-            "13": {
-              "present": true,
-              "byteSha256": "69863b1c1f0f1b3aac205df58a42c9f857c46522c8e1f116e7d47173d518422e"
-            }
+            "0": "Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later",
+            "1": "PageNarrator Sans",
+            "6": "PageNarratorSans-Regular"
           }
         }
       ]
     },
     {
       "path": "tests/fixtures/pdfs/acceptance/running-content.pdf",
-      "sha256": "38cb89e09600147f8174432b5c1609f5e257cb9bca6cc132fdaa6cd986ce5626",
+      "sha256": "c2712ef366cf570589dee488b7c2f1bd27213ccb9424dbdad97d42abe2bd7462",
       "producer": "ReportLab PDF Library - (opensource)",
       "embeddedFonts": [
         {
@@ -291,17 +238,13 @@
           "fontName": "AAAAAA+ArialMT",
           "format": "ttf",
           "kind": "TrueType",
-          "bytes": 65796,
-          "sha256": "9dfa37c3b47f9cdb7d94b566e6c43a8a3f01603e1dc77e36e8171c91b00e1e68",
-          "fsType": 8,
+          "bytes": 48300,
+          "sha256": "1d5848540d154bcfc68c3b322ab7fc83b83c6e1c094c6317c84b1cc84c49d823",
+          "fsType": 0,
           "retainedNames": {
-            "0": "© 2026 The Monotype Corporation. All Rights Reserved. \r\n\r\nHebrew OpenType Layout logic copyright © 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.",
-            "1": "Arial",
-            "6": "ArialMT",
-            "13": {
-              "present": true,
-              "byteSha256": "69863b1c1f0f1b3aac205df58a42c9f857c46522c8e1f116e7d47173d518422e"
-            }
+            "0": "Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later",
+            "1": "PageNarrator Sans",
+            "6": "PageNarratorSans-Regular"
           }
         },
         {
@@ -309,24 +252,20 @@
           "fontName": "AAAAAA+Arial-BoldMT",
           "format": "ttf",
           "kind": "TrueType",
-          "bytes": 48644,
-          "sha256": "e69d66fd1afde3212b7f88a6a0c9a84c4ad7fd64bf69a8c14dea826902784272",
-          "fsType": 8,
+          "bytes": 47520,
+          "sha256": "8fe0c4da7b04fac9e6f496038cb6b520a89bba24ce7a7727b0dacc9cf86b1156",
+          "fsType": 0,
           "retainedNames": {
-            "0": "© 2026 The Monotype Corporation. All Rights Reserved. \r\n\r\nHebrew OpenType Layout logic copyright © 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.",
-            "1": "Arial",
-            "6": "Arial-BoldMT",
-            "13": {
-              "present": true,
-              "byteSha256": "69863b1c1f0f1b3aac205df58a42c9f857c46522c8e1f116e7d47173d518422e"
-            }
+            "0": "Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later",
+            "1": "PageNarrator Sans",
+            "6": "PageNarratorSans-Bold"
           }
         }
       ]
     },
     {
       "path": "tests/fixtures/pdfs/acceptance/split-words.pdf",
-      "sha256": "08a95f2270b1f1f94ebd8663b63b7c2c38b2d1553fe718d5486a51fdfc4f79a3",
+      "sha256": "696d173aac60d9c79df2a3186fccc9a1f03925a0edbd6d5a4b35fcf1427cb243",
       "producer": "ReportLab PDF Library - (opensource)",
       "embeddedFonts": [
         {
@@ -334,17 +273,13 @@
           "fontName": "AAAAAA+Arial-BoldMT",
           "format": "ttf",
           "kind": "TrueType",
-          "bytes": 48644,
-          "sha256": "e69d66fd1afde3212b7f88a6a0c9a84c4ad7fd64bf69a8c14dea826902784272",
-          "fsType": 8,
+          "bytes": 47520,
+          "sha256": "8fe0c4da7b04fac9e6f496038cb6b520a89bba24ce7a7727b0dacc9cf86b1156",
+          "fsType": 0,
           "retainedNames": {
-            "0": "© 2026 The Monotype Corporation. All Rights Reserved. \r\n\r\nHebrew OpenType Layout logic copyright © 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.",
-            "1": "Arial",
-            "6": "Arial-BoldMT",
-            "13": {
-              "present": true,
-              "byteSha256": "69863b1c1f0f1b3aac205df58a42c9f857c46522c8e1f116e7d47173d518422e"
-            }
+            "0": "Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later",
+            "1": "PageNarrator Sans",
+            "6": "PageNarratorSans-Bold"
           }
         },
         {
@@ -352,24 +287,20 @@
           "fontName": "AAAAAA+ArialMT",
           "format": "ttf",
           "kind": "TrueType",
-          "bytes": 65796,
-          "sha256": "9dfa37c3b47f9cdb7d94b566e6c43a8a3f01603e1dc77e36e8171c91b00e1e68",
-          "fsType": 8,
+          "bytes": 48300,
+          "sha256": "1d5848540d154bcfc68c3b322ab7fc83b83c6e1c094c6317c84b1cc84c49d823",
+          "fsType": 0,
           "retainedNames": {
-            "0": "© 2026 The Monotype Corporation. All Rights Reserved. \r\n\r\nHebrew OpenType Layout logic copyright © 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.",
-            "1": "Arial",
-            "6": "ArialMT",
-            "13": {
-              "present": true,
-              "byteSha256": "69863b1c1f0f1b3aac205df58a42c9f857c46522c8e1f116e7d47173d518422e"
-            }
+            "0": "Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later",
+            "1": "PageNarrator Sans",
+            "6": "PageNarratorSans-Regular"
           }
         }
       ]
     },
     {
       "path": "tests/fixtures/pdfs/acceptance/table.pdf",
-      "sha256": "72fba9130f7a8f876585e24f3c76f3ebd59d9adffa038293c8de298d4d400460",
+      "sha256": "073da6f24bca652ff1165ed073adf7b642f65580b0449380d82c82cb6542e617",
       "producer": "ReportLab PDF Library - (opensource)",
       "embeddedFonts": [
         {
@@ -377,17 +308,13 @@
           "fontName": "AAAAAA+Arial-BoldMT",
           "format": "ttf",
           "kind": "TrueType",
-          "bytes": 48644,
-          "sha256": "e69d66fd1afde3212b7f88a6a0c9a84c4ad7fd64bf69a8c14dea826902784272",
-          "fsType": 8,
+          "bytes": 47520,
+          "sha256": "8fe0c4da7b04fac9e6f496038cb6b520a89bba24ce7a7727b0dacc9cf86b1156",
+          "fsType": 0,
           "retainedNames": {
-            "0": "© 2026 The Monotype Corporation. All Rights Reserved. \r\n\r\nHebrew OpenType Layout logic copyright © 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.",
-            "1": "Arial",
-            "6": "Arial-BoldMT",
-            "13": {
-              "present": true,
-              "byteSha256": "69863b1c1f0f1b3aac205df58a42c9f857c46522c8e1f116e7d47173d518422e"
-            }
+            "0": "Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later",
+            "1": "PageNarrator Sans",
+            "6": "PageNarratorSans-Bold"
           }
         },
         {
@@ -395,24 +322,20 @@
           "fontName": "AAAAAA+ArialMT",
           "format": "ttf",
           "kind": "TrueType",
-          "bytes": 65796,
-          "sha256": "9dfa37c3b47f9cdb7d94b566e6c43a8a3f01603e1dc77e36e8171c91b00e1e68",
-          "fsType": 8,
+          "bytes": 48300,
+          "sha256": "1d5848540d154bcfc68c3b322ab7fc83b83c6e1c094c6317c84b1cc84c49d823",
+          "fsType": 0,
           "retainedNames": {
-            "0": "© 2026 The Monotype Corporation. All Rights Reserved. \r\n\r\nHebrew OpenType Layout logic copyright © 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.",
-            "1": "Arial",
-            "6": "ArialMT",
-            "13": {
-              "present": true,
-              "byteSha256": "69863b1c1f0f1b3aac205df58a42c9f857c46522c8e1f116e7d47173d518422e"
-            }
+            "0": "Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later",
+            "1": "PageNarrator Sans",
+            "6": "PageNarratorSans-Regular"
           }
         }
       ]
     },
     {
       "path": "tests/fixtures/pdfs/acceptance/title-single-column.pdf",
-      "sha256": "2da6fc48b9f385eb16fa6f0aa741ac2178ddf50434acf073c3ed3e71c47e8dcc",
+      "sha256": "f4279b1eed9aacec3eb3cc2ef0791c6ac07bd738d0d9f16b59dc167a9b40de46",
       "producer": "ReportLab PDF Library - (opensource)",
       "embeddedFonts": [
         {
@@ -420,17 +343,13 @@
           "fontName": "AAAAAA+Arial-BoldMT",
           "format": "ttf",
           "kind": "TrueType",
-          "bytes": 48644,
-          "sha256": "e69d66fd1afde3212b7f88a6a0c9a84c4ad7fd64bf69a8c14dea826902784272",
-          "fsType": 8,
+          "bytes": 47520,
+          "sha256": "8fe0c4da7b04fac9e6f496038cb6b520a89bba24ce7a7727b0dacc9cf86b1156",
+          "fsType": 0,
           "retainedNames": {
-            "0": "© 2026 The Monotype Corporation. All Rights Reserved. \r\n\r\nHebrew OpenType Layout logic copyright © 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.",
-            "1": "Arial",
-            "6": "Arial-BoldMT",
-            "13": {
-              "present": true,
-              "byteSha256": "69863b1c1f0f1b3aac205df58a42c9f857c46522c8e1f116e7d47173d518422e"
-            }
+            "0": "Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later",
+            "1": "PageNarrator Sans",
+            "6": "PageNarratorSans-Bold"
           }
         },
         {
@@ -438,17 +357,13 @@
           "fontName": "AAAAAA+ArialMT",
           "format": "ttf",
           "kind": "TrueType",
-          "bytes": 65796,
-          "sha256": "9dfa37c3b47f9cdb7d94b566e6c43a8a3f01603e1dc77e36e8171c91b00e1e68",
-          "fsType": 8,
+          "bytes": 48300,
+          "sha256": "1d5848540d154bcfc68c3b322ab7fc83b83c6e1c094c6317c84b1cc84c49d823",
+          "fsType": 0,
           "retainedNames": {
-            "0": "© 2026 The Monotype Corporation. All Rights Reserved. \r\n\r\nHebrew OpenType Layout logic copyright © 2003 & 2007, Ralph Hancock & John Hudson. This layout logic for Biblical Hebrew is open source software under the MIT License; see embedded license description for details.",
-            "1": "Arial",
-            "6": "ArialMT",
-            "13": {
-              "present": true,
-              "byteSha256": "69863b1c1f0f1b3aac205df58a42c9f857c46522c8e1f116e7d47173d518422e"
-            }
+            "0": "Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later",
+            "1": "PageNarrator Sans",
+            "6": "PageNarratorSans-Regular"
           }
         }
       ]

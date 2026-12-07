@@ -91,6 +91,22 @@ describe('PDF selection chunks', () => {
     });
   });
 
+  it('skips selected contents leaders while retaining the original selection and offsets', () => {
+    const dom = createSelectionDom();
+    const [first, last] = dom.window.document.querySelectorAll('[data-page-number="2"] span');
+    first.textContent = 'Sumário Introdução ………… ⅳ';
+    last.textContent = 'Conclusão ______ 12';
+    const selection = selectRange(dom, first.firstChild, 'Sumário '.length, last.firstChild, last.textContent.length);
+    const result = createPdfSelectionFromSelection(selection, { documentRef: dom.window.document });
+
+    expect(result.chunks[0]).toMatchObject({
+      anchorText: 'Introdução ………… ⅳ Conclusão ______ 12',
+      speech: 'Introdução, ⅳ. Conclusão, 12.',
+      domWordOffset: 1,
+    });
+    dom.window.close();
+  });
+
   it('counts selection offsets with the same tokens as highlighting, excluding standalone punctuation and symbols', () => {
     const dom = createSelectionDom();
     const spans = dom.window.document.querySelectorAll('[data-page-number="2"] span');

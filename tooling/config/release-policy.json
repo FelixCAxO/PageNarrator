@@ -70,6 +70,32 @@
       "reason": "The maintainer explicitly waived physical hardware testing and human/listening reviews for v1.0.5.",
       "scope": "Physical hardware and human/listening reviews remain not performed, never passed or verified, and establish no hardware performance or listening quality. Only v1.0.5 is covered; later versions require fresh evidence or a new explicit decision. Other software, source/model integrity, numerical operator, OCR and PDF checks remain required.",
       "acceptedLimitations": []
+    },
+    {
+      "version": "1.0.6",
+      "authorizedBy": "user",
+      "authorizedOn": "2026-11-18",
+      "waivedGateIds": [
+        "human-listening-reviews",
+        "physical-hardware"
+      ],
+      "authorizedOnByGate": {
+        "physical-hardware": "2026-12-07"
+      },
+      "reason": "The maintainer explicitly waived human/listening reviews for v1.0.6 on 2026-11-18 (the 864-PDF phoneme A/B shows narration input identical to v1.0.5) and physical hardware testing on 2026-12-07.",
+      "scope": "Human/listening reviews, including the 50-passage PDF naturalness gate, and physical hardware remain not performed, never passed or verified, and establish no listening quality, hardware tier or minimum requirement; simulated lower-spec probes on the development host do not either. Only v1.0.6 is covered; later versions require fresh evidence or a new explicit decision. Other software, source/model integrity, CPU numerical operator, OCR and PDF checks remain required; the Kokoro limitation below covers the GPU numerics step.",
+      "acceptedLimitations": [
+        {
+          "limitationId": "kokoro-duration-pcm-reference-parity",
+          "version": "1.0.6",
+          "status": "accepted-limitation",
+          "verification": "failed-unqualified",
+          "authorizedBy": "user",
+          "authorizedOn": "2026-12-07",
+          "reason": "The maintainer accepted equivalent rather than bit-identical Kokoro audio after 1.0.6 replaced the speech numerics with original code (gate accepted 2026-11-13, limitation recorded 2026-12-07).",
+          "scope": "On 2026-12-07 (NVIDIA Blackwell) all six model runs mismatched the ONNX Runtime PCM reference (relative RMSE 0.03-0.09), and the GPU operator probe's exact ONNX Runtime checks failed: Sin/Cos/Atan packet rounding and LayerNormalization at widths 65/128/768 differ by 1-3 float32 steps (at most 7.2e-7). A same-day diagnostic run that recorded instead of stopping found all 57 GPU cases within their operator tolerances and every other exact check bit-equal. These remain failed/unqualified, never passed or not performed. Preserve the failed diagnostics and numerical thresholds. With this record verify-kokoro-numerics.mjs runs none of its steps, so the release gate checks no GPU operator math for 1.0.6; the Kokoro CPU operator numerical bounds still run in npm test, and source/model integrity, finite/signal checks, software functional checks and OCR/PDF checks remain required. Equivalence rests on the ASR and A/B evidence in docs/independent-speech-numerics.md; no human listening. Only v1.0.6 is covered; this does not authorize production arithmetic changes."
+        }
+      ]
     }
   ]
 }

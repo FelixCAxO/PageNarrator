@@ -58,11 +58,12 @@ export function toOmniVoiceCatalogEntry(speaker) {
   if (['recording', 'recording-derived'].includes(speaker.durationSource)) {
     const source = speaker.source;
     assert.ok(source?.kind === speaker.durationSource && typeof source.dataset === 'string' && source.dataset
-      && ['CC-BY-4.0', 'CC-BY-SA-4.0', 'CC0-1.0', 'Apache-2.0'].includes(source.license) && typeof source.attribution === 'string' && source.attribution
+      // Only CC0 recordings: attribution and share-alike datasets would bring their licenses back into the package.
+      && source.license === 'CC0-1.0' && typeof source.attribution === 'string' && source.attribution
       && typeof source.url === 'string' && source.url.startsWith('https://')
       && /^[a-f0-9]{64}$/u.test(source.audioSha256) && /^[a-f0-9]{64}$/u.test(source.encoderSha256)
       && (speaker.durationSource !== 'recording-derived' || /^[a-f0-9]{64}$/u.test(source.parentReferenceHash)),
-    'Recorded references require source attribution and audio/encoder hashes');
+    'Recorded references require a CC0 source with attribution and audio/encoder hashes');
     if (source.rmsNormalization !== undefined) {
       const level = source.rmsNormalization;
       assert.ok(level && level.targetRms === 0.1 && Number.isFinite(level.inputRms) && level.inputRms > 0

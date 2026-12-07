@@ -1,6 +1,6 @@
 # Verification status
 
-**V1.0.5 is being prepared for release.** The latest published release is [v1.0.4](https://github.com/FelixCAxO/PageNarrator/releases/tag/v1.0.4). The local V1.0.5 verification report and checksums are in `releases/`; publish them with the matching extension and source ZIPs. Independent listening and physical hardware qualification were waived for V1.0.5 and remain not performed. See the [changelog](CHANGELOG.md) for release history.
+**V1.0.6 is being prepared for release.** The latest published release is [v1.0.5](https://github.com/FelixCAxO/PageNarrator/releases/tag/v1.0.5). The local V1.0.6 verification report and checksums are in `releases/`; publish them with the matching extension and source ZIPs. Independent listening and physical hardware qualification were waived for V1.0.6 and remain not performed, and the Kokoro numerical reference-parity failure is an accepted limitation. See the [changelog](CHANGELOG.md) for release history.
 
 ## Verify a new candidate
 
@@ -13,11 +13,17 @@
 
 Bind evidence to the tested commit and package hashes. Report failures, skips, waivers, and untested coverage separately.
 
+## V1.0.6 qualification
+
+V1.0.6 was prepared on 2026-12-07. It replaces bundled third-party fonts, data, models and code with original work, and the package keeps three third-party licence texts, all for the voice models. The maintainer waived the independent listening gate (2026-11-18) and the physical hardware gate (2026-12-07) for this version only, and accepted the Kokoro numerical reference-parity failure as a limitation (2026-12-07); the [release policy](../tooling/config/release-policy.json) records them as not performed or failed, never as passed. Every other release-gate step must pass on the final commit. The local verification report in `releases/` records the tested commit, results, skips and limits. Lower-spec probe results describe the test host and do not qualify physical hardware tiers.
+
+The planned [release](https://github.com/FelixCAxO/PageNarrator/releases/tag/v1.0.6) must include the extension ZIP, matching source ZIP, verification report and SHA-256 checksums. Create tag `v1.0.6` on the final tested source commit when publication is authorized; the release links become available after publication. Update and deploy the website, including the privacy page's GitHub download disclosure, when publishing.
+
 ## V1.0.5 qualification
 
 V1.0.5 was first prepared on 2026-11-10. The maintainer waived the independent listening and physical hardware gates for this version only; the [release policy](../tooling/config/release-policy.json) records both as not performed, never as passed. The local verification report in `releases/` records the current candidate's software results, failed measurements and deferred checks separately. Lower-spec article measurements and the PDF probe remain pending at the maintainer's request; the release gate is not green. After source changes, run the relevant checks and bind rebuilt archives and evidence to the final commit. Lower-spec probe results describe the test host and do not qualify physical hardware tiers.
 
-The planned [release](https://github.com/FelixCAxO/PageNarrator/releases/tag/v1.0.5) must include the extension ZIP, matching source ZIP, verification report and SHA-256 checksums. Create tag `v1.0.5` on the final tested source commit when publication is authorized; the release links become available after publication.
+The [release](https://github.com/FelixCAxO/PageNarrator/releases/tag/v1.0.5) was published on 2026-11-12 with the extension ZIP, matching source ZIP, verification report and SHA-256 checksums. Tag `v1.0.5` identifies source commit `7b274398212ac2b57d2bc1569e1588789bb38c59`.
 
 ## V1.0.4 qualification
 

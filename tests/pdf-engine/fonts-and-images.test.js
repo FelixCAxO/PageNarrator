@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { readFile } from 'node:fs/promises';
+import { deflateSync } from 'node:zlib';
 import { NativePdfReader } from '../../src/pdf/native-reader.js';
 import { createType1GlyphReader } from '../../src/pdf/type1-font.js';
 import { parseCffFont, readCffWidths } from '../../src/pdf/cff-font.js';
@@ -55,7 +56,7 @@ describe('original font execution and conversion', () => {
     } finally { reader.destroy(); }
   });
   it.each([0x10000, 0x74727565])('paints encoded Macintosh cmap glyphs from sfnt signature %i while exposing ToUnicode', async signature => {
-    const bytes = (await loadAsset('standard_fonts/LiberationSans-Regular.ttf')).slice(), view = new DataView(bytes.buffer), original = readTrueTypeMetrics(bytes), gid = original.glyphId(65);
+    const bytes = (await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf')).slice(), view = new DataView(bytes.buffer), original = readTrueTypeMetrics(bytes), gid = original.glyphId(65);
     view.setUint32(0, signature);
     for (let i = 0; i < view.getUint16(4); i++) if (new TextDecoder().decode(bytes.subarray(12 + i * 16, 16 + i * 16)) === 'cmap') {
       const at = view.getUint32(20 + i * 16); view.setUint16(at + 2, 1); view.setUint16(at + 4, 1); view.setUint16(at + 6, 0); view.setUint32(at + 8, 12);
@@ -66,7 +67,7 @@ describe('original font execution and conversion', () => {
     expect(payload.items[0].str).toBe('X'); expect(payload.commands.find(c => c.op === 'text').glyphs[0].renderText).toBe(String.fromCodePoint(privateGlyphCode(gid)));
     expect(readTrueTypeMetrics(payload.fonts[0].bytes).glyphId(88)).toBe(gid);
   });
-  it.each(['FoxitSerif.pfb', 'FoxitSerifBold.pfb', 'FoxitSerifItalic.pfb', 'FoxitSerifBoldItalic.pfb', 'FoxitFixed.pfb', 'FoxitFixedBold.pfb', 'FoxitFixedItalic.pfb', 'FoxitFixedBoldItalic.pfb', 'FoxitSymbol.pfb', 'FoxitDingbats.pfb'])('converts licensed CFF data %s with consistent glyph metrics and whole-font checksum', async name => {
+  it.each(['PageNarratorSerif-Roman.cff', 'PageNarratorSerif-Bold.cff', 'PageNarratorSerif-Italic.cff', 'PageNarratorSerif-BoldItalic.cff', 'PageNarratorCourier-Regular.cff', 'PageNarratorCourier-Bold.cff', 'PageNarratorCourier-Oblique.cff', 'PageNarratorCourier-BoldOblique.cff', 'PageNarratorSymbol.cff', 'PageNarratorDingbats.cff'])('converts original and retained CFF data %s with consistent glyph metrics and whole-font checksum', async name => {
     const reader = await NativePdfReader.create(simplePdf(''), options);
     try {
       const font = parseCffFont(await loadAsset(`standard_fonts/${name}`)), widths = readCffWidths(reader, font), converted = buildCffOpenType(font, widths), metrics = readTrueTypeMetrics(converted);
@@ -119,6 +120,19 @@ describe('original image samples, colors and masks', () => {
     const payload = await payloadOf(imagePdf([128, 128, 255], '/Width 1 /Height 1 /ColorSpace /DeviceRGB /BitsPerComponent 8 /SMask 7 0 R', [mask]));
     expect([...payload.commands.find(c => c.op === 'image').pixels]).toEqual([2, 2, 255, 128]);
   });
+  it('uses the soft mask when a color-key mask is also present', async () => {
+    const mask = stream(Uint8Array.of(128), '/Subtype /Image /Width 1 /Height 1 /ColorSpace /DeviceGray /BitsPerComponent 8');
+    const payload = await payloadOf(imagePdf([255, 0, 0], '/Width 1 /Height 1 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Mask [255 255 0 0 0 0] /SMask 7 0 R', [mask]));
+    expect([...payload.commands.find(c => c.op === 'image').pixels]).toEqual([255, 0, 0, 128]);
+  });
+  it('accepts bounded zero padding after a packed monochrome image', async () => {
+    const dict = '/Width 8 /Height 1 /ColorSpace /DeviceGray /BitsPerComponent 1 /Filter /FlateDecode';
+    const payload = await payloadOf(imagePdf(deflateSync(Uint8Array.of(0xaa, 0)), dict));
+    expect([...payload.commands.find(c => c.op === 'image').pixels.slice(0, 8)]).toEqual([255, 255, 255, 255, 0, 0, 0, 255]);
+    expect(payload.inspection.decodingWarnings).toContainEqual({ filter: 'FlateDecode', discardedMonochromePaddingBytes: 1 });
+    await expect(payloadOf(imagePdf(deflateSync(Uint8Array.of(0xaa, 1)), dict))).rejects.toMatchObject({ code: 'pdf_corrupt' });
+    await expect(payloadOf(imagePdf(deflateSync(Uint8Array.of(0xaa, 0, 0)), dict))).rejects.toMatchObject({ code: 'pdf_limit' });
+  });
   it('adapts calibrated D65 Lab and Gray white to neutral display white', async () => {
     const adapted = xyzD50ToRgb(adaptXyzToD50([.95047, 1, 1.08883], [.95047, 1, 1.08883]));
     expect(Math.min(...adapted)).toBeGreaterThan(.999);
@@ -128,7 +142,7 @@ describe('original image samples, colors and masks', () => {
     expect(Math.min(...raw.commands.find(c => c.op === 'image').pixels)).toBeGreaterThan(250);
   });
   it('reads the retained bounded CMYK ICC profile and rejects invalid profile ranges', async () => {
-    const bytes = await loadAsset('iccs/CGATS001Compat-v2-micro.icc'), profile = parseIccProfile(bytes);
+    const bytes = await loadAsset('iccs/PageNarratorCMYK.icc'), profile = parseIccProfile(bytes);
     expect(profile.channels).toBe(4); expect(Math.min(...profile.convert([0, 0, 0, 0]))).toBeGreaterThan(.95); expect(Math.max(...profile.convert([0, 0, 0, 1]))).toBeLessThan(.25);
     const invalid = bytes.slice(); new DataView(invalid.buffer).setUint32(136, bytes.length + 100);
     expect(() => parseIccProfile(invalid)).toThrow(/range|bounds/);

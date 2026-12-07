@@ -106,7 +106,7 @@ describe('original bounded four-component baseline JPEG', () => {
 });
 
 async function pixels(bytes, { width, height, jpeg, parameter, decode, icc }) {
-  const profile = icc ? stream(await loadAsset('iccs/CGATS001Compat-v2-micro.icc'), '/N 4') : null;
+  const profile = icc ? stream(await loadAsset('iccs/PageNarratorCMYK.icc'), '/N 4') : null;
   const space = icc ? '[/ICCBased 7 0 R]' : '/DeviceCMYK';
   const data = simplePdf('/I Do', { page: '/Resources << /XObject << /I 6 0 R >> >>', extra: [
     stream(bytes, `/Type /XObject /Subtype /Image /Width ${width} /Height ${height} /BitsPerComponent 8 /ColorSpace ${space} ${jpeg ? '/Filter /DCTDecode' : ''} ${jpeg && parameter !== null ? `/DecodeParms << /ColorTransform ${parameter} >>` : ''} ${decode ? '/Decode [1 0 1 0 1 0 1 0]' : ''}`), ...(profile ? [profile] : []),

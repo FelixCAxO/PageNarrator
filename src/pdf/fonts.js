@@ -6,17 +6,17 @@ import { parseType1Font, createType1GlyphReader, standardGlyphName, glyphNameTex
 import { loadCffPdfFont } from './cff-pdf-font.js';
 import { loadCidTrueTypeFont } from './cid-truetype.js';
 import { loadType3PdfFont } from './type3-font.js';
-import { remapTrueTypeCmap, privateGlyphCode } from './font-container.js';
+import { remapTrueTypeCmap, privateGlyphCode, readTrueTypeCustomGlyphNames } from './font-container.js';
 import { convertType1Font } from './type1-container.js';
 import { pdfLocalFontNames, pdfSystemGlyph } from './system-fonts.js';
 import { pdfLatinGlyphName, pdfLatinGlyphText } from './latin-encodings.js';
 import { recognizedPdfSymbol } from './symbol-fonts.js';
-import { loadStandard14Widths } from './standard14-metrics.js';
 import { retainType1Outlines } from './text-stroke.js';
 import { createTrueTypeGlyphReader, simpleTrueTypeOutlineGlyph, TRUE_TYPE_OUTLINE_CACHE_BYTES } from './ttf-outline.js';
 import { readToUnicodeValues } from './cmap-lexer.js';
 import { loadLocalCidFont } from './local-cid-font.js';
 import { loadFallbackCidFont } from './fallback-cid-font.js';
+import { ensureAdobeGlyphNames, glyphNameState, ownGlyphNameScheme } from './glyph-names.js';
 
 export function utf16be(bytes) {
   if (bytes.length % 2) throw new PdfEngineError('Odd-length ToUnicode value.', 'pdf_corrupt');
@@ -92,27 +92,27 @@ export async function readToUnicode(reader, id) {
 }
 
 const standardAssets = {
-  Helvetica: 'LiberationSans-Regular.ttf', 'Helvetica-Bold': 'LiberationSans-Bold.ttf',
-  'Helvetica-Oblique': 'LiberationSans-Italic.ttf', 'Helvetica-BoldOblique': 'LiberationSans-BoldItalic.ttf',
-  Arial: 'LiberationSans-Regular.ttf', 'ArialMT': 'LiberationSans-Regular.ttf',
-  'Arial-BoldMT': 'LiberationSans-Bold.ttf', 'Arial-ItalicMT': 'LiberationSans-Italic.ttf', 'Arial-BoldItalicMT': 'LiberationSans-BoldItalic.ttf',
-  'Arial,Bold': 'LiberationSans-Bold.ttf', 'Arial,Italic': 'LiberationSans-Italic.ttf', 'Arial,BoldItalic': 'LiberationSans-BoldItalic.ttf',
+  Helvetica: 'PageNarratorSans-Regular.ttf', 'Helvetica-Bold': 'PageNarratorSans-Bold.ttf',
+  'Helvetica-Oblique': 'PageNarratorSans-Italic.ttf', 'Helvetica-BoldOblique': 'PageNarratorSans-BoldItalic.ttf',
+  Arial: 'PageNarratorSans-Regular.ttf', 'ArialMT': 'PageNarratorSans-Regular.ttf',
+  'Arial-BoldMT': 'PageNarratorSans-Bold.ttf', 'Arial-ItalicMT': 'PageNarratorSans-Italic.ttf', 'Arial-BoldItalicMT': 'PageNarratorSans-BoldItalic.ttf',
+  'Arial,Bold': 'PageNarratorSans-Bold.ttf', 'Arial,Italic': 'PageNarratorSans-Italic.ttf', 'Arial,BoldItalic': 'PageNarratorSans-BoldItalic.ttf',
 };
-const type1Assets = { 'Times-Roman': 'FoxitSerif.pfb', 'Times-Bold': 'FoxitSerifBold.pfb', 'Times-Italic': 'FoxitSerifItalic.pfb',
-  'Times-BoldItalic': 'FoxitSerifBoldItalic.pfb', Courier: 'FoxitFixed.pfb', 'Courier-Bold': 'FoxitFixedBold.pfb',
-  'Courier-Oblique': 'FoxitFixedItalic.pfb', 'Courier-BoldOblique': 'FoxitFixedBoldItalic.pfb', Symbol: 'FoxitSymbol.pfb', ZapfDingbats: 'FoxitDingbats.pfb' };
-Object.assign(type1Assets, { TimesNewRomanPSMT: 'FoxitSerif.pfb', 'TimesNewRomanPS-BoldMT': 'FoxitSerifBold.pfb', 'TimesNewRomanPS-ItalicMT': 'FoxitSerifItalic.pfb', 'TimesNewRomanPS-BoldItalicMT': 'FoxitSerifBoldItalic.pfb', TimesNewRoman: 'FoxitSerif.pfb' });
+const type1Assets = { 'Times-Roman': 'PageNarratorSerif-Roman.cff', 'Times-Bold': 'PageNarratorSerif-Bold.cff', 'Times-Italic': 'PageNarratorSerif-Italic.cff',
+  'Times-BoldItalic': 'PageNarratorSerif-BoldItalic.cff', Courier: 'PageNarratorCourier-Regular.cff', 'Courier-Bold': 'PageNarratorCourier-Bold.cff',
+  'Courier-Oblique': 'PageNarratorCourier-Oblique.cff', 'Courier-BoldOblique': 'PageNarratorCourier-BoldOblique.cff', Symbol: 'PageNarratorSymbol.cff', ZapfDingbats: 'PageNarratorDingbats.cff' };
+Object.assign(type1Assets, { TimesNewRomanPSMT: 'PageNarratorSerif-Roman.cff', 'TimesNewRomanPS-BoldMT': 'PageNarratorSerif-Bold.cff', 'TimesNewRomanPS-ItalicMT': 'PageNarratorSerif-Italic.cff', 'TimesNewRomanPS-BoldItalicMT': 'PageNarratorSerif-BoldItalic.cff', TimesNewRoman: 'PageNarratorSerif-Roman.cff' });
 // These exact unembedded Latin families use substitute outlines and PDF advances.
 const latinSubstitutes = {
-  TrebuchetMS: 'LiberationSans-Regular.ttf', Verdana: 'LiberationSans-Regular.ttf',
-  'Verdana,Italic': 'LiberationSans-Italic.ttf', 'Verdana,Bold': 'LiberationSans-Bold.ttf',
-  'Verdana-Italic': 'LiberationSans-Italic.ttf', 'Verdana-Bold': 'LiberationSans-Bold.ttf',
-  'Verdana,BoldItalic': 'LiberationSans-BoldItalic.ttf', 'Verdana-BoldItalic': 'LiberationSans-BoldItalic.ttf',
-  CourierNew: 'FoxitFixed.pfb', 'CourierNew,Bold': 'FoxitFixedBold.pfb',
-  'TimesNewRoman,Italic': 'FoxitSerifItalic.pfb',
-  ArialBlack: 'LiberationSans-Bold.ttf',
+  TrebuchetMS: 'PageNarratorSans-Regular.ttf', Verdana: 'PageNarratorSans-Regular.ttf',
+  'Verdana,Italic': 'PageNarratorSans-Italic.ttf', 'Verdana,Bold': 'PageNarratorSans-Bold.ttf',
+  'Verdana-Italic': 'PageNarratorSans-Italic.ttf', 'Verdana-Bold': 'PageNarratorSans-Bold.ttf',
+  'Verdana,BoldItalic': 'PageNarratorSans-BoldItalic.ttf', 'Verdana-BoldItalic': 'PageNarratorSans-BoldItalic.ttf',
+  CourierNew: 'PageNarratorCourier-Regular.cff', 'CourierNew,Bold': 'PageNarratorCourier-Bold.cff',
+  'TimesNewRoman,Italic': 'PageNarratorSerif-Italic.cff',
+  ArialBlack: 'PageNarratorSans-Bold.ttf',
 };
-for (const [name, asset] of Object.entries(latinSubstitutes)) (asset.endsWith('.pfb') ? type1Assets : standardAssets)[name] = asset;
+for (const [name, asset] of Object.entries(latinSubstitutes)) (/\.(?:pfb|cff)$/.test(asset) ? type1Assets : standardAssets)[name] = asset;
 
 function admitLatinSubstitute(reader, id, descriptor, encoding, base) {
   const flags = descriptor ? reader.number(reader.field(descriptor, 'Flags'), 0) : 0;
@@ -237,21 +237,34 @@ function symbolicTrueTypeGlyphs(metrics) {
   return populated[0];
 }
 
-export async function loadSimplePdfFont(reader, id, loadAsset, { retainOutlines = false } = {}) {
+export async function loadSimplePdfFont(reader, id, loadAsset, options = {}) {
+  const { generation, unresolved } = glyphNameState();
+  const font = await loadPdfFontOnce(reader, id, loadAsset, options);
+  if (glyphNameState().unresolved === unresolved || ownGlyphNameScheme(reader.name(reader.field(id, 'BaseFont')))) return font;
+  // A glyph name escaped the original rules: fetch Adobe's glyph list once and rebuild the font with it.
+  await ensureAdobeGlyphNames(loadAsset);
+  return glyphNameState().generation === generation ? font : loadPdfFontOnce(reader, id, loadAsset, options);
+}
+
+async function loadPdfFontOnce(reader, id, loadAsset, { retainOutlines = false } = {}) {
   const subtype = reader.name(reader.field(id, 'Subtype')), base = reader.name(reader.field(id, 'BaseFont'));
   if (subtype === 'Type3') return loadType3PdfFont(reader, id, loadAsset);
   if (subtype === 'Type0') {
     const descendants = reader.field(id, 'DescendantFonts'), list = descendants && reader.array(descendants);
     if (!list || list.length !== 1) throw new PdfEngineError('Invalid PDF descendant font.', 'pdf_corrupt');
-    const child = list[0], descriptor = fontDescriptor(reader, child), program = embeddedFontProgram(reader, descriptor, reader.name(reader.field(child, 'Subtype')));
+    const child = list[0], childSubtype = reader.name(reader.field(child, 'Subtype'));
+    const descriptor = fontDescriptor(reader, child), program = embeddedFontProgram(reader, descriptor, childSubtype);
     if (!program.key) {
       const unicode = reader.field(id, 'ToUnicode');
       if (unicode && reader.node(unicode).kind !== 'null') return loadFallbackCidFont(reader, id, child, descriptor, loadAsset, { retainOutlines });
       return loadLocalCidFont(reader, id, child, descriptor, loadAsset, { retainOutlines });
     }
     if (program.key === 'FontFile2') return loadCidTrueTypeFont(reader, id, child, program.id, loadAsset, { retainOutlines });
-    if (program.key !== 'FontFile3' || program.format !== 'CIDFontType0C') throw new PdfEngineError('This PDF CID font container is not implemented yet.');
-    return loadCffPdfFont(reader, id, (await decodePdfStream(reader, program.id)).bytes, { descendant: child, descriptor, loadAsset, retainOutlines });
+    const openType = program.format === 'OpenType';
+    if (program.key !== 'FontFile3' || childSubtype !== 'CIDFontType0' || (!openType && program.format !== 'CIDFontType0C')) {
+      throw new PdfEngineError('This PDF CID font container is not implemented yet.');
+    }
+    return loadCffPdfFont(reader, id, (await decodePdfStream(reader, program.id)).bytes, { descendant: child, descriptor, loadAsset, retainOutlines, openType });
   }
   if (!['Type1', 'TrueType'].includes(subtype)) throw new PdfEngineError(`PDF font ${subtype} is not implemented yet.`);
   const encoding = reader.field(id, 'Encoding');
@@ -260,7 +273,7 @@ export async function loadSimplePdfFont(reader, id, loadAsset, { retainOutlines 
   const flags = descriptor ? reader.number(reader.field(descriptor, 'Flags'), 0) : 0;
   const italic = flags & 64 || descriptor && reader.number(reader.field(descriptor, 'ItalicAngle'), 0) < 0 || /italic|oblique/i.test(base ?? '');
   const bold = flags & 262144 || descriptor && reader.number(reader.field(descriptor, 'FontWeight'), 0) >= 700 || /bold|black|heavy/i.test(base ?? '');
-  const fallbackAsset = `LiberationSans-${bold ? italic ? 'BoldItalic' : 'Bold' : italic ? 'Italic' : 'Regular'}.ttf`;
+  const fallbackAsset = `PageNarratorSans-${bold ? italic ? 'BoldItalic' : 'Bold' : italic ? 'Italic' : 'Regular'}.ttf`;
   const substitution = fallback ? { base, first: 0, last: 255, asset: fallbackAsset }
     : !program.key && Object.hasOwn(latinSubstitutes, base) ? admitLatinSubstitute(reader, id, descriptor, encoding, base) : null;
   const cffFile = program.key === 'FontFile3' ? program.id : null;
@@ -302,8 +315,7 @@ export async function loadSimplePdfFont(reader, id, loadAsset, { retainOutlines 
   const first = reader.number(reader.field(id, 'FirstChar'), 0), widthsId = reader.field(id, 'Widths');
   const widths = widthsId ? reader.array(widthsId).map(n => reader.number(n, NaN)) : null;
   if (!Number.isInteger(first) || first < 0 || widths?.some(n => !Number.isFinite(n))) throw new PdfEngineError('Invalid PDF font width table.', 'pdf_corrupt');
-  const canonicalWidths = !embedded && !fallback && !widths ? await loadStandard14Widths(standardAssets[base], loadAsset) : null;
-  const canonicalBytes = canonicalWidths ? [...canonicalWidths.keys()].reduce((sum, name) => sum + 64 + 2 * name.length, 0) : 0;
+  // Unembedded standard fonts without Widths take the original fallback's advances, fitted to the Adobe metrics.
   const unknownEncoding = fallback && (!knownEncoding || !baseEncoding && flags & 4);
   const encodedGlyphName = code => differences.get(code) ?? (unknownEncoding ? '.notdef' : pdfLatinGlyphName(encodingName, code));
   const encodedText = code => pdfLatinGlyphText(encodingName, code, encodedGlyphName(code));
@@ -313,6 +325,7 @@ export async function loadSimplePdfFont(reader, id, loadAsset, { retainOutlines 
   // Rebuild declared encodings for browsers; unused subset cmap entries can reference omitted glyphs.
   if (!metrics.isUnicode || !embedded || encoding) {
     const aliases = new Map(), macintosh = new Map(), macDecoder = new TextDecoder('macintosh');
+    let postNames;
     for (let code = 0; code < 256; code++) macintosh.set(macDecoder.decode(Uint8Array.of(code)), code);
     for (let code = 0; code < 256; code++) {
       const text = unicode?.get(code.toString(16).padStart(2, '0')) ?? (symbolicGlyphs ? '' : encodedText(code)) ?? '';
@@ -321,8 +334,14 @@ export async function loadSimplePdfFont(reader, id, loadAsset, { retainOutlines 
       const glyphText = encodedGlyphText(code) || (fallback ? unicode?.get(code.toString(16).padStart(2, '0')) : ''), single = glyphText && [...glyphText].length === 1;
       const source = metrics.isUnicode ? single ? glyphText.codePointAt(0) : 0
         : metrics.platform === 1 && (encodingName === 'WinAnsiEncoding' || encodingDictionary) ? macintosh.get(glyphText) ?? (differences.has(code) ? null : code) : code;
-      const gid = symbolicGlyphs ? symbolicGlyphs[code] : encodedGlyphName(code) === '.notdef' && !fallback ? 0 : metrics.glyphId(source) || (metrics.platform === 3 && metrics.encoding === 0 ? metrics.glyphId(0xf000 + code) : 0);
-      if (!fallback && differences.has(code) && encodedGlyphName(code) !== '.notdef' && (!single || !gid)) unresolvedGlyphs.set(code, encodedGlyphName(code));
+      const glyphName = encodedGlyphName(code);
+      let gid = symbolicGlyphs ? symbolicGlyphs[code] : glyphName === '.notdef' && !fallback ? 0 : metrics.glyphId(source) || (metrics.platform === 3 && metrics.encoding === 0 ? metrics.glyphId(0xf000 + code) : 0);
+      if (!fallback && differences.has(code) && glyphName !== '.notdef' && (!single || !gid)) {
+        // ISO 32000-1 9.6.6.4 falls back to post names when cmap cannot resolve a Difference.
+        const postGid = embedded ? (postNames ??= readTrueTypeCustomGlyphNames(bytes, metrics.glyphCount)).get(glyphName) : undefined;
+        if (postGid !== undefined) gid = postGid;
+        else unresolvedGlyphs.set(code, glyphName);
+      }
       glyphs.set(code, gid); if (!unresolvedGlyphs.has(code) && [...text].length === 1 && (!aliases.has(text.codePointAt(0)) || unicode?.has(code.toString(16).padStart(2, '0')))) aliases.set(text.codePointAt(0), gid);
     }
     bytes = remapTrueTypeCmap(bytes, metrics.glyphCount, aliases);
@@ -334,7 +353,7 @@ export async function loadSimplePdfFont(reader, id, loadAsset, { retainOutlines 
     return gid === null ? { outline: [], fontMatrix: [1 / metrics.units, 0, 0, 1 / metrics.units, 0, 0] } : readOutline(gid);
   } } : {};
   let warnedSymbolicText = false;
-  return retainLatinSubstitution(reader, { bytes, canProvideOutlines: true, ...outlineFields, resourceBytes: pdfFontResourceBytes(bytes, unicode, canonicalBytes + (retainOutlines ? TRUE_TYPE_OUTLINE_CACHE_BYTES : 0)), family: `PageNarratorPdf${id}`, ascent: metrics.ascent, descent: metrics.descent, ...(!embedded ? { localFaces: pdfLocalFontNames(base) } : {}),
+  return retainLatinSubstitution(reader, { bytes, canProvideOutlines: true, ...outlineFields, resourceBytes: pdfFontResourceBytes(bytes, unicode, retainOutlines ? TRUE_TYPE_OUTLINE_CACHE_BYTES : 0), family: `PageNarratorPdf${id}`, ascent: metrics.ascent, descent: metrics.descent, ...(!embedded ? { localFaces: pdfLocalFontNames(base) } : {}),
     decode(source) {
       const result = [];
       for (const code of source) {
@@ -347,7 +366,7 @@ export async function loadSimplePdfFont(reader, id, loadAsset, { retainOutlines 
         const sourceText = encodedGlyphText(code), gid = glyphs.get(code);
         if (gid >= metrics.glyphCount) throw new PdfEngineError('Simple font cmap references an absent glyph.', 'pdf_corrupt');
         const width = widths && code >= first && code - first < widths.length ? widths[code - first]
-          : canonicalWidths?.get(encodedGlyphName(code)) ?? (fallback && descriptor && reader.field(descriptor, 'MissingWidth') ? reader.number(reader.field(descriptor, 'MissingWidth'), NaN)
+          : (fallback && descriptor && reader.field(descriptor, 'MissingWidth') ? reader.number(reader.field(descriptor, 'MissingWidth'), NaN)
             : gid !== undefined ? metrics.widthByGlyph(gid) : metrics.width((text || sourceText)?.codePointAt(0) ?? 0));
         if (!Number.isFinite(width)) throw new PdfEngineError('Invalid PDF missing-glyph width.', 'pdf_corrupt');
         result.push({ code, text, width, ...(unmapped ? { unmapped: true } : {}), ...(!embedded && gid ? { systemText: pdfSystemGlyph(sourceText) } : {}),

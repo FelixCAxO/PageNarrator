@@ -21,7 +21,7 @@ describe('bounded native CMYK producer admission', () => {
     return corePromise.then(async core => { try {
       const value = await core.pagePayload(1), outer = value.commands[0];
       expect(outer).toMatchObject({ op: 'group', nativeColorSpace: 'DeviceCMYK', isolated: true });
-      expect(outer.colorProfile).toEqual(await options.loadAsset('iccs/CGATS001Compat-v2-micro.icc'));
+      expect(outer.colorProfile).toEqual(await options.loadAsset('iccs/PageNarratorCMYK.icc'));
       near(paints(value)[0].nativeCmykFill, [.2, .3, .4, .5]);
     } finally { core.destroy(); } });
   });
@@ -57,7 +57,7 @@ describe('bounded native CMYK producer admission', () => {
       const transfers = pdfPayloadBuffers(value); expect(transfers).toHaveLength(1);
       const clone = structuredClone(value, { transfer: transfers }); expect(groups[0].colorProfile.byteLength).toBe(0);
       const copied = flat(clone.commands).filter(command => command.op === 'group'); expect(copied[1].colorProfile).toBe(copied[0].colorProfile);
-      core.cleanup(1); const fresh = await core.pagePayload(1); expect(fresh.commands[0].colorProfile.byteLength).toBe(8464); near(paints(fresh)[0].nativeCmykFill, [.2, .3, .4, .5]);
+      core.cleanup(1); const fresh = await core.pagePayload(1); expect(fresh.commands[0].colorProfile.byteLength).toBe(8224); near(paints(fresh)[0].nativeCmykFill, [.2, .3, .4, .5]);
     });
   });
 

@@ -33,6 +33,13 @@ describe('vertical PDF narration and source association', () => {
     expect(model.speech).toBe('Hello world!');
   });
 
+  it('skips vertical Japanese contents leaders while keeping the page number', () => {
+    const printed = 'はじめに・・・・・・・・１２';
+    const model = createPdfPageModel([vertical(printed, 100, 700, 120)]);
+    expect(model.speech).toBe('はじめに, １２.');
+    expect(model.anchorText).toBe(printed);
+  });
+
   it('uses transformed writing axes for rotated vertical glyph runs', () => {
     const rotate = part => ({ ...part, transform: [0, 5, -10, 0, 300 - part.transform[5], part.transform[4]] });
     const model = createPdfPageModel([vertical('左。', 80, 200, 20), vertical('右', 100, 200, 10), vertical('続', 100, 190, 10)].map(rotate));

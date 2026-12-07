@@ -12,7 +12,6 @@ const REQUIRED_ASSET_PATHS = Object.freeze([
   'native/engine.wasm',
   'native/kokoro-engine.wasm',
   'native/ocr-engine.wasm',
-  'native/ocr-lstm-engine.wasm',
   'assets/phonemizer/english.wasm',
   'assets/pdf-engine/pdf.wasm',
 ]);

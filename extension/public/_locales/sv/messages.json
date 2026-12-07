@@ -122,14 +122,6 @@
   "ui_34c2939b": {
     "message": "Tar bort bakgrundsljud…"
   },
-  "ui_cd4b50fc": {
-    "message": "Laddar ned modell för brusreducering… $arg1$%",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      }
-    }
-  },
   "ui_db322cc7": {
     "message": "Det rensade klippet kan spelas upp eller sparas."
   },
@@ -174,11 +166,11 @@
   "ui_3c91213b": {
     "message": "Vald för uppläsning."
   },
-  "ui_1113ba39": {
-    "message": "Förbereder provlyssning…"
-  },
   "ui_e0513158": {
     "message": "Rösten är klar att provlyssna på."
+  },
+  "ui_1113ba39": {
+    "message": "Förbereder provlyssning…"
   },
   "ui_24e89fdd": {
     "message": "Röstförinställningen togs bort."
@@ -347,6 +339,9 @@
         "content": "$1"
       }
     }
+  },
+  "ui_3e922f09": {
+    "message": "Skapa en personlig förinställning under Röstinställningar."
   },
   "ui_2c9ef2b2": {
     "message": "Läser: $arg1$",
@@ -836,9 +831,6 @@
       }
     }
   },
-  "ui_3e922f09": {
-    "message": "Skapa en personlig förinställning under Röstinställningar."
-  },
   "ui_b7e3509c": {
     "message": "Hoppa över kodavsnitt"
   },
@@ -940,8 +932,8 @@
   "ui_ad9033da": {
     "message": "OmniVoice Voice Cloning"
   },
-  "ui_e762d1dd": {
-    "message": "Tio engelska röster. Andra språk byter till OmniVoice när det stöds. Första installationen: cirka 93 MB för CPU eller 326 MB för GPU. En till röst kräver cirka 0,5 MB. Din sparade röst behålls."
+  "ui_19645774": {
+    "message": "Tio engelska röster. Andra språk byter till OmniVoice när det stöds. Första installationen: cirka 98 MB för CPU eller 331 MB för GPU. En till röst kräver cirka 0,5 MB. Din sparade röst behålls."
   },
   "ui_2c04fde6": {
     "message": "Röstinställningar"
@@ -1048,6 +1040,9 @@
   "ui_1688a6f4": {
     "message": "Ordets opacitet"
   },
+  "ui_0ec24245": {
+    "message": "Detaljer"
+  },
   "ui_0583096b": {
     "message": "Text"
   },
@@ -1092,9 +1087,6 @@
   },
   "ui_048ca959": {
     "message": "Så löser du problemet"
-  },
-  "ui_0ec24245": {
-    "message": "Detaljer"
   },
   "ui_4ff448da": {
     "message": "Fortsätt läsa"
@@ -1276,8 +1268,8 @@
   "ui_905bc62f": {
     "message": "Använd originalklippet"
   },
-  "ui_67b9602a": {
-    "message": "Valfritt. Körs på enheten med WebGPU och laddar ned cirka 493 MB vid första användningen."
+  "ui_191c50d2": {
+    "message": "Valfritt. Minskar jämnt bakgrundsbrus på enheten, utan nedladdning."
   },
   "ui_026775c1": {
     "message": "Förinställningens namn"
@@ -1440,5 +1432,8 @@
   },
   "ui_ce24479d": {
     "message": "Den här PDF-filen kunde inte öppnas."
+  },
+  "ui_eeaf74e7": {
+    "message": "Den här PDF-filen behöver en engångsnedladdning av teckendata. Anslut till internet och öppna den igen."
   }
 }

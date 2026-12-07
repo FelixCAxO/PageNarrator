@@ -20,7 +20,7 @@ export async function loadType3PdfFont(reader, id, loadAsset) {
   const first = reader.number(reader.field(id, 'FirstChar'), 0), widths = reader.array(widthsId).map(id => reader.number(id, NaN) * matrix[0] * 1000);
   if (!Number.isInteger(first) || first < 0 || widths.some(n => !Number.isFinite(n))) throw new PdfEngineError('Invalid Type3 font widths.', 'pdf_corrupt');
   const unicodeId = reader.field(id, 'ToUnicode'), unicode = unicodeId ? await readToUnicode(reader, unicodeId) : null, resources = reader.field(id, 'Resources');
-  const bytes = await loadAsset('standard_fonts/LiberationSans-Regular.ttf'); let warnedUnknownText = false;
+  const bytes = await loadAsset('standard_fonts/PageNarratorSans-Regular.ttf'); let warnedUnknownText = false;
   return { bytes, resourceBytes: pdfFontResourceBytes(bytes, unicode), family: `PageNarratorPdf${id}`, ascent: box[3] * matrix[3], descent: box[1] * matrix[3],
     decode(bytes) {
       return Array.from(bytes, code => {

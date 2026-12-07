@@ -9,6 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 import { readPdfCorpusImplementationPins } from './pdf-corpus-control-integrity.mjs';
+import { cachedAdobeResponse } from './adobe-route.mjs';
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 const ARGS = ['--disable-gpu', '--disable-webgpu', '--mute-audio'];
@@ -172,6 +173,9 @@ export async function createPdfAcceptanceBrowser({ root = ROOT, readImplementati
     context = await browser.newContext({ serviceWorkers: 'block' });
     await context.route('**/*', route => {
       if (new URL(route.request().url()).origin === origin) return route.continue();
+      // Pinned Adobe CMaps and glyph lists the engine downloads on demand come from .cache/adobe-pdf, not GitHub.
+      const adobe = cachedAdobeResponse(route.request().url());
+      if (adobe) return route.fulfill(adobe);
       evidence.unexpectedRequests.push(route.request().url()); return route.abort();
     });
     page = await context.newPage(); page.setDefaultTimeout(120_000);

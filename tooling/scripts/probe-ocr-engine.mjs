@@ -28,7 +28,7 @@ if (onlyLarge && (!large || recognizer || unwarp)) throw new Error('Only-large r
 if (reductionAccuracy && (!large || !onlyLarge || checkpointArgument)) throw new Error('Reduction accuracy requires only the single large detector input.');
 if (recognizer && unwarp) throw new Error('Select one model per probe.');
 const modelKind = unwarp ? 'unwarp' : recognizer ? 'recognizer' : 'detector';
-const modelFilename = unwarp ? 'uvdoc.onnx' : recognizer ? 'small-rec.onnx' : 'tiny-det.onnx';
+const modelFilename = unwarp ? 'page-unwarp.onnx' : recognizer ? 'line-recognizer.onnx' : 'line-detector.onnx';
 const modelPath = resolve(root, 'extension/public/assets/ocr', modelFilename);
 const model = await readFile(modelPath);
 let checkpointName = null, probeModel = model;
@@ -45,7 +45,7 @@ const nodeReferenceFiles = nodeReference ? ['tooling/scripts/lib/ocr-node-refere
   ...(await readdir(resolve(root, nodeRuntimeDirectory))).filter(name => /\.(?:node|dll|dylib)$|\.so(?:\.\d+)*$/.test(name)).map(name => `${nodeRuntimeDirectory}/${name}`)] : [];
 const nodeVersion = nodeReference ? JSON.parse(await readFile(resolve(root, 'node_modules/onnxruntime-node/package.json'), 'utf8')).version : null;
 const pins = () => engineSourcePins(root, ['tooling/scripts/probe-ocr-engine.mjs', 'tooling/scripts/lib/browser-adapter.mjs', 'tooling/scripts/lib/engine-source-pins.mjs',
-  `extension/public/assets/ocr/${modelFilename}`, 'extension/public/assets/ocr/small-rec-alphabet.json', 'tooling/scripts/lib/onnx-debug-outputs.mjs',
+  `extension/public/assets/ocr/${modelFilename}`, 'extension/public/assets/ocr/line-recognizer-alphabet.json', 'tooling/scripts/lib/onnx-debug-outputs.mjs',
   'tooling/scripts/lib/ocr-reduction-accuracy.mjs', 'src/tts/kokoro/phase-correction.js', ...nodeReferenceFiles]);
 const implementationPins = await pins();
 try { await copyFile(output, output.replace(/\.json$/, `-${Date.now()}.json`)); } catch (error) { if (error.code !== 'ENOENT') throw error; }
@@ -95,7 +95,7 @@ try {
       candidate.engine.device.addEventListener('uncapturederror', event => validationErrors.push(event.error.message));
       const adapter = await navigator.gpu.requestAdapter();
       const cases = [];
-      const alphabet = recognizer ? await (await fetch('/extension/public/assets/ocr/small-rec-alphabet.json')).json() : null;
+      const alphabet = recognizer ? await (await fetch('/extension/public/assets/ocr/line-recognizer-alphabet.json')).json() : null;
       const inputs = recognizer ? [[48, 64, 'zero', 1], [48, 128, 'signal', 1], [48, 384, 'text', 1], [48, 384, 'text', 2], [48, 384, 'signal', 2]] : [[64, 96, 'zero', 1], [128, 192, 'signal', 1], [128, 192, 'text', 1]];
       if (large && !recognizer) inputs.push([384, 640, 'text', 1], [768, 1280, 'text', 1]);
       if (onlyLarge) inputs.splice(0, inputs.length - 1);

@@ -10,7 +10,7 @@ export function releaseGateWaiver(gateId, version) {
   const policy = policyForVersion(version);
   if (!policy?.waivedGateIds.includes(gateId)) return null;
   return { gateId, status: 'waived', verification: 'not-performed', version,
-    authorizedBy: policy.authorizedBy, authorizedOn: policy.authorizedOn,
+    authorizedBy: policy.authorizedBy, authorizedOn: policy.authorizedOnByGate?.[gateId] ?? policy.authorizedOn,
     reason: policy.reason, scope: policy.scope };
 }
 

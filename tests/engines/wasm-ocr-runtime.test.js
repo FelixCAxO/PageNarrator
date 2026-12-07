@@ -1,4 +1,5 @@
 import { beforeEach, afterEach, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { createWasmOcrRuntime } from '../../src/engines/wasm-ocr-runtime.js';
 
 const mocks = vi.hoisted(() => ({ createEngine: vi.fn(), createSession: vi.fn(), detect: vi.fn(), recognize: vi.fn() }));
@@ -7,13 +8,12 @@ vi.mock('../../src/engines/browser-inference.js', () => ({ InferenceSession: { c
 vi.mock('../../src/lib/native-kernels.js', () => ({ initializeNativeKernels: async () => null }));
 vi.mock('../../src/lib/pdf-ocr-detector.js', () => ({ detectPdfOcrLines: mocks.detect, recognizePdfOcrDetectedLines: mocks.recognize }));
 
-const hashes = ['193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8',
-  'c3a4550768b962131ed08dde81e73e2258f2c1d32a0e2ecb0fd80a223c6252f5',
-  'b50d01361bea9087ccb896a6381c1a8334e2af14ae0f1036571bd06cdc3832bf'];
+// The pins the runtime verifies, in the order detector, recognizer, alphabet.
+const hashes = [...readFileSync('src/engines/wasm-ocr-runtime.js', 'utf8').matchAll(/'line-[a-z-]+\.(?:onnx|json)': '([0-9a-f]{64})'/g)].map(match => match[1]);
 let engine, detector, recognizer, corrupt, alphabet;
 beforeEach(() => {
   vi.resetAllMocks(); corrupt = false;
-  alphabet = Array(18710).fill('a'); alphabet[0] = ''; alphabet[18709] = ' ';
+  alphabet = ['', 'a', 'b', ' '];
   engine = { dispose: vi.fn(async () => {}) };
   detector = { release: vi.fn(async () => {}) };
   recognizer = { release: vi.fn(async () => {}) };
@@ -24,7 +24,7 @@ beforeEach(() => {
   vi.stubGlobal('fetch', vi.fn(async url => ({ ok: true, arrayBuffer: async () => {
     const path = new URL(url).pathname;
     if (path.endsWith('alphabet.json')) return new TextEncoder().encode(JSON.stringify(alphabet)).buffer;
-    return Uint8Array.of(path.endsWith('tiny-det.onnx') ? 1 : path.endsWith('small-rec.onnx') ? 2 : 0).buffer;
+    return Uint8Array.of(path.endsWith('line-detector.onnx') ? 1 : path.endsWith('line-recognizer.onnx') ? 2 : 0).buffer;
   } })));
   vi.stubGlobal('crypto', { subtle: { digest: vi.fn(async (_, bytes) => {
     const first = new Uint8Array(bytes)[0], hash = corrupt ? '0'.repeat(64) : hashes[first === 1 ? 0 : first === 2 ? 1 : 2];

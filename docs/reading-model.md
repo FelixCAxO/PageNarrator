@@ -42,7 +42,7 @@ Changed markup falls back to generic viewport reading. Run the chat transcript r
 
 See [reading-order diagnostics](pdf-corpus.md#reading-order-diagnostics) for pattern tests and their coverage.
 
-The PDF viewer owns rendering, selection, navigation, and highlights. Playback stays in the toolbar. The engine requests metadata and bounded text batches from the viewer. Progress uses page counts instead of scanning the whole book. Image-only pages use local English OCR; unreadable pages return an extraction error.
+The PDF viewer owns rendering, selection, navigation, and highlights. The toolbar controls playback in the offscreen reader, which requests metadata and bounded text batches from the viewer. Progress uses page counts instead of scanning the whole book. Image-only pages use local English OCR; unreadable pages return an extraction error.
 
 ### Where a PDF read starts
 

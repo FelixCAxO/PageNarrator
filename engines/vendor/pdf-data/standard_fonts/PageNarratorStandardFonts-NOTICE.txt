@@ -1,0 +1,11 @@
+PageNarrator Serif, PageNarrator Sans, PageNarrator Symbol and PageNarrator Dingbats
+Copyright 2026 Felix Olsson
+SPDX-License-Identifier: GPL-3.0-or-later
+
+Original glyph outlines and generator. No third-party font outlines or font programs were used.
+Glyph names, advance widths and glyph bounding boxes follow the Adobe Core 14 font metrics
+(Times, Helvetica, Symbol and ZapfDingbats families). The AFM files are not distributed
+with PageNarrator; tooling/metrics/adobe-core14/SOURCE.json pins where the font build fetches them.
+
+This notice also covers iccs/PageNarratorCMYK.icc, an original DeviceCMYK profile written by
+tooling/scripts/build-original-cmyk-profile.mjs from PageNarrator's own press model.

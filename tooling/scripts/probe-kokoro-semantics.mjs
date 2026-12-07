@@ -42,7 +42,7 @@ await mkdir(outputDirectory, { recursive: true });
 const sourceFiles = [...(await Promise.all(['src/engines', 'src/tts/kokoro'].map(async directory =>
   (await readdir(resolve(root, directory))).filter(file => file.endsWith('.js')).map(file => `${directory}/${file}`)))).flat(),
   'tooling/scripts/probe-kokoro-semantics.mjs', 'tooling/scripts/lib/kokoro-browser-session.mjs', 'tooling/scripts/lib/kokoro-speech-acceptance.mjs', 'tooling/scripts/lib/kokoro-probe-model.mjs', 'tooling/scripts/kokoro-asr-review.py',
-  nativeWasmPath, 'extension/public/assets/phonemizer/english.wasm', 'extension/public/assets/phonemizer/pronunciations.bin'].sort();
+  nativeWasmPath, 'extension/public/assets/phonemizer/english.wasm', '.cache/pronunciation/pronunciations.bin'].sort();
 const sourcePins = async () => Object.fromEntries(await Promise.all(sourceFiles.map(async file => [file, createHash('sha256').update(await readFile(resolve(root, file))).digest('hex')])));
 report.implementationPins = await sourcePins();
 report.implementationPinScope = 'All JavaScript engine and Kokoro modules, probe/ASR code, runtime WASM and pronunciation data. Model, tokenizer and style bytes are verified separately against pinned manifests.';
@@ -90,7 +90,7 @@ try {
   report.phaseCorrection = prepared.phaseCorrection;
   report.comparedModelSha256 = createHash('sha256').update(probeModel).digest('hex');
   const tokenizer = createKokoroTokenizer(JSON.parse(await verified('tokenizer.json')), JSON.parse(await verified('tokenizer_config.json')));
-  const native = { wasmBinary: await readFile(resolve(root, 'extension/public/assets/phonemizer/english.wasm')), pronunciationData: await readFile(resolve(root, 'extension/public/assets/phonemizer/pronunciations.bin')) };
+  const native = { wasmBinary: await readFile(resolve(root, 'extension/public/assets/phonemizer/english.wasm')), pronunciationData: await readFile(resolve(root, '.cache/pronunciation/pronunciations.bin')) };
   const styles = new Map();
   const loadStyle = async voice => {
     if (!styles.has(voice)) styles.set(voice, verified(`voices/${voice}.bin`).then(bytes => new Float32Array(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length))));

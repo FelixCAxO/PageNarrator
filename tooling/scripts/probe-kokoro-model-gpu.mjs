@@ -39,7 +39,7 @@ try {
   report.phaseCorrection = prepared.phaseCorrection;
   report.comparedModelSha256 = createHash('sha256').update(probeModel).digest('hex');
   const tokenizer = createKokoroTokenizer(JSON.parse(await verified('tokenizer.json')), JSON.parse(await verified('tokenizer_config.json')));
-  phonemizer = await createEnglishPhonemizer({ wasmBinary: await readFile(resolve(root, 'extension/public/assets/phonemizer/english.wasm')), pronunciationData: await readFile(resolve(root, 'extension/public/assets/phonemizer/pronunciations.bin')) });
+  phonemizer = await createEnglishPhonemizer({ wasmBinary: await readFile(resolve(root, 'extension/public/assets/phonemizer/english.wasm')), pronunciationData: await readFile(resolve(root, '.cache/pronunciation/pronunciations.bin')) });
   baseline = await oracle.InferenceSession.create(probeModel, { executionProviders: ['cpu'], intraOpNumThreads: 1, interOpNumThreads: 1, graphOptimizationLevel: 'disabled' });
   const corpus = [['Hello.', 'af_heart', 1], ['The browser reads this page.', 'am_michael', 1.25], ['Dr. Smith paid £12.50 on 2026-10-16.', 'bf_emma', .85]];
   const controls = [], feeds = [];

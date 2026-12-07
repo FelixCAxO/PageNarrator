@@ -7,11 +7,11 @@ import { pdfLocalFontNames } from '../../src/pdf/system-fonts.js';
 import { simplePdf, stream, loadAsset, options } from './fixtures.js';
 
 const cases = [
-  ['TrebuchetMS', 'LiberationSans-Regular.ttf', 'Trebuchet MS'], ['Verdana', 'LiberationSans-Regular.ttf', 'Verdana'],
-  ['Verdana,Italic', 'LiberationSans-Italic.ttf', 'Verdana Italic'], ['Verdana,Bold', 'LiberationSans-Bold.ttf', 'Verdana Bold'],
-  ['Verdana-Italic', 'LiberationSans-Italic.ttf', 'Verdana Italic'], ['Verdana-Bold', 'LiberationSans-Bold.ttf', 'Verdana Bold'],
-  ['Verdana,BoldItalic', 'LiberationSans-BoldItalic.ttf', 'Verdana Bold Italic'], ['Verdana-BoldItalic', 'LiberationSans-BoldItalic.ttf', 'Verdana Bold Italic'],
-  ['CourierNew', 'FoxitFixed.pfb', 'Courier New'], ['CourierNew,Bold', 'FoxitFixedBold.pfb', 'Courier New Bold'],
+  ['TrebuchetMS', 'PageNarratorSans-Regular.ttf', 'Trebuchet MS'], ['Verdana', 'PageNarratorSans-Regular.ttf', 'Verdana'],
+  ['Verdana,Italic', 'PageNarratorSans-Italic.ttf', 'Verdana Italic'], ['Verdana,Bold', 'PageNarratorSans-Bold.ttf', 'Verdana Bold'],
+  ['Verdana-Italic', 'PageNarratorSans-Italic.ttf', 'Verdana Italic'], ['Verdana-Bold', 'PageNarratorSans-Bold.ttf', 'Verdana Bold'],
+  ['Verdana,BoldItalic', 'PageNarratorSans-BoldItalic.ttf', 'Verdana Bold Italic'], ['Verdana-BoldItalic', 'PageNarratorSans-BoldItalic.ttf', 'Verdana Bold Italic'],
+  ['CourierNew', 'PageNarratorCourier-Regular.cff', 'Courier New'], ['CourierNew,Bold', 'PageNarratorCourier-Bold.cff', 'Courier New Bold'],
 ];
 async function payload(data) {
   const core = await createPdfDocumentCore(data, options);
@@ -25,7 +25,7 @@ function document(name = 'Verdana', { flags = 32, encoding = '/WinAnsiEncoding',
 }
 async function expectedGids(asset, names) {
   const bytes = await loadAsset(`standard_fonts/${asset}`);
-  if (asset.endsWith('.pfb')) { const font = parseCffFont(bytes); return names.map(name => font.byName.get(name)); }
+  if (/\.(?:pfb|cff)$/.test(asset)) { const font = parseCffFont(bytes); return names.map(name => font.byName.get(name)); }
   const metrics = readTrueTypeMetrics(bytes); return names.map(name => metrics.glyphId(name === 'Euro' ? 0x20ac : name.codePointAt(0)));
 }
 
@@ -74,7 +74,7 @@ describe('bounded known unembedded Latin font substitution', () => {
     await expect(payload(document('Verdana', { content: '(C)' }))).rejects.toMatchObject({ code: 'pdf_unsupported', message: expect.stringContaining('declared PDF width') });
   });
   it.each(['Verdana', 'Verdana-Bold'])('never replaces an embedded program even when it uses the known family name %s', async name => {
-    const embedded = await loadAsset('standard_fonts/LiberationSans-Italic.ttf'), actual = await payload(document(name, { embedded }));
+    const embedded = await loadAsset('standard_fonts/PageNarratorSans-Italic.ttf'), actual = await payload(document(name, { embedded }));
     expect(actual.fonts[0].localFaces).toBeUndefined(); expect(actual.inspection.decodingWarnings.some(warning => warning.filter === 'FontSubstitution')).toBe(false);
     expect(actual.commands.find(c => c.op === 'text').glyphs[0].renderText).toBe(String.fromCodePoint(privateGlyphCode(readTrueTypeMetrics(embedded).glyphId(65))));
   });

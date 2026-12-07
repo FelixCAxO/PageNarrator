@@ -8,9 +8,7 @@ export const EXPECTED_RUNTIME_ASSET_PATHS = Object.freeze([
   "native/kokoro-engine.wasm",
   "native/kokoro-parallel.wasm",
   "native/ocr-engine.wasm",
-  "native/ocr-lstm-engine.wasm",
   "assets/phonemizer/english.wasm",
-  "assets/phonemizer/pronunciations.bin",
   "voice-packs/selected-manifest.json",
 ]);
 

@@ -3,11 +3,10 @@ import { expect, it } from 'vitest';
 import { NativeCompute } from '../../src/engines/native-compute.js';
 import { WasmOcrCompute } from '../../src/engines/wasm-ocr-compute.js';
 import { WasmKokoroCompute } from '../../src/engines/kokoro-cpu-compute.js';
-import { WasmTesseractCompute } from '../../src/engines/tesseract-line-compute.js';
 
 it.each([
   ['engine', NativeCompute], ['ocr-engine', WasmOcrCompute],
-  ['kokoro-engine', WasmKokoroCompute], ['ocr-lstm-engine', WasmTesseractCompute],
+  ['kokoro-engine', WasmKokoroCompute],
 ])('%s preserves minimum float32 Exp values, including scalar tails', async (name, Compute) => {
   const engine = await Compute.create(readFileSync(`extension/public/native/${name}.wasm`));
   try {

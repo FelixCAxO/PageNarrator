@@ -1,7 +1,7 @@
 // Copyright 2026 Felix Olsson. SPDX-License-Identifier: GPL-3.0-or-later
 // Original bounded Type 1 data reader. No PostScript program is evaluated.
 import { PdfEngineError } from './native-reader.js';
-import glyphMappings from '../../engines/vendor/pdf-glyphs/mappings.json' with { type: 'json' };
+import { glyphNameCharacters } from './glyph-names.js';
 
 const whitespace = c => [0, 9, 10, 12, 13, 32].includes(c);
 const bad = message => { throw new PdfEngineError(message, 'pdf_corrupt'); };
@@ -50,13 +50,14 @@ export function glyphNameText(name, { dingbats = false } = {}) {
   const stem = name.split('.', 1)[0]; if (!stem) return null;
   let result = '';
   for (const component of stem.split('_')) {
-    const mapped = dingbats && Object.hasOwn(glyphMappings.dingbats, component) ? glyphMappings.dingbats[component]
-      : Object.hasOwn(glyphMappings.agl, component) ? glyphMappings.agl[component] : null;
-    if (mapped !== null) { result += mapped; continue; }
     let codes;
     if (/^uni(?:[0-9A-Fa-f]{4})+$/.test(component)) codes = Array.from({ length: (component.length - 3) / 4 }, (_, i) => parseInt(component.slice(3 + i * 4, 7 + i * 4), 16));
     else if (/^u[0-9A-Fa-f]{4,6}$/.test(component)) codes = [parseInt(component.slice(1), 16)];
-    else return null;
+    else {
+      const mapped = glyphNameCharacters(component, dingbats);
+      if (mapped === null) return null;
+      result += mapped; continue;
+    }
     if (codes.some(code => code > 0x10ffff || code >= 0xd800 && code <= 0xdfff)) return null;
     result += String.fromCodePoint(...codes);
   }

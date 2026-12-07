@@ -15,14 +15,14 @@ For CPU-only Kokoro, aim for a modern 6-core CPU or better and 8 GB+ system RAM.
 PageNarrator is a free reader for Google Chrome™. Read webpages, selected text, and PDFs aloud on your device. No account or usage quota.
 
 - Ten English Kokoro voices.
-- 831 OmniVoice voices in 32 languages, with optional whisper. Speech runs on your device.
+- 617 OmniVoice voices in 32 languages, with optional whisper. Speech runs on your device.
 - Highlights, transcript navigation, and saved reading position.
 - Playback from 0.5× to 3×, reading cleanup, and section pauses.
 - Scanned PDFs use local English OCR. Accuracy depends on scan quality and layout.
 
 Use the toolbar player for setup and playback. Closing it keeps speech running. Access restrictions and paywalls are not bypassed.
 
-Missing voice files download from Hugging Face and its delivery hosts. They receive your IP address and requested file paths, not narration text. OmniVoice's separate download is about 1.35 GB. Cached files work offline for the same voice and processing mode, including after a restart. Changing either, clearing storage, or browser eviction may require another download.
+Missing voice files download from Hugging Face and its delivery hosts. Kokoro's English pronunciation dictionaries download once from GitHub (`raw.githubusercontent.com`), and a PDF that needs Adobe character data (some CJK encodings or rare glyph names) fetches that file once from the same host. They receive your IP address and requested file paths, not narration text or PDF content. OmniVoice's separate download is about 1.35 GB. Cached files work offline for the same voice and processing mode, including after a restart. Changing either, clearing storage, or browser eviction may require another download.
 
 OmniVoice uses k2-fsa's pretrained weights under CC BY-NC (Creative Commons Attribution-NonCommercial). [Model terms](https://huggingface.co/k2-fsa/OmniVoice#license).
 
@@ -81,6 +81,8 @@ Read chosen webpages, selected text, and PDFs aloud, highlight the passage, and 
 Remote code: No. All executable JavaScript, WebAssembly, and model runtime code ships inside the extension package.
 
 Built-in model downloads: uncached Kokoro or OmniVoice model data is fetched from `https://huggingface.co/` at pinned revisions, following its official `hf.co` file-delivery redirects. Downloads start only when the user prepares or uses a built-in voice. These are model-data files, not downloaded JavaScript or WebAssembly. Hugging Face and its delivery hosts receive normal connection information, including the IP address and requested files; they do not receive narration text for built-in speech. Browser cache storage is reused after restart but may be cleared or evicted. Network access is required again for missing files. These model requests do not grant access to users' webpages.
+
+Data downloads from GitHub: on first Kokoro use, the CMUdict and ipa-dict English pronunciation dictionaries are fetched from `https://raw.githubusercontent.com/` at pinned commits and converted on the device. When a PDF uses a predefined Adobe CMap, a CID-to-Unicode map or a glyph name PageNarrator's own rules do not cover, that single file is fetched from Adobe's repository on the same host at a pinned commit. Every file is checked against its SHA-256 and cached; none is executable. GitHub receives normal connection information, including the IP address and the requested file name, never page or PDF content.
 
 ### Data use
 

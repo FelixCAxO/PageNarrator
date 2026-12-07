@@ -122,14 +122,6 @@
   "ui_34c2939b": {
     "message": "배경 소음 제거 중…"
   },
-  "ui_cd4b50fc": {
-    "message": "소음 제거 모델 다운로드 중… $arg1$%",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      }
-    }
-  },
   "ui_db322cc7": {
     "message": "소음을 제거한 샘플을 재생하거나 저장할 수 있습니다."
   },
@@ -174,11 +166,11 @@
   "ui_3c91213b": {
     "message": "읽기 음성으로 선택했습니다."
   },
-  "ui_1113ba39": {
-    "message": "음성 미리 듣기 준비 중…"
-  },
   "ui_e0513158": {
     "message": "음성 미리 듣기가 준비되었습니다."
+  },
+  "ui_1113ba39": {
+    "message": "음성 미리 듣기 준비 중…"
   },
   "ui_24e89fdd": {
     "message": "음성 프리셋을 삭제했습니다."
@@ -347,6 +339,9 @@
         "content": "$1"
       }
     }
+  },
+  "ui_3e922f09": {
+    "message": "Voice 설정에서 개인 음성 미리 설정을 만듭니다.Create a personal voice preset in Voice settings."
   },
   "ui_2c9ef2b2": {
     "message": "읽는 중: $arg1$",
@@ -836,9 +831,6 @@
       }
     }
   },
-  "ui_3e922f09": {
-    "message": "Voice 설정에서 개인 음성 미리 설정을 만듭니다.Create a personal voice preset in Voice settings."
-  },
   "ui_b7e3509c": {
     "message": "코드 조각 건너뛰기"
   },
@@ -940,8 +932,8 @@
   "ui_ad9033da": {
     "message": "OmniVoice Voice Cloning"
   },
-  "ui_e762d1dd": {
-    "message": "영어 음성 10개를 제공합니다. 다른 언어는 지원되는 경우 OmniVoice로 전환됩니다. 첫 설정에는 CPU 사용 시 약 93 MB, GPU 사용 시 약 326 MB가 필요합니다. 다른 음성에는 약 0.5 MB가 필요합니다. 저장된 음성 선택은 유지됩니다."
+  "ui_19645774": {
+    "message": "영어 음성 10개를 제공합니다. 다른 언어는 지원되는 경우 OmniVoice로 전환됩니다. 첫 설정에는 CPU 사용 시 약 98 MB, GPU 사용 시 약 331 MB가 필요합니다. 다른 음성에는 약 0.5 MB가 필요합니다. 저장된 음성 선택은 유지됩니다."
   },
   "ui_2c04fde6": {
     "message": "음성 설정"
@@ -1048,6 +1040,9 @@
   "ui_1688a6f4": {
     "message": "단어 불투명도"
   },
+  "ui_0ec24245": {
+    "message": "자세히"
+  },
   "ui_0583096b": {
     "message": "텍스트"
   },
@@ -1092,9 +1087,6 @@
   },
   "ui_048ca959": {
     "message": "문제 해결 방법"
-  },
-  "ui_0ec24245": {
-    "message": "자세히"
   },
   "ui_4ff448da": {
     "message": "이어서 읽기"
@@ -1276,8 +1268,8 @@
   "ui_905bc62f": {
     "message": "원본 샘플 사용"
   },
-  "ui_67b9602a": {
-    "message": "선택 기능입니다. 이 기기에서 WebGPU로 실행되며 처음 사용할 때 약 493MB를 다운로드합니다."
+  "ui_191c50d2": {
+    "message": "선택 기능입니다. 다운로드 없이 이 기기에서 일정한 배경 소음을 줄입니다."
   },
   "ui_026775c1": {
     "message": "프리셋 이름"
@@ -1440,5 +1432,8 @@
   },
   "ui_ce24479d": {
     "message": "이 PDF를 열지 못했습니다."
+  },
+  "ui_eeaf74e7": {
+    "message": "이 PDF는 문자 데이터를 한 번 다운로드해야 합니다. 인터넷에 연결한 후 다시 여세요."
   }
 }

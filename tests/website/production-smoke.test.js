@@ -102,12 +102,12 @@ describe('production website smoke audit', () => {
     const html = readFileSync(join(publicDir, 'chrome-extension.html'), 'utf8');
     const current = await auditPage('https://pagenarrator.com', contract, async () => new Response(html));
     expect(current.errors).toEqual([]);
-    const stale = html.replaceAll('Install v1.0.5', 'Install v1.0.4')
-      .replaceAll('pagenarrator-1.0.5.zip', 'pagenarrator-1.0.4.zip');
+    const stale = html.replaceAll('Install v1.0.6', 'Install v1.0.5')
+      .replaceAll('pagenarrator-1.0.6.zip', 'pagenarrator-1.0.5.zip');
     const result = await auditPage('https://pagenarrator.com', contract, async () => new Response(stale));
     expect(result.errors).toEqual(expect.arrayContaining([
-      'missing text: Install v1.0.5',
-      'missing link: https://github.com/FelixCAxO/PageNarrator/releases/download/v1.0.5/pagenarrator-1.0.5.zip',
+      'missing text: Install v1.0.6',
+      'missing link: https://github.com/FelixCAxO/PageNarrator/releases/download/v1.0.6/pagenarrator-1.0.6.zip',
     ]));
   });
 

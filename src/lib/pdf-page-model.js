@@ -3,8 +3,10 @@ import { isNumericMatrix, isNumericMatrixValue, numericMatrixLabel } from './num
 import { getVerticalPdfRegions, isVerticalPdfItem, joinVerticalText } from './pdf-vertical-model.js';
 import { pdfNarrationSource } from '../pdf/symbol-fonts.js';
 import { stripPdfEquations } from './pdf-equations.js';
+import { PDF_CONTENTS_ENTRY_END } from './pdf-contents.js';
 
 const RTL_LETTER_SHARE_THRESHOLD = 0.3;
+const CONTENTS_ENTRIES_PER_SPEECH_BLOCK = 2;
 const LIST_PREFIX = /^(?:[•◦▪‣*-]|\d{1,3}[.)]|[a-z][.)])\s+/iu;
 const BULLET_PREFIX = /^(?:[•◦▪‣*-])\s+/iu;
 const CAPTION_PREFIX = /^(?:fig(?:ure)?\.?|table)\s*\d+[.:]?\s*/iu;
@@ -57,7 +59,8 @@ export function createPdfPageModel(items = [], {
       lines.push(line);
     }
     for (const region of regions) lines.push(...region.lines);
-    return { lines, pageView, orderedItems: lines.flatMap(line => line.parts), ...renderPdfPageModel(lines, { pageView }) };
+    const classified = lines.map(classifyContentsEntry);
+    return { lines: classified, pageView, orderedItems: classified.flatMap(line => line.parts), ...renderPdfPageModel(classified, { pageView }) };
   }
 
   if (rawPositioned.every((item) => Number.isInteger(item.ocrLine))) {
@@ -163,7 +166,9 @@ export function renderPdfPageModel(lines = [], {
 } = {}) {
   const visibleLines = lines.filter((line) => !isImmediatePdfFurniture(line, pageView))
     .map((line) => {
-      const narrationSourceText = getMeaningfulLineSource(line);
+      const sourceText = getMeaningfulLineSource(line);
+      // The leader still belongs to the printed text used for anchors.
+      const narrationSourceText = line.role === 'contents-entry' ? sourceText.replace(PDF_CONTENTS_ENTRY_END, ', $1') : sourceText;
       return {
         ...line,
         rawText: line.text || joinParts(line.parts),
@@ -176,11 +181,22 @@ export function renderPdfPageModel(lines = [], {
   const speechLines = prepareSpeechLines(renderedLines, pageView, observedWords);
   const anchorText = visibleLines.map((line) => line.rawText).filter(Boolean).join('\n\n');
   const speechParts = [];
+  const blockEnds = [];
   const narratedLines = [];
+  let contentsEntries = 0;
   const filterMath = skipPdfEquationsAndTables ? stripPdfEquations : text => text;
 
   for (let index = 0; index < speechLines.length;) {
     const line = speechLines[index];
+    // Short blocks keep the model from having to track a long sequence of section and page numbers.
+    if (line.role === 'contents-entry') {
+      if (contentsEntries % CONTENTS_ENTRIES_PER_SPEECH_BLOCK === 0) blockEnds.push(speechParts.length);
+      contentsEntries += 1;
+    } else if (contentsEntries) {
+      blockEnds.push(speechParts.length);
+      contentsEntries = 0;
+    }
+
     if (line.role === 'list-item') {
       const items = [];
       while (index < speechLines.length && speechLines[index].role === 'list-item') {
@@ -229,10 +245,17 @@ export function renderPdfPageModel(lines = [], {
     index += 1;
   }
 
+  let blockStart = 0;
+  const speechBlocks = [...blockEnds, speechParts.length].map(end => {
+    const block = speechParts.slice(blockStart, end).join(' ').replace(/\s+/gu, ' ').trim();
+    blockStart = end;
+    return block;
+  }).filter(Boolean);
   return {
     anchorText,
     narratedOriginalIndices: narratedLines.flatMap(line => line.parts.filter(part => !part.numericMatrix).map(part => part.originalIndex)),
-    speech: speechParts.join(' ').replace(/\s+/gu, ' ').trim(),
+    speech: speechBlocks.join(' '),
+    ...(speechBlocks.length > 1 ? { speechBlocks } : {}),
   };
 }
 
@@ -1182,9 +1205,9 @@ function splitRow(row, {
   columnRows = [],
   preserveCompactFragments = false,
 }) {
-  if (row.inlineCode) return [formatRow(row, { direction })];
+  const fullLine = formatRow(row, { direction });
+  if (row.inlineCode || fullLine.role === 'contents-entry' || row.parts.length <= 1) return [fullLine];
   const parts = [...row.parts].sort((a, b) => a.x - b.x);
-  if (parts.length <= 1) return [formatRow(row, { direction })];
   if (bodyColumnStarts.length >= 2) {
     const groups = bodyColumnStarts.map(() => []);
     const minimumGutter = Math.max(6, median(parts.map(part => part.height)) * 0.75);
@@ -1209,7 +1232,7 @@ function splitRow(row, {
       groups[index].push(part);
     }
     const occupied = groups.filter(group => group.length);
-    if (occupied.length === 1 && !pageRtl) return [formatRow(row, { direction })];
+    if (occupied.length === 1 && !pageRtl) return [fullLine];
     if (occupied.length >= 2 && occupied.slice(1).every((group, index) =>
       group[0].x - occupied[index][0].x > Math.min(100, (bodyColumnStarts[1] - bodyColumnStarts[0]) * 0.8)
       && group[0].x - Math.max(...occupied[index].map(rightOf)) >= Math.max(6, median(parts.map(part => part.height)) * 0.5))) {
@@ -1249,6 +1272,7 @@ function splitRow(row, {
     }
   }
   groups.push(current);
+  if (groups.length === 1) return [fullLine];
   return groups.map((group) => formatRow({
     y: group.reduce((sum, part) => sum + part.y, 0) / group.length,
     left: Math.min(...group.map((part) => part.x)),
@@ -1263,13 +1287,20 @@ function formatRow(row, { role = 'paragraph', direction = '' } = {}) {
   const parts = row.tableCells
     ? [...row.tableCells].sort(byColumn).flatMap((cell) => cell.parts)
     : [...row.parts].sort(byColumn);
-  return {
+  return classifyContentsEntry({
     ...row,
     parts,
     originalIndex: parts[0]?.originalIndex ?? 0,
     text: joinParts(parts),
     role,
-  };
+  });
+}
+
+function classifyContentsEntry(line) {
+  if (line.role === 'paragraph' && !line.inlineCode && PDF_CONTENTS_ENTRY_END.test(line.text)) {
+    return { ...line, role: 'contents-entry' };
+  }
+  return line;
 }
 
 function classifyLines(lines, { pageView }) {
@@ -1280,6 +1311,7 @@ function classifyLines(lines, { pageView }) {
   const pageHeight = Math.abs((pageView?.[3] ?? 792) - (pageView?.[1] ?? 0)) || 792;
 
   const classified = lines.map((line) => {
+    if (line.role === 'contents-entry') return { ...line, documentTitle: false };
     let role = line.role;
     const documentTitle = line.y >= pageTop - pageHeight * 0.22
       && Math.max(...line.parts.map((part) => part.height)) >= typicalHeight * 1.15;

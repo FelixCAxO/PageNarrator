@@ -122,14 +122,6 @@
   "ui_34c2939b": {
     "message": "Taustamüra eemaldamine…"
   },
-  "ui_cd4b50fc": {
-    "message": "Müraeemalduse mudeli allalaadimine… $arg1$%",
-    "placeholders": {
-      "arg1": {
-        "content": "$1"
-      }
-    }
-  },
   "ui_db322cc7": {
     "message": "Puhastatud näidist saab kuulata või salvestada."
   },
@@ -174,11 +166,11 @@
   "ui_3c91213b": {
     "message": "Valitud ettelugemiseks."
   },
-  "ui_1113ba39": {
-    "message": "Häälenäidise ettevalmistamine…"
-  },
   "ui_e0513158": {
     "message": "Häälenäidis on valmis."
+  },
+  "ui_1113ba39": {
+    "message": "Häälenäidise ettevalmistamine…"
   },
   "ui_24e89fdd": {
     "message": "Hääle eelseadistus kustutati."
@@ -347,6 +339,9 @@
         "content": "$1"
       }
     }
+  },
+  "ui_3e922f09": {
+    "message": "Looge isiklik hääl eelnevalt hääl seaded."
   },
   "ui_2c9ef2b2": {
     "message": "Ettelugemine: $arg1$",
@@ -836,9 +831,6 @@
       }
     }
   },
-  "ui_3e922f09": {
-    "message": "Looge isiklik hääl eelnevalt hääl seaded."
-  },
   "ui_b7e3509c": {
     "message": "Jäta koodilõigud vahele"
   },
@@ -940,8 +932,8 @@
   "ui_ad9033da": {
     "message": "OmniVoice Voice Cloning"
   },
-  "ui_e762d1dd": {
-    "message": "Kümme ingliskeelset häält. Teiste keelte puhul kasutatakse toe olemasolul OmniVoice’i. Esmane seadistus: umbes 93 MB CPU või 326 MB GPU jaoks. Lisahääl vajab umbes 0,5 MB. Salvestatud hääl säilib."
+  "ui_19645774": {
+    "message": "Kümme ingliskeelset häält. Teiste keelte puhul kasutatakse toe olemasolul OmniVoice’i. Esmane seadistus: umbes 98 MB CPU või 331 MB GPU jaoks. Lisahääl vajab umbes 0,5 MB. Salvestatud hääl säilib."
   },
   "ui_2c04fde6": {
     "message": "Hääleseaded"
@@ -1048,6 +1040,9 @@
   "ui_1688a6f4": {
     "message": "Sõna läbipaistmatus"
   },
+  "ui_0ec24245": {
+    "message": "Üksikasjad"
+  },
   "ui_0583096b": {
     "message": "Transkriptsioon"
   },
@@ -1092,9 +1087,6 @@
   },
   "ui_048ca959": {
     "message": "Probleemi lahendamine"
-  },
-  "ui_0ec24245": {
-    "message": "Üksikasjad"
   },
   "ui_4ff448da": {
     "message": "Jätka ettelugemist"
@@ -1276,8 +1268,8 @@
   "ui_905bc62f": {
     "message": "Kasuta algset näidist"
   },
-  "ui_67b9602a": {
-    "message": "Valikuline. Töötab selles seadmes WebGPU abil ja laadib esimesel korral alla umbes 493 MB."
+  "ui_191c50d2": {
+    "message": "Valikuline. Vähendab ühtlast taustamüra selles seadmes ilma allalaadimiseta."
   },
   "ui_026775c1": {
     "message": "Eelseadistuse nimi"
@@ -1440,5 +1432,8 @@
   },
   "ui_ce24479d": {
     "message": "Seda PDF-i ei saanud avada."
+  },
+  "ui_eeaf74e7": {
+    "message": "See PDF vajab märgiandmete ühekordset allalaadimist. Loo internetiühendus ja ava see uuesti."
   }
 }

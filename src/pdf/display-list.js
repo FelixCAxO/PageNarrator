@@ -34,8 +34,15 @@ const color = values => `rgb(${values.map(n => Math.round(Math.max(0, Math.min(1
 const unsupported = message => { throw new PdfEngineError(message); };
 const corrupt = message => { throw new PdfEngineError(message, 'pdf_corrupt'); };
 
-export async function buildPdfDisplayList(reader, pageId, resourcesId, loadAsset, view = [0, 0, 612, 792], fontPrefix = '', { recoverUnsupportedArtwork = false, textOnly = false } = {}) {
+export class PdfPageOperationLimit extends PdfEngineError {
+  constructor() { super('PDF page operation budget exceeded.', 'pdf_limit'); }
+}
+
+export async function buildPdfDisplayList(reader, pageId, resourcesId, loadAsset, view = [0, 0, 612, 792], fontPrefix = '',
+  { recoverUnsupportedArtwork = false, textOnly = false, skipRepeatedVectorForms = false } = {}) {
   const commands = [], items = [], fonts = new Map(), fontCache = new Map(), imageCache = new Map(), activeForms = new Set();
+  const textlessForms = new Set();
+  let reducedImages = 0;
   const artworkWarnings = new Map(); let firstArtworkError = null;
   async function artwork(kind, read, allowRecovery = true) {
     try { return await read(); }
@@ -54,7 +61,7 @@ export async function buildPdfDisplayList(reader, pageId, resourcesId, loadAsset
   const patternAt = createPdfPatternReader(reader, loadAsset, blendProfiles, buildPatternCell);
   const warningStart = reader.codecWarnings?.length || 0, textOutlineBudget = { points: 0 };
   let operations = 0, imagePixels = 0, hasRasterImage = false, hasRenderableNonText = false, outlinedWords = 0, unmappedGlyphs = 0, unknownType3Glyphs = 0, recognizedSymbolGlyphs = 0, textBytes = 0, textCharacters = 0, actualTextCharacters = 0, retainedTextCharacters = 0, mergeBoundary = 0, fontBytes = 0;
-  const chargeOperation = () => { if (++operations > 500000) throw new PdfEngineError('PDF page operation budget exceeded.', 'pdf_limit'); };
+  const chargeOperation = () => { if (++operations > 500000) throw new PdfPageOperationLimit(); };
   const nativeColor = createPdfCmykConverter(chargeOperation), nativeImageSources = createPdfNativeImageSourceBudget(); let nativeProfileBytes = null;
   const softMasks = createPdfGroupSoftMaskContext(blendProfiles, chargeOperation, pixels => {
     if ((imagePixels += pixels) > MAX_IMAGE_PIXELS) throw new PdfEngineError('PDF image pixel budget exceeded.', 'pdf_limit');
@@ -89,7 +96,7 @@ export async function buildPdfDisplayList(reader, pageId, resourcesId, loadAsset
     const space = await resolvePdfColorSpace(reader, resources, id, loadAsset, 0, blendProfiles);
     if (space.name === 'DeviceRGB') return { outputProfile: null, outputProfileBytes: null, outputProfileKey: 0, nativeCmyk: false };
     if (space.name === 'DeviceCMYK') {
-      nativeProfileBytes ??= (await loadAsset('iccs/CGATS001Compat-v2-micro.icc')).slice();
+      nativeProfileBytes ??= (await loadAsset('iccs/PageNarratorCMYK.icc')).slice();
       return { outputProfile: null, outputProfileBytes: nativeProfileBytes, outputProfileKey: 'DeviceCMYK', nativeCmyk: true };
     }
     if (space.name === 'ICCBased' && space.components === 4) {
@@ -550,23 +557,30 @@ export async function buildPdfDisplayList(reader, pageId, resourcesId, loadAsset
         if (op === 'd1') s.type3Uncolored = true;
       } else if (op === 'BI') {
         if (operands.length !== 1 || reader.node(operands[0]).kind !== 'stream' || reader.node(operands[0]).inlineDataOffset === undefined) corrupt('Invalid inline image operands.');
-        if (textOnly) hasRasterImage = hasRenderableNonText = true;
+        if (textOnly) { hasRasterImage = hasRenderableNonText = true; reducedImages++; }
         else await image(operands[0], s, resource);
       } else if (op === 'Do') {
         if (operands.length !== 1) corrupt('Invalid PDF XObject operands.');
         const xobjects = reader.field(resource, 'XObject'), target = xobjects && reader.field(xobjects, reader.name(operands[0])); if (!target) corrupt('Missing PDF XObject.');
         const subtype = reader.name(reader.field(target, 'Subtype'));
         if (textOnly) {
-          if (subtype === 'Image') hasRasterImage = hasRenderableNonText = true;
+          if (subtype === 'Image') { hasRasterImage = hasRenderableNonText = true; reducedImages++; }
           else if (subtype === 'Form') {
-            const resolved = reader.node(target).id; if (activeForms.has(resolved)) corrupt('Cyclic PDF Form XObject.'); activeForms.add(resolved);
+            const resolved = reader.node(target).id; if (activeForms.has(resolved)) corrupt('Cyclic PDF Form XObject.');
+            const formResources = reader.field(target, 'Resources') || resource;
+            const formKey = skipRepeatedVectorForms ? `${resolved}/${formResources ? reader.node(formResources).id : 0}/${depth}` : null;
+            // Charts can draw a text-free marker Form thousands of times. Keep its first paint in text-only recovery.
+            if (textlessForms.has(formKey)) { operands = []; continue; }
+            activeForms.add(resolved);
             const matrixId = reader.field(target, 'Matrix'), matrix = matrixId && reader.node(matrixId).kind !== 'null' ? reader.array(matrixId).map(number) : IDENTITY;
             const boxId = reader.field(target, 'BBox'), box = boxId && reader.array(boxId).map(number);
             if (matrix.length !== 6 || !box || box.length !== 4) corrupt('Invalid PDF Form bounds or transform.');
             commands.push({ op: 'save' }, { op: 'transform', args: matrix }, { op: 'path', kind: 're', args: [box[0], box[1], box[2] - box[0], box[3] - box[1]] }, { op: 'paint', kind: 'n', clip: 'nonzero' });
-            try { await contents(target, reader.field(target, 'Resources') || resource,
+            const before = textBytes, imagesBefore = reducedImages;
+            try { await contents(target, formResources,
               { ...s, ctm: multiply(s.ctm, matrix), inText: false, matrix: [...IDENTITY], lineMatrix: [...IDENTITY] }, depth + 1); }
             finally { activeForms.delete(resolved); }
+            if (formKey && before === textBytes && imagesBefore === reducedImages) textlessForms.add(formKey);
             commands.push({ op: 'restore' });
           } else unsupported(`PDF XObject ${subtype} is not implemented yet.`);
           operands = []; continue;

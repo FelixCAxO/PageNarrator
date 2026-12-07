@@ -2,7 +2,7 @@ import { getOmniVoiceLanguage } from '../tts/omnivoice/languages.js';
 import { getOmniVoiceVoiceLanguage, getOmniVoiceVoices, getOmniVoicePreset, getOmniVoiceLegacyVoice } from '../tts/omnivoice/preset-seeds.js';
 
 export const VOICE_ENGINE_HELP = Object.freeze({
-  kokoro: 'Ten English voices. Other languages switch to OmniVoice when supported. First setup: about 93 MB on CPU or 326 MB on GPU. Another voice needs about 0.5 MB. Your saved voice is kept.',
+  kokoro: 'Ten English voices. Other languages switch to OmniVoice when supported. First setup: about 98 MB on CPU or 331 MB on GPU. Another voice needs about 0.5 MB. Your saved voice is kept.',
   omnivoice: 'Experimental. 32 language entries; quality varies. Requires WebGPU with fp16 and about 1.35 GB of downloads. Choose a voice, variation, or whisper.',
   'omnivoice-clone': 'Read with a personal voice preset. Voice samples and narration stay on this device. Requires WebGPU with fp16.',
 });

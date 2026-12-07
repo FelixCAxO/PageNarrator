@@ -9,6 +9,11 @@ import {
   startReadFromToolbarPopup,
 } from './extension-fixture.js';
 import { KOKORO_DOWNLOAD_PREFIX, openRoutedReaderEngine, routeKokoroModelFiles } from './kokoro-download-fixture.js';
+import { PRONUNCIATION_CACHE, PRONUNCIATION_SOURCES, PRONUNCIATION_TABLE } from '../../src/tts/kokoro/pronunciation-data.js';
+
+const DICTIONARY_URLS = PRONUNCIATION_SOURCES.map(file => file.url).sort();
+// The two downloaded dictionaries plus the compiled table cached under its local key.
+const CACHED_PRONUNCIATION_URLS = [...DICTIONARY_URLS, PRONUNCIATION_TABLE.url].sort();
 
 const RUN_REAL_MODEL = /^(1|true|yes)$/i.test(process.env.PN_E2E_REAL_MODEL || '');
 const LIVE_MODEL_DOWNLOAD = /^(1|true|yes)$/i.test(process.env.PN_E2E_LIVE_MODEL_DOWNLOAD || '');
@@ -43,6 +48,30 @@ test('does not download voices while idle and offers retry after an uncached off
     await popup.locator('#popup-setup-start').click();
     await expect.poll(() => downloads.requests.length).toBeGreaterThan(failedRequestCount);
     await expect(popup.locator('#popup-setup-start')).toHaveText('Retry', { timeout: 30_000 });
+  } finally {
+    await cleanup();
+  }
+});
+
+test('retries setup when only the GitHub pronunciation dictionaries are unreachable', async ({}, testInfo) => {
+  test.skip(!RUN_REAL_MODEL, 'Set PN_E2E_REAL_MODEL=1 for real synthesis with fixture-replayed model downloads.');
+  test.setTimeout(6 * 60_000);
+  const { context, cleanup } = await launchExtensionContext({ testInfo });
+  try {
+    const downloads = await routeKokoroModelFiles(context);
+    downloads.setDictionariesOffline(true);
+    await seedRealTtsFlowFlags(context, { playbackSettings });
+    await openRoutedReaderEngine(context);
+    const popup = await openExtensionPage(context, 'popup');
+    await popup.locator('#popup-setup-start').click();
+    await expect(popup.locator('#popup-setup-start')).toHaveText('Retry', { timeout: 4 * 60_000 });
+    expect(new Set(downloads.dictionaryRequests).size).toBeGreaterThan(0);
+    expect(await cachedDictionaryUrls(popup)).toEqual([]);
+
+    downloads.setDictionariesOffline(false);
+    await popup.locator('#popup-setup-start').click();
+    await expect(popup.locator('#popup-setup')).toBeHidden({ timeout: 4 * 60_000 });
+    expect(await cachedDictionaryUrls(popup)).toEqual(CACHED_PRONUNCIATION_URLS);
   } finally {
     await cleanup();
   }
@@ -86,6 +115,8 @@ test('downloads a voice, survives an offline browser restart, and recovers after
     const cacheUrls = await cachedModelUrls(popup);
     expect(cacheUrls).toContain(`${KOKORO_DOWNLOAD_PREFIX}onnx/model_quantized.onnx`);
     expect(cacheUrls).toContain(`${KOKORO_DOWNLOAD_PREFIX}voices/af_heart.bin`);
+    expect([...new Set(downloads.dictionaryRequests)].sort()).toEqual(DICTIONARY_URLS);
+    expect(await cachedDictionaryUrls(popup)).toEqual(CACHED_PRONUNCIATION_URLS);
     await popup.close();
 
     const pdf = await openPdfViewer(context, 'single-column.pdf');
@@ -125,6 +156,7 @@ test('downloads a voice, survives an offline browser restart, and recovers after
     const second = await waitForFinishedAudio(restartedContext);
     expect(second.audioEvents).toBeGreaterThan(0);
     expect(offlineDownloads.requests, 'cached model and voice should not retry any remote request after browser restart').toEqual([]);
+    expect(offlineDownloads.dictionaryRequests, 'cached pronunciation dictionaries should not be requested after browser restart').toEqual([]);
     expect(remoteCodeRequests, 'executable JavaScript and WASM must stay inside the extension').toEqual([]);
 
     await engine.evaluate(async () => {
@@ -176,6 +208,10 @@ test('downloads a voice, survives an offline browser restart, and recovers after
     await cleanup();
   }
 });
+
+async function cachedDictionaryUrls(page) {
+  return page.evaluate(async name => (await (await caches.open(name)).keys()).map(request => request.url).sort(), PRONUNCIATION_CACHE);
+}
 
 async function cachedModelUrls(page) {
   return page.evaluate(async () => {

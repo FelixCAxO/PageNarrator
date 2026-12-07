@@ -13,14 +13,7 @@ website/public/assets/home-*.css text eol=lf
 # Hash-pinned third-party data and notices retain upstream bytes and whitespace.
 engines/vendor/pdf-cmaps/** -text whitespace=-blank-at-eol,-blank-at-eof
 engines/vendor/pdf-data/** -text whitespace=-blank-at-eol,-blank-at-eof
-engines/vendor/pdf-glyphs/** -text whitespace=-blank-at-eol,-blank-at-eof
 engines/vendor/pdf-unicode/** -text whitespace=-blank-at-eol,-blank-at-eof
-engines/vendor/pdf-symbols/** -text whitespace=-blank-at-eol,-blank-at-eof
 engines/vendor/pronunciation/** -text whitespace=-blank-at-eol,-blank-at-eof
-engines/vendor/ocr-data/** -text whitespace=-blank-at-eol,-blank-at-eof
-extension/public/assets/ocr/english-lstm-COPYING.txt -text whitespace=-blank-at-eol,-blank-at-eof
-extension/public/legal/Font-Awesome-LICENSE.txt -text whitespace=-blank-at-eol,-blank-at-eof
-extension/public/legal/MarVoSym-OFL.txt -text whitespace=-blank-at-eol,-blank-at-eof
-extension/public/legal/PDF-Symbols-NOTICE.txt -text whitespace=-blank-at-eol,-blank-at-eof
 extension/public/legal/Boson-Higgs-Audio-2-LICENSE.txt -text whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
 extension/public/legal/Meta-Llama-3-LICENSE.txt -text whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab

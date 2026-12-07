@@ -56,11 +56,11 @@ export function createPdfOcrUnwarp(runtime) {
       })();
       const ort = await engine;
       const verify = createVerifier(worker);
-      detector ||= ort.InferenceSession.create(runtime.getURL('assets/ocr/tiny-det.onnx'), { executionProviders: ['webgpu'] });
+      detector ||= ort.InferenceSession.create(runtime.getURL('assets/ocr/line-detector.onnx'), { executionProviders: ['webgpu'] });
       const boxes = await detectPdfOcrLines(source, ort, await detector);
       if (!boxes.length) return null;
-      recognizer ||= ort.InferenceSession.create(runtime.getURL('assets/ocr/small-rec.onnx'), { executionProviders: ['webgpu'] });
-      dictionary ||= fetch(runtime.getURL('assets/ocr/small-rec-alphabet.json')).then(response => { if (!response.ok) throw new Error('OCR dictionary unavailable'); return response.json(); });
+      recognizer ||= ort.InferenceSession.create(runtime.getURL('assets/ocr/line-recognizer.onnx'), { executionProviders: ['webgpu'] });
+      dictionary ||= fetch(runtime.getURL('assets/ocr/line-recognizer-alphabet.json')).then(response => { if (!response.ok) throw new Error('OCR dictionary unavailable'); return response.json(); });
       void recognizer.catch(() => null);
       void dictionary.catch(() => null);
       if (boxes.length < 20 || boxes.highResolutionRetry) {
@@ -72,7 +72,7 @@ export function createPdfOcrUnwarp(runtime) {
       const width = Math.min(source.width - left, Math.ceil(bounds.right) - left);
       const height = Math.min(source.height - top, Math.ceil(bounds.bottom) - top);
       if (width < 2 || height < 2) return null;
-      correction ||= ort.InferenceSession.create(runtime.getURL('assets/ocr/uvdoc.onnx'), { executionProviders: ['webgpu'] });
+      correction ||= ort.InferenceSession.create(runtime.getURL('assets/ocr/page-unwarp.onnx'), { executionProviders: ['webgpu'] });
       void correction.catch(() => null);
       const border = Math.ceil(Math.max(width, height) * 0.15);
       const pw = width + 2 * border, ph = height + 2 * border;
@@ -90,10 +90,12 @@ export function createPdfOcrUnwarp(runtime) {
       if (image.data.length !== count * 3 || raw.dims.join(',') !== '1,2,45,31') throw new Error('Invalid OCR unwarp output');
       const grid = { data: raw.data, width: 31, height: 45, sourceWidth: canvas.width, sourceHeight: canvas.height,
         outputWidth: canvas.width, outputHeight: canvas.height };
-      unpackRgb(image.data, pixels.data);
-      context.putImageData(pixels, 0, 0);
+      // A flat page needs no correction, and resampling it only blurs the text: keep the source pixels
+      // when every grid node already sits within 1.5% of the frame from its own position.
+      if (isIdentityOcrGrid(raw.data, grid.width, grid.height)) grid.data = identityOcrGrid(grid.width, grid.height);
+      else { unpackRgb(image.data, pixels.data); context.putImageData(pixels, 0, 0); }
       if (!await ready || closed) return null;
-      detector ||= ort.InferenceSession.create(runtime.getURL('assets/ocr/tiny-det.onnx'), { executionProviders: ['webgpu'] });
+      detector ||= ort.InferenceSession.create(runtime.getURL('assets/ocr/line-detector.onnx'), { executionProviders: ['webgpu'] });
       const lines = await recognizePdfOcrDetectedLines(canvas, ort, await detector, await recognizer, await dictionary, () => closed, null, verify);
       if (!lines) return null;
       const map = (box, baseline = false) => {
@@ -123,6 +125,22 @@ export function createPdfOcrUnwarp(runtime) {
       })();
     },
   };
+}
+
+/** Sampling grid [2, height, width] (x plane, then y plane) in -1..1 that maps every node to itself. */
+export function identityOcrGrid(width, height) {
+  const data = new Float32Array(2 * width * height);
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    data[y * width + x] = -1 + 2 * x / (width - 1); data[width * height + y * width + x] = -1 + 2 * y / (height - 1);
+  }
+  return data;
+}
+
+export function isIdentityOcrGrid(data, width, height, tolerance = 0.03) {
+  const identity = identityOcrGrid(width, height);
+  if (data.length !== identity.length) return false;
+  for (let i = 0; i < identity.length; i++) if (!(Math.abs(data[i] - identity[i]) <= tolerance)) return false;
+  return true;
 }
 
 export function findOcrPaperInPixels(data, { photographOnly = false } = {}) {

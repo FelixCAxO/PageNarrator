@@ -20,7 +20,7 @@ const modelMode = kokoroProbeModelMode();
 const captureIndex = process.argv.indexOf('--capture-kernels'), captureDirectory = captureIndex < 0 ? null : resolve(process.argv[captureIndex + 1]);
 const captureOperationsIndex = process.argv.indexOf('--capture-operations');
 const captureOperations = new Set(captureOperationsIndex < 0 ? ['pn_kokoro_conv_integer'] : process.argv[captureOperationsIndex + 1].split(','));
-if ([...captureOperations].some(name => !['pn_kokoro_conv_integer', 'pn_kokoro_matmul_integer', 'pn_ocr_binary', 'pn_kokoro_integer_binary', 'pn_kokoro_dynamic_quantize', 'pn_kokoro_snake'].includes(name))) throw new Error('Unsupported diagnostic capture operation.');
+if ([...captureOperations].some(name => !['pn_kokoro_conv_integer', 'pn_kokoro_matmul_integer', 'pn_ocr_binary', 'pn_kokoro_integer_binary', 'pn_kokoro_dynamic_quantize', 'pn_kokoro_snake', 'pn_kokoro_conv_transpose'].includes(name))) throw new Error('Unsupported diagnostic capture operation.');
 const outputIndex = process.argv.indexOf('--output'), outputFile = outputIndex < 0 ? fileURLToPath(new URL(`../../artifacts/engines/kokoro-cpu-${fp32 ? 'fp32-' : ''}model${modelMode === 'production' ? '-production' : ''}.json`, import.meta.url)) : resolve(process.argv[outputIndex + 1]);
 if (captureDirectory && (outputIndex < 0 || !profile || !quick)) throw new Error('Kernel capture requires --quick --profile and a separate --output.');
 await requireNewKokoroProbeReport(outputFile);
@@ -83,7 +83,7 @@ try {
   const model = await verified(fp32 ? 'onnx/model.onnx' : 'onnx/model_quantized.onnx'); report.modelSha256 = createHash('sha256').update(model).digest('hex');
   const tokenizer = createKokoroTokenizer(JSON.parse(await verified('tokenizer.json')), JSON.parse(await verified('tokenizer_config.json')));
   phonemizer = await createEnglishPhonemizer({ wasmBinary: await readFile(new URL('../../extension/public/assets/phonemizer/english.wasm', import.meta.url)),
-    pronunciationData: await readFile(new URL('../../extension/public/assets/phonemizer/pronunciations.bin', import.meta.url)) });
+    pronunciationData: await readFile(new URL('../../.cache/pronunciation/pronunciations.bin', import.meta.url)) });
   const prepared = await prepareKokoroProbeModel(model, modelMode), probeModel = prepared.bytes;
   report.phaseCorrection = prepared.phaseCorrection;
   report.comparedModelSha256 = createHash('sha256').update(probeModel).digest('hex');

@@ -157,7 +157,7 @@ void test('homepage retains font request, image, links, copy, and zero scripts',
   assert.match(html, /<img src="\/assets\/home-hero-1280-[a-f0-9]{12}\.webp"/);
   assert.doesNotMatch(html, /<script\b|\bloading="lazy"/i);
   assert.equal((html.match(/<h1>/g) || []).length, 1);
-  assert.equal((html.match(/<a\b/g) || []).length, 46);
+  assert.equal((html.match(/<a\b/g) || []).length, 47);
 });
 
 void test('safe minimization beats both baseline and unpruned minification on fixed bytes', async () => {

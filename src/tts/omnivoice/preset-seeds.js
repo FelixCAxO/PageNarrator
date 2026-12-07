@@ -5,8 +5,6 @@
 const VOICES = {
   "bg": {
     "female": [
-      ["bg-fleurs-12898754007605018991",42],
-      ["bg-fleurs-15682190588578781853",43],
       ["bg-mozillacommonvoice170-cv17303d2c9ca27554ee",44,{"speed":1.36}],
       ["bg-mozillacommonvoice170-cv17989010add98ad0be",45,{"speed":1.29}],
       ["bg-mozillacommonvoice170-cv17792677a01dc790d3",46,{"speed":1.2}],
@@ -21,8 +19,6 @@ const VOICES = {
       ["bg-mozillacommonvoice170-cv17e3a0ef178edc1542",55]
     ],
     "male": [
-      ["bg-fleurs-13983187550217785107",49],
-      ["bg-fleurs-4156071234738793489",42],
       ["bg-mozillacommonvoice170-cv178c9f2a01430a61fa",44,{"speed":1.27}],
       ["bg-mozillacommonvoice170-cv170fdc637b2e2c9dc5",45],
       ["bg-mozillacommonvoice170-cv179a8188b712be10b6",46],
@@ -39,8 +35,6 @@ const VOICES = {
   },
   "yue": {
     "female": [
-      ["yue-spice-vf26a",42],
-      ["yue-fleurs-2962068709525015049",43,{"speed":1.19}],
       ["yue-mozillacommonvoice170-cv17e0a5121c26ba356e",44],
       ["yue-mozillacommonvoice170-cv1758da74b90d67e9c7",45],
       ["yue-mozillacommonvoice170-cv175894ac232017b71b",46],
@@ -54,13 +48,6 @@ const VOICES = {
       ["yue-mozillacommonvoice170-cv17c2b7f2589387693b",54]
     ],
     "male": [
-      ["yue-spice-vm34a",44,{"numStep":32,"genderCue":false}],
-      ["yue-fleurs-1692974444648173358",42,{"speed":0.81}],
-      ["yue-spice-vm21e",44,{"speed":0.84}],
-      ["yue-spice-vm22b",45,{"speed":0.81}],
-      ["yue-spice-vm21b",46],
-      ["yue-spice-vm19b",47],
-      ["yue-spice-vm21c",48,{"speed":0.8}],
       ["yue-mozillacommonvoice170-cv17936ef46933074cae",49,{"speed":1.16}],
       ["yue-mozillacommonvoice170-cv1711f0bed3e75d310e",50],
       ["yue-mozillacommonvoice170-cv17c4a30c49b6a247e7",51],
@@ -75,24 +62,13 @@ const VOICES = {
   },
   "zh": {
     "female": [
-      ["zh-fleurs-12537777433733171491",43,{"numStep":32,"genderCue":false}],
       ["zh-mozillacommonvoice170-cv1799a1d84609cd245d",43],
       ["zh-mozillacommonvoice170-cv1707853aff56fd2417",44],
-      ["zh-aishellaishell3-aishell3ssb0717",45,{"speed":1.36}],
-      ["zh-aishellaishell3-aishell3ssb0711",46],
-      ["zh-aishellaishell3-aishell3ssb0149",47,{"speed":1.21}],
-      ["zh-aishellaishell3-aishell3ssb0427",48],
-      ["zh-aishellaishell3-aishell3ssb0702",49],
       ["zh-mozillacommonvoice170-cv176e0107f89b5a7305",50,{"speed":1.27}],
       ["zh-mozillacommonvoice170-cv177005e4a95ed1b37e",51],
-      ["zh-aishellaishell3-aishell3ssb0632",52],
-      ["zh-aishellaishell3-aishell3ssb0122",53],
-      ["zh-mozillacommonvoice170-cv178625a56cc9ca339d",54],
-      ["zh-aishellaishell3-aishell3ssb0760",55]
+      ["zh-mozillacommonvoice170-cv178625a56cc9ca339d",54]
     ],
     "male": [
-      ["zh-fleurs-992659465919852316",44,{"genderCue":false}],
-      ["zh-fleurs-7682715438864355734",42],
       ["zh-mozillacommonvoice170-cv17fcbaca9041975cd6",44],
       ["zh-mozillacommonvoice170-cv17783b22624bf31df2",45],
       ["zh-mozillacommonvoice170-cv1704a991aeafc9e1f0",46],
@@ -100,7 +76,6 @@ const VOICES = {
       ["zh-mozillacommonvoice170-cv17995e1c2c5d75742a",48,{"speed":1.21}],
       ["zh-mozillacommonvoice170-cv17d45d5dd2fe3541bb",49],
       ["zh-mozillacommonvoice170-cv170d48604a632aca4c",50],
-      ["zh-aishellaishell3-aishell3ssb0535",51],
       ["zh-mozillacommonvoice170-cv17d84f915d20ce0132",52],
       ["zh-mozillacommonvoice170-cv17f568262f3bc3cc5f",53],
       ["zh-mozillacommonvoice170-cv177be0c54810e54d79",54,{"speed":1.23}],
@@ -109,8 +84,6 @@ const VOICES = {
   },
   "cs": {
     "female": [
-      ["cs-fleurs-14536093113429142871",42],
-      ["cs-fleurs-14936222044983613859",43],
       ["cs-mozillacommonvoice170-cv17c12c0861be88f151",44,{"speed":1.19}],
       ["cs-mozillacommonvoice170-cv170f80d4443ecf7831",45],
       ["cs-mozillacommonvoice170-cv17ad6e81a308af0180",46],
@@ -124,10 +97,6 @@ const VOICES = {
       ["cs-mozillacommonvoice170-cv17027fb791728a5023",54]
     ],
     "male": [
-      ["cs-fleurs-6047086111608008782",42],
-      ["cs-fleurs-2452216240971226459",43],
-      ["cs-fleurs-1411921683305833534",44],
-      ["cs-fleurs-6890255835726280583",45],
       ["cs-mozillacommonvoice170-cv176aed4fa7386ac545",46,{"speed":1.22}],
       ["cs-mozillacommonvoice170-cv17e61b22a150ec20d8",47,{"speed":1.18}],
       ["cs-mozillacommonvoice170-cv1746ad490921fe678f",48],
@@ -142,7 +111,6 @@ const VOICES = {
   },
   "da": {
     "female": [
-      ["da-fleurs-9533450619202807788",42],
       ["da-mozillacommonvoice170-cv17ccd69791bc921a75",43],
       ["da-mozillacommonvoice170-cv172970e5fa6d7571ef",44],
       ["da-mozillacommonvoice170-cv1765a328f32dd00ce0",45],
@@ -158,9 +126,6 @@ const VOICES = {
       ["da-alexandrainstnstda-nstda40",55]
     ],
     "male": [
-      ["da-fleurs-12545299339339279990",42],
-      ["da-fleurs-1048472247074616639",43],
-      ["da-fleurs-15368001066733394198",44,{"speed":1.16}],
       ["da-mozillacommonvoice170-cv1768ba03668d752bac",45],
       ["da-alexandrainstnstda-nstda37",46],
       ["da-alexandrainstnstda-nstda45",47],
@@ -178,10 +143,6 @@ const VOICES = {
   },
   "nl": {
     "female": [
-      ["nl-fleurs-16898585041416078988",42,{"speed":1.25}],
-      ["nl-fleurs-16650834360449585051",43],
-      ["nl-fleurs-69489898576527419",44],
-      ["nl-fleurs-10845532643528031480",45],
       ["nl-mozillacommonvoice170-cv17493a95c46abb885f",46,{"speed":1.24}],
       ["nl-mozillacommonvoice170-cv173415355cbf53f3f6",47,{"speed":1.2}],
       ["nl-mozillacommonvoice170-cv178544066563ecd225",48,{"speed":1.29}],
@@ -190,13 +151,9 @@ const VOICES = {
       ["nl-mozillacommonvoice170-cv17c247a392c272fd64",51,{"speed":1.36}],
       ["nl-mozillacommonvoice170-cv17cec08c6881ab12c0",52,{"speed":1.35}],
       ["nl-mozillacommonvoice170-cv179e4588307c714e24",53,{"speed":1.25}],
-      ["nl-mozillacommonvoice170-cv17592f8f97f8e234f8",54,{"speed":1.32}],
-      ["nl-facebookmultilinguallibrispeech-mls3798",55]
+      ["nl-mozillacommonvoice170-cv17592f8f97f8e234f8",54,{"speed":1.32}]
     ],
     "male": [
-      ["nl-fleurs-12950117931319995236",42],
-      ["nl-fleurs-2675882289336990900",43],
-      ["nl-facebookmultilinguallibrispeech-mls11290",44,{"speed":1.29}],
       ["nl-mozillacommonvoice170-cv17408fafa376ff45ca",45],
       ["nl-mozillacommonvoice170-cv172c71f43b43e2365d",46,{"speed":1.19}],
       ["nl-mozillacommonvoice170-cv17288f9c13d9973823",47,{"speed":1.21}],
@@ -205,43 +162,37 @@ const VOICES = {
       ["nl-mozillacommonvoice170-cv175f2175195bc3ba9e",50,{"speed":1.39}],
       ["nl-mozillacommonvoice170-cv17cdd10f681f8a0c4d",51],
       ["nl-mozillacommonvoice170-cv17f2a14cbb16ef8843",52,{"speed":1.38}],
-      ["nl-mozillacommonvoice170-cv17a36705f6cdc49095",53,{"speed":1.26}],
-      ["nl-facebookmultilinguallibrispeech-mls4396",54]
+      ["nl-mozillacommonvoice170-cv17a36705f6cdc49095",53,{"speed":1.26}]
     ]
   },
   "en": {
     "female": [
-      ["en-librittsr-3853",43],
-      ["en-librittsr-8842",46],
-      ["en-librittsr-1988",44],
-      ["en-librittsr-84",42],
-      ["en-librittsr-2277",49],
-      ["en-librittsr-5895",45],
-      ["en-librittsr-6319",51],
-      ["en-librittsr-1919",47],
-      ["en-librittsr-1462",50],
-      ["en-librittsr-1221",52],
-      ["en-librittsr-237",53],
-      ["en-librittsr-1284",54],
-      ["en-librittsr-5683",55]
+      ["en-female-gen-2cdb1df2bfdb",42],
+      ["en-female-gen-2b1ec561a597",43],
+      ["en-female-gen-0eb9b264d102",44],
+      ["en-female-gen-e4aee37f8129",45],
+      ["en-female-gen-bd05b87ee682",46],
+      ["en-female-gen-7f7f028b193b",47],
+      ["en-female-gen-5ccf17e2521a",48],
+      ["en-female-gen-2d2accbf4e17",49],
+      ["en-female-gen-02ed2109f462",50],
+      ["en-female-gen-f4410f067052",51]
     ],
     "male": [
-      ["en-librittsr-2086",44],
-      ["en-librittsr-174",46],
-      ["en-librittsr-5536",46],
-      ["en-librittsr-2078",45],
-      ["en-librittsr-3000",48],
-      ["en-librittsr-2803",51],
-      ["en-librittsr-6241",49],
-      ["en-librittsr-1089",52],
-      ["en-librittsr-7729",53],
-      ["en-librittsr-1320",54]
+      ["en-male-gen-4bf0d284333d",42],
+      ["en-male-gen-d5c08d8a23e4",43],
+      ["en-male-gen-827a96454ac7",44],
+      ["en-male-gen-4a191daf1ba8",45],
+      ["en-male-gen-27fcf08bddd3",46],
+      ["en-male-gen-d30914c2597c",47],
+      ["en-male-gen-a4286a9f92ef",48],
+      ["en-male-gen-8a50a6afc9e3",49],
+      ["en-male-gen-a9daae0408bd",50],
+      ["en-male-gen-22ffe444b428",51]
     ]
   },
   "fi": {
     "female": [
-      ["fi-fleurs-2259110497064977018",42],
-      ["fi-fleurs-8911900001315641313",43],
       ["fi-mozillacommonvoice170-cv1787aef0b1b2157484",44,{"speed":1.33}],
       ["fi-mozillacommonvoice170-cv17f5c4d04e1dbb74d5",45],
       ["fi-mozillacommonvoice170-cv1766f9d74e41d4fb32",46],
@@ -253,7 +204,6 @@ const VOICES = {
       ["fi-mozillacommonvoice170-cv17e7b53b04522f9721",52,{"speed":1.24}]
     ],
     "male": [
-      ["fi-fleurs-11654751020623127192",42,{"speed":0.8}],
       ["fi-mozillacommonvoice170-cv1786d804a3a3ab5d0e",43,{"speed":1.39}],
       ["fi-mozillacommonvoice170-cv17dd9a2cb498a77f54",44],
       ["fi-mozillacommonvoice170-cv17efafce615d13af4b",45,{"speed":1.21}],
@@ -267,34 +217,24 @@ const VOICES = {
   },
   "fr": {
     "female": [
-      ["fr-fleurs-6873185443459606163",42],
       ["fr-mozillacommonvoice170-cv171add442df8835860",43],
-      ["fr-facebookmultilinguallibrispeech-mls12080",44],
       ["fr-mozillacommonvoice170-cv171d2cb613544a390c",45],
       ["fr-mozillacommonvoice170-cv173dbf83e276b68b6e",46,{"speed":1.22}],
-      ["fr-facebookmultilinguallibrispeech-mls10087",47],
       ["fr-mozillacommonvoice170-cv1744b9fad5303dc082",48,{"speed":1.2}],
       ["fr-mozillacommonvoice170-cv1721ee027e922e85a2",49],
       ["fr-mozillacommonvoice170-cv179948dddce7390f30",50],
       ["fr-mozillacommonvoice170-cv174e60b270e877e18f",51,{"speed":1.28}],
       ["fr-mozillacommonvoice170-cv174de61e028adc4746",52],
-      ["fr-facebookmultilinguallibrispeech-mls12205",53],
       ["fr-mozillacommonvoice170-cv17fd99b3963d7953d5",54,{"speed":1.19}],
       ["fr-mozillacommonvoice170-cv17113b97be60c3e56d",55,{"speed":1.16}]
     ],
     "male": [
-      ["fr-fleurs-11257365035961013904",47],
-      ["fr-fleurs-9404088918981047258",43],
-      ["fr-fleurs-16940649218134396884",44],
       ["fr-mozillacommonvoice170-cv17d156dc114f132e43",45,{"speed":0.8}],
       ["fr-mozillacommonvoice170-cv1781b12819cbc17743",46],
-      ["fr-facebookmultilinguallibrispeech-mls6318",47],
-      ["fr-facebookmultilinguallibrispeech-mls2216",48],
       ["fr-mozillacommonvoice170-cv1773d808c3d139edfe",49,{"speed":1.16}],
       ["fr-mozillacommonvoice170-cv173980e61bf04e23ef",50,{"speed":1.24}],
       ["fr-mozillacommonvoice170-cv1759c33cd2c8267994",51],
       ["fr-mozillacommonvoice170-cv177bc54bb85fd2a400",52],
-      ["fr-facebookmultilinguallibrispeech-mls9834",53],
       ["fr-mozillacommonvoice170-cv177d9ff9d31e9547ba",54,{"speed":1.35}],
       ["fr-mozillacommonvoice170-cv1731823782260585f2",55],
       ["fr-mozillacommonvoice170-cv1757bf91ba4bcd0e4e",56,{"speed":0.85}],
@@ -303,43 +243,22 @@ const VOICES = {
   },
   "de": {
     "female": [
-      ["de-fleurs-12948061938074189069",42],
-      ["de-fleurs-8513687017410116413",43],
-      ["de-fleurs-12362357040013214533",44],
-      ["de-fleurs-13865180044818252492",45],
-      ["de-facebookmultilinguallibrispeech-mls3277",46],
-      ["de-facebookmultilinguallibrispeech-mls7120",47,{"speed":1.24}],
-      ["de-facebookmultilinguallibrispeech-mls6067",48],
-      ["de-facebookmultilinguallibrispeech-mls8223",49],
       ["de-mozillacommonvoice170-cv176a1ae1cd01931983",50,{"speed":1.26}],
-      ["de-facebookmultilinguallibrispeech-mls7261",51],
       ["de-mozillacommonvoice170-cv17f63789fe0ba871d8",52,{"speed":1.19}],
-      ["de-facebookmultilinguallibrispeech-mls7406",53],
-      ["de-facebookmultilinguallibrispeech-mls8450",54],
-      ["de-mozillacommonvoice170-cv17eda492fc59e12a61",55],
-      ["de-facebookmultilinguallibrispeech-mls2974",56]
+      ["de-mozillacommonvoice170-cv17eda492fc59e12a61",55]
     ],
     "male": [
-      ["de-fleurs-2131584153538555376",42],
-      ["de-fleurs-8878653112312761926",43],
-      ["de-fleurs-14242349704652588546",44,{"speed":1.17}],
       ["de-mozillacommonvoice170-cv1703097ec6c2e55e85",45],
       ["de-mozillacommonvoice170-cv1711f0417bd01c37df",46],
       ["de-mozillacommonvoice170-cv1798b30ac123f79ed1",47,{"speed":1.25}],
-      ["de-facebookmultilinguallibrispeech-mls3040",48],
-      ["de-facebookmultilinguallibrispeech-mls145",49,{"speed":1.3}],
-      ["de-facebookmultilinguallibrispeech-mls1054",50,{"speed":1.34}],
       ["de-mozillacommonvoice170-cv17211bb3d1577c159a",51],
-      ["de-facebookmultilinguallibrispeech-mls7002",52],
       ["de-mozillacommonvoice170-cv17c9a262715f177815",53,{"speed":1.19}],
       ["de-mozillacommonvoice170-cv17af91ed23b9a55d30",54],
-      ["de-facebookmultilinguallibrispeech-mls8743",55],
       ["de-mozillacommonvoice170-cv17e58b4b989dd95543",56,{"speed":1.32}]
     ]
   },
   "el": {
     "female": [
-      ["el-fleurs-7243421435363379783",42],
       ["el-mozillacommonvoice170-cv17670c12745df58936",43,{"speed":1.39}],
       ["el-mozillacommonvoice170-cv172f21ccb06d3d8a82",44,{"speed":1.35}],
       ["el-mozillacommonvoice170-cv1724fff3fb646bad33",45],
@@ -352,7 +271,6 @@ const VOICES = {
       ["el-mozillacommonvoice170-cv172333858c6601053e",52,{"speed":1.17}]
     ],
     "male": [
-      ["el-fleurs-11798056014130489952",42,{"speed":0.8}],
       ["el-mozillacommonvoice170-cv17d7265aa8270f2956",43,{"speed":1.19}],
       ["el-mozillacommonvoice170-cv17c8613243597c76d4",44,{"speed":1.25}],
       ["el-mozillacommonvoice170-cv17a3d0a0ac94cb4ef9",45],
@@ -366,23 +284,18 @@ const VOICES = {
   },
   "he": {
     "female": [
-      ["he-fleurs-17380040159923745759",43],
-      ["he-fleurs-9798020529398406348",42],
-      ["he-fleurs-18331937632307309113",43],
-      ["he-mozillacommonvoice170-cv171a56e6508d6a1a5a",45,{"speed":1.21}]
+      ["he-mozillacommonvoice170-cv171a56e6508d6a1a5a",45,{"speed":1.21}],
+      ["he-female-gen-9f4d6da5093b",46],
+      ["he-female-gen-5ec7b11aa2f1",47]
     ],
     "male": [
-      ["he-fleurs-13849480130716406387",51],
-      ["he-fleurs-3943837068853125333",42],
-      ["he-fleurs-12370683930082511358",43],
-      ["he-fleurs-4595358410508397985",44,{"speed":0.85}],
       ["he-mozillacommonvoice170-cv17281c3cf84bbed9fb",46],
-      ["he-mozillacommonvoice170-cv17b97aca0f59f18871",47]
+      ["he-mozillacommonvoice170-cv17b97aca0f59f18871",47],
+      ["he-male-gen-c1ae2d365126",48]
     ]
   },
   "hi": {
     "female": [
-      ["hi-fleurs-7102476881864435711",42,{"speed":0.8}],
       ["hi-mozillacommonvoice170-cv178525f36954391ad7",43,{"speed":1.22}],
       ["hi-mozillacommonvoice170-cv1713b72f7b7cca925b",44,{"speed":1.32}],
       ["hi-mozillacommonvoice170-cv172b0295a46df33cca",45],
@@ -390,8 +303,6 @@ const VOICES = {
       ["hi-mozillacommonvoice170-cv17ea8ef3168cd29cf3",47,{"speed":1.16}]
     ],
     "male": [
-      ["hi-fleurs-10769152509110502346",42,{"speed":0.8}],
-      ["hi-fleurs-1487893749760096307",43,{"speed":0.8}],
       ["hi-mozillacommonvoice170-cv171ab26689a68e6aeb",44,{"speed":1.23}],
       ["hi-mozillacommonvoice170-cv17ec293248c910c280",45,{"speed":1.16}],
       ["hi-mozillacommonvoice170-cv171a94dffb861da3c8",46],
@@ -401,10 +312,6 @@ const VOICES = {
   },
   "hu": {
     "female": [
-      ["hu-fleurs-6984950541147439280",42],
-      ["hu-fleurs-2153952781282100771",43],
-      ["hu-fleurs-3554982514383477547",44],
-      ["hu-fleurs-8177902971151862141",45],
       ["hu-mozillacommonvoice170-cv17fda15d78cdb7d80d",46],
       ["hu-mozillacommonvoice170-cv17e1d6e44631a441ad",47],
       ["hu-mozillacommonvoice170-cv17a3371f79bd4bfd62",48],
@@ -416,10 +323,6 @@ const VOICES = {
       ["hu-mozillacommonvoice170-cv175cea9f68b28c83e9",54]
     ],
     "male": [
-      ["hu-fleurs-12150709480667617570",45,{"genderCue":false}],
-      ["hu-fleurs-15846723748635680060",49,{"numStep":32,"genderCue":false}],
-      ["hu-fleurs-13311640227635870019",43],
-      ["hu-fleurs-2497167204572370035",45],
       ["hu-mozillacommonvoice170-cv17fbd1ea6f2569c318",46],
       ["hu-mozillacommonvoice170-cv17f422b1695a466d84",47,{"speed":1.16}],
       ["hu-mozillacommonvoice170-cv179ed747e7fb668c31",48],
@@ -433,40 +336,32 @@ const VOICES = {
   },
   "is": {
     "female": [
-      ["is-fleurs-10328255372930020604",42],
-      ["is-fleurs-15586167695023675319",43],
-      ["is-fleurs-12484621003105463283",44],
-      ["is-languageandvoicelabsamromurasr-samromur000277",45,{"speed":1.21}],
-      ["is-languageandvoicelabsamromurasr-samromur001211",46],
-      ["is-languageandvoicelabsamromurasr-samromur001693",47],
-      ["is-languageandvoicelabsamromurasr-samromur004137",48,{"speed":1.21}],
-      ["is-languageandvoicelabsamromurasr-samromur000217",49,{"speed":1.25}],
-      ["is-languageandvoicelabsamromurasr-samromur003546",50],
-      ["is-languageandvoicelabsamromurasr-samromur001066",51],
-      ["is-languageandvoicelabsamromurasr-samromur003677",52],
-      ["is-languageandvoicelabsamromurasr-samromur001364",53],
-      ["is-languageandvoicelabsamromurasr-samromur002876",54]
+      ["is-female-gen-bc79db0e2bcc",42],
+      ["is-female-gen-ce45fcad2c88",43],
+      ["is-female-gen-8c65c29206cd",44],
+      ["is-female-gen-3845b450eff6",45],
+      ["is-female-gen-644d8c18eda1",46],
+      ["is-female-gen-3fbb629b32a9",47],
+      ["is-female-gen-15b83855cef0",48],
+      ["is-female-gen-969883bffa6a",49],
+      ["is-female-gen-d2c9d65f1e29",50],
+      ["is-female-gen-33222b408abd",51]
     ],
     "male": [
-      ["is-fleurs-13861060637840771408",46],
-      ["is-fleurs-4392328372756014941",48],
-      ["is-fleurs-12942787810365904815",43,{"speed":0.8}],
-      ["is-languageandvoicelabsamromurasr-samromur007239",45],
-      ["is-languageandvoicelabsamromurasr-samromur004388",46],
-      ["is-languageandvoicelabsamromurasr-samromur009313",47,{"speed":1.37}],
-      ["is-languageandvoicelabsamromurasr-samromur008890",48],
-      ["is-languageandvoicelabsamromurasr-samromur007509",49],
-      ["is-languageandvoicelabsamromurasr-samromur004484",50,{"speed":1.18}],
-      ["is-languageandvoicelabsamromurasr-samromur007233",51,{"speed":1.33}],
-      ["is-languageandvoicelabsamromurasr-samromur009161",52,{"speed":1.21}],
-      ["is-languageandvoicelabsamromurasr-samromur002433",53,{"speed":1.16}]
+      ["is-male-gen-84f4f5941063",42],
+      ["is-male-gen-6bf6c41694e6",43],
+      ["is-male-gen-0b9db903fbb0",44],
+      ["is-male-gen-fa5fd4953976",45],
+      ["is-male-gen-6d6380cedf1e",46],
+      ["is-male-gen-04769d4e42d6",47],
+      ["is-male-gen-91fb6c836e84",48],
+      ["is-male-gen-c8d030d6018d",49],
+      ["is-male-gen-2a68d2c8c643",50],
+      ["is-male-gen-b7c9b915b3fb",51]
     ]
   },
   "id": {
     "female": [
-      ["id-fleurs-17601915410797711678",42],
-      ["id-fleurs-11016736324909711832",42,{"speed":0.84}],
-      ["id-fleurs-11486109683827647076",44],
       ["id-mozillacommonvoice170-cv17fcd7054dcfc9d457",45],
       ["id-mozillacommonvoice170-cv17ce6807b0156e3ba7",46],
       ["id-mozillacommonvoice170-cv17a7777a32704e0fbf",47],
@@ -479,13 +374,6 @@ const VOICES = {
       ["id-mozillacommonvoice170-cv17f1d28380afd1c969",54,{"speed":0.83}]
     ],
     "male": [
-      ["id-fleurs-13762524895782283235",49,{"numStep":32,"genderCue":false}],
-      ["id-fleurs-13823388428484895812",49],
-      ["id-fleurs-15256131582361246432",42,{"numStep":32,"genderCue":false}],
-      ["id-fleurs-18039044588164459069",47,{"numStep":32,"genderCue":false}],
-      ["id-fleurs-15294821064825449457",44],
-      ["id-fleurs-16334019723621783430",45],
-      ["id-fleurs-10249096068799709615",47,{"speed":0.85}],
       ["id-mozillacommonvoice170-cv176a42ae786483c3ed",49,{"speed":0.85}],
       ["id-mozillacommonvoice170-cv171d6e4bc98ac6b2bc",50],
       ["id-mozillacommonvoice170-cv178d82c5ad9b6071d0",51],
@@ -500,25 +388,15 @@ const VOICES = {
   },
   "it": {
     "female": [
-      ["it-fleurs-7810094002564041371",42],
-      ["it-fleurs-10632784026597637744",43,{"speed":1.17}],
-      ["it-fleurs-2189556669008409481",44,{"speed":1.25}],
       ["it-mozillacommonvoice170-cv172cdaa3780bc438f4",45],
       ["it-mozillacommonvoice170-cv17075f240685c7e070",46,{"speed":1.29}],
-      ["it-facebookmultilinguallibrispeech-mls5537",47],
       ["it-mozillacommonvoice170-cv1792c0bc1431862dea",48],
       ["it-mozillacommonvoice170-cv17b775ae890afe6d8f",49,{"speed":1.18}],
-      ["it-facebookmultilinguallibrispeech-mls7458",50],
       ["it-mozillacommonvoice170-cv1761d8ac4bb1832a55",51,{"speed":1.18}],
       ["it-mozillacommonvoice170-cv17315d7b9a573b4240",52,{"speed":1.27}],
-      ["it-facebookmultilinguallibrispeech-mls8613",53],
-      ["it-facebookmultilinguallibrispeech-mls10362",54],
-      ["it-facebookmultilinguallibrispeech-mls13211",55],
-      ["it-facebookmultilinguallibrispeech-mls4712",56],
       ["it-mozillacommonvoice170-cv1772facfea3af1a800",57,{"speed":1.18}]
     ],
     "male": [
-      ["it-fleurs-10020283897811844164",43],
       ["it-mozillacommonvoice170-cv17b696e3508f6afb1b",43],
       ["it-mozillacommonvoice170-cv17b37d5a972d2a888b",44],
       ["it-mozillacommonvoice170-cv17cc71d71b0efa3c95",45],
@@ -528,18 +406,12 @@ const VOICES = {
       ["it-mozillacommonvoice170-cv17f6735532300af182",49,{"speed":1.19}],
       ["it-mozillacommonvoice170-cv1725c36eb4b74e56f3",50],
       ["it-mozillacommonvoice170-cv172847aaa05c99acd1",51],
-      ["it-facebookmultilinguallibrispeech-mls7372",52],
       ["it-mozillacommonvoice170-cv17c843cba31affdeb9",53,{"speed":1.23}],
-      ["it-mozillacommonvoice170-cv17affc4823ccf76395",54],
-      ["it-facebookmultilinguallibrispeech-mls875",55]
+      ["it-mozillacommonvoice170-cv17affc4823ccf76395",54]
     ]
   },
   "ja": {
     "female": [
-      ["ja-fleurs-2798724051062539554",42,{"speed":1.32}],
-      ["ja-fleurs-3313398939653685506",43,{"speed":0.81}],
-      ["ja-fleurs-3847485968246721712",44],
-      ["ja-fleurs-12211731362382568496",45],
       ["ja-mozillacommonvoice170-cv1708693fe6d4ec4d3f",46],
       ["ja-mozillacommonvoice170-cv177875ef78635971a0",47,{"speed":0.85}],
       ["ja-mozillacommonvoice170-cv17f1fcfd0f4786a2ae",48,{"speed":0.85}],
@@ -553,10 +425,6 @@ const VOICES = {
       ["ja-mozillacommonvoice170-cv1748058024829a07a6",56]
     ],
     "male": [
-      ["ja-fleurs-12552266672764386489",45,{"numStep":32,"genderCue":false}],
-      ["ja-fleurs-1380798013518442895",61],
-      ["ja-jvnv-m1",43],
-      ["ja-jvnv-m2",44],
       ["ja-mozillacommonvoice170-cv17ead833a3c9a4768a",46],
       ["ja-mozillacommonvoice170-cv1700a37b424a8681fe",47],
       ["ja-mozillacommonvoice170-cv17d4a54a7d1dc9782f",48],
@@ -572,7 +440,6 @@ const VOICES = {
   },
   "ko": {
     "female": [
-      ["ko-fleurs-17483575388071590273",42],
       ["ko-mozillacommonvoice170-cv17c6ea915bc1573d52",43,{"speed":1.18}],
       ["ko-mozillacommonvoice170-cv174555a6213d3347f8",44,{"speed":1.19}],
       ["ko-mozillacommonvoice170-cv17994502e6e432841f",45,{"speed":1.38}],
@@ -584,9 +451,6 @@ const VOICES = {
       ["ko-mozillacommonvoice170-cv17c4d69c5c4bec8d97",51,{"speed":1.2}]
     ],
     "male": [
-      ["ko-fleurs-7431612498883928122",42,{"speed":0.8}],
-      ["ko-fleurs-10977160254378908804",43],
-      ["ko-fleurs-17964319486003410490",44,{"speed":0.8}],
       ["ko-mozillacommonvoice170-cv17c6d812c8e94ecbb2",45],
       ["ko-mozillacommonvoice170-cv17706b44a3dd62be2b",46],
       ["ko-mozillacommonvoice170-cv17cc80a9d24604176d",47],
@@ -602,7 +466,6 @@ const VOICES = {
   },
   "no": {
     "female": [
-      ["no-fleurs-16204899104883107714",42],
       ["no-nbailabnst-nstnono23xxx2141219991417",43,{"speed":1.37}],
       ["no-nbailabnst-nstnono15xx27060120001104",44],
       ["no-nbailabnst-nstnono17xx32250120001651",45,{"speed":1.22}],
@@ -619,7 +482,6 @@ const VOICES = {
       ["no-nbailabnst-nstnono97xx16161219991658",56]
     ],
     "male": [
-      ["no-fleurs-13655060722260633336",42],
       ["no-nbailabnst-nstnono15xx49070120001420",43,{"speed":1.16}],
       ["no-nbailabnst-nstnono11xx23141219991419",44],
       ["no-nbailabnst-nstnono11xx66151219991922",45,{"speed":1.2}],
@@ -638,24 +500,20 @@ const VOICES = {
   },
   "pl": {
     "female": [
-      ["pl-fleurs-388419799034987087",42,{"speed":1.21}],
       ["pl-mozillacommonvoice170-cv17febb3b71ce2598d1",43,{"speed":1.21}],
       ["pl-mozillacommonvoice170-cv17c0af0a34f01c2dd7",44],
       ["pl-mozillacommonvoice170-cv17b5a99a9bbbca58b5",45,{"speed":1.21}],
       ["pl-mozillacommonvoice170-cv174d0394ceff2406cb",46],
       ["pl-mozillacommonvoice170-cv171b037bec01135247",47,{"speed":1.22}],
       ["pl-mozillacommonvoice170-cv17cc01bdebb9d6c091",48,{"speed":1.19}],
-      ["pl-facebookmultilinguallibrispeech-mls1889",49],
       ["pl-mozillacommonvoice170-cv17a5e2ebfd94aabb94",50,{"speed":1.2}],
       ["pl-mozillacommonvoice170-cv170176d1d6a4ea11a0",51,{"speed":1.28}],
       ["pl-mozillacommonvoice170-cv1768fc5ebc7866ddd2",52,{"speed":1.2}],
-      ["pl-facebookmultilinguallibrispeech-mls8502",53],
       ["pl-mozillacommonvoice170-cv17bb3a5c7a16b8de97",54,{"speed":1.29}],
       ["pl-mozillacommonvoice170-cv17f9a347f822a8a416",55],
       ["pl-mozillacommonvoice170-cv17ce5a825adde14fca",56]
     ],
     "male": [
-      ["pl-fleurs-16793312778164778329",42],
       ["pl-mozillacommonvoice170-cv172f0e0feb9084b6b6",43],
       ["pl-mozillacommonvoice170-cv17a77016c5efd97731",44],
       ["pl-mozillacommonvoice170-cv17ce44c446ddf69845",45],
@@ -665,54 +523,34 @@ const VOICES = {
       ["pl-mozillacommonvoice170-cv17ee1673749ba6f99d",49,{"speed":1.38}],
       ["pl-mozillacommonvoice170-cv178c49c71edd748978",50,{"speed":1.21}],
       ["pl-mozillacommonvoice170-cv177edc738b53c4698c",51,{"speed":1.28}],
-      ["pl-facebookmultilinguallibrispeech-mls9098",52],
       ["pl-mozillacommonvoice170-cv174909f99fdfff71dc",53],
-      ["pl-mozillacommonvoice170-cv17534663d185143506",54,{"speed":1.23}],
-      ["pl-facebookmultilinguallibrispeech-mls7775",55]
+      ["pl-mozillacommonvoice170-cv17534663d185143506",54,{"speed":1.23}]
     ]
   },
   "pt": {
     "female": [
-      ["pt-fleurs-17546038999670526730",42],
-      ["pt-facebookmultilinguallibrispeech-mls11247",43],
-      ["pt-facebookmultilinguallibrispeech-mls13069",44],
-      ["pt-facebookmultilinguallibrispeech-mls12114",45],
-      ["pt-facebookmultilinguallibrispeech-mls6549",46],
       ["pt-mozillacommonvoice170-cv17f3d01a69645b24b6",47],
-      ["pt-facebookmultilinguallibrispeech-mls12710",48,{"speed":0.82}],
       ["pt-mozillacommonvoice170-cv17b16f4f1a2bd46088",49,{"speed":1.26}],
       ["pt-mozillacommonvoice170-cv175217816f07338b09",50,{"speed":0.8}],
       ["pt-mozillacommonvoice170-cv177620a5e1841d50dc",51],
       ["pt-mozillacommonvoice170-cv17db97c440f41d8484",52,{"speed":1.26}],
       ["pt-mozillacommonvoice170-cv17941142dbe0ae7427",53],
-      ["pt-mozillacommonvoice170-cv1743ccf9f4dce9e8a8",54],
-      ["pt-facebookmultilinguallibrispeech-mls11995",55,{"speed":1.19}]
+      ["pt-mozillacommonvoice170-cv1743ccf9f4dce9e8a8",54]
     ],
     "male": [
-      ["pt-fleurs-13867458745275327281",44],
-      ["pt-fleurs-6324606773035285730",51],
-      ["pt-fleurs-4140587862391884677",42],
-      ["pt-fleurs-7238458153927554066",44],
       ["pt-mozillacommonvoice170-cv17d23551ba1dd0e4a8",46],
-      ["pt-facebookmultilinguallibrispeech-mls4405",47,{"speed":1.16}],
       ["pt-mozillacommonvoice170-cv1725483d2eb1969647",48],
       ["pt-mozillacommonvoice170-cv17cb8f966d0d6264cf",49],
       ["pt-mozillacommonvoice170-cv174220d2a393b92a38",50],
-      ["pt-facebookmultilinguallibrispeech-mls12707",51,{"speed":0.83}],
       ["pt-mozillacommonvoice170-cv1709b8475e4815a4a8",52],
       ["pt-mozillacommonvoice170-cv1701a0ee6b837d84b9",53],
       ["pt-mozillacommonvoice170-cv175ef6b22e7a224581",54],
       ["pt-mozillacommonvoice170-cv1709a6b4c7e0c39113",55,{"speed":1.39}],
-      ["pt-mozillacommonvoice170-cv173ba0dc03afac4d6b",56],
-      ["pt-facebookmultilinguallibrispeech-mls8655",57]
+      ["pt-mozillacommonvoice170-cv173ba0dc03afac4d6b",56]
     ]
   },
   "ro": {
     "female": [
-      ["ro-fleurs-13628413577801917870",42],
-      ["ro-fleurs-946567519243448504",43],
-      ["ro-fleurs-18384561502815951030",44],
-      ["ro-fleurs-7020134465892409177",45,{"speed":1.16}],
       ["ro-mozillacommonvoice170-cv17a4dd79d987afbd6b",46,{"speed":1.23}],
       ["ro-mozillacommonvoice170-cv173774e68dcc53c245",47],
       ["ro-mozillacommonvoice170-cv17b7cb604eca41de3c",48],
@@ -725,9 +563,6 @@ const VOICES = {
       ["ro-mozillacommonvoice170-cv17aba8268f9ff44ece",55]
     ],
     "male": [
-      ["ro-fleurs-3673918775814871873",47],
-      ["ro-fleurs-2174612121202781855",48],
-      ["ro-fleurs-9725901304784537863",43],
       ["ro-mozillacommonvoice170-cv17bd0ba70aca7fd965",45],
       ["ro-mozillacommonvoice170-cv17b77c7905b87e1917",46],
       ["ro-mozillacommonvoice170-cv1760e5271f073bf6f5",47],
@@ -742,9 +577,6 @@ const VOICES = {
   },
   "ru": {
     "female": [
-      ["ru-fleurs-9431768119098910349",42],
-      ["ru-fleurs-13384858818997306171",43],
-      ["ru-fleurs-2173422392670976845",44,{"speed":1.25}],
       ["ru-mozillacommonvoice170-cv177134e8e93a1c78d4",45],
       ["ru-mozillacommonvoice170-cv17c6726640efa0f100",46],
       ["ru-mozillacommonvoice170-cv171b57a4d250a92a78",47],
@@ -759,8 +591,6 @@ const VOICES = {
       ["ru-mozillacommonvoice170-cv1727df1223bbfbd89b",56]
     ],
     "male": [
-      ["ru-fleurs-2403257748663458276",42],
-      ["ru-fleurs-15825714963268274725",43],
       ["ru-mozillacommonvoice170-cv171c0091a0535a96fd",44],
       ["ru-mozillacommonvoice170-cv17543f361da3357b3f",45],
       ["ru-mozillacommonvoice170-cv17a1cde8a377e51b13",46],
@@ -778,63 +608,51 @@ const VOICES = {
   },
   "sk": {
     "female": [
-      ["sk-fleurs-8719034161186479684",42],
-      ["sk-fleurs-16935783539753569598",43,{"speed":0.85}],
-      ["sk-fleurs-3612086914096202128",44]
+      ["sk-female-gen-0c87ccac21fc",42],
+      ["sk-female-gen-1cb30dadb927",43],
+      ["sk-female-gen-e713b7de57e7",44],
+      ["sk-female-gen-c80cb4e44b48",45],
+      ["sk-female-gen-38c9056dfea4",46],
+      ["sk-female-gen-3c32316b4d00",47],
+      ["sk-female-gen-a56e15d7aaac",48],
+      ["sk-female-gen-14c9f97e3507",49],
+      ["sk-female-gen-d54860bcf382",50],
+      ["sk-female-gen-bccd0f2e5034",51]
     ],
     "male": [
-      ["sk-fleurs-17527381560235276142",42,{"speed":0.85}],
-      ["sk-fleurs-6834339089445945544",43],
-      ["sk-fleurs-1354942453057606452",44]
+      ["sk-male-gen-200a9fd1b75d",42],
+      ["sk-male-gen-af50b9eb24c3",43],
+      ["sk-male-gen-80d8b9218160",44],
+      ["sk-male-gen-76e2a69136eb",45],
+      ["sk-male-gen-82b37a59f24b",46],
+      ["sk-male-gen-39dbdd8c806f",47],
+      ["sk-male-gen-051179f44442",48],
+      ["sk-male-gen-2a972fe68d2f",49],
+      ["sk-male-gen-978c9f9e0653",50],
+      ["sk-male-gen-19dbe6bc4089",51]
     ]
   },
   "es": {
     "female": [
-      ["es-fleurs-9072175803483717623",42],
-      ["es-fleurs-15070404026815095185",43],
       ["es-mozillacommonvoice170-cv177098b6b7adba85da",44],
-      ["es-facebookmultilinguallibrispeech-mls2308",45],
-      ["es-facebookmultilinguallibrispeech-mls12525",46],
-      ["es-facebookmultilinguallibrispeech-mls13257",47,{"speed":1.27}],
-      ["es-facebookmultilinguallibrispeech-mls12249",48,{"speed":1.17}],
       ["es-mozillacommonvoice170-cv17d3906e0508dbc389",49,{"speed":1.2}],
-      ["es-facebookmultilinguallibrispeech-mls5691",50],
       ["es-mozillacommonvoice170-cv172172e8c8d6dbafdd",51,{"speed":1.22}],
       ["es-mozillacommonvoice170-cv1776d71f818650776c",52],
-      ["es-facebookmultilinguallibrispeech-mls13543",53],
       ["es-mozillacommonvoice170-cv17df2602bdae640a34",54],
-      ["es-facebookmultilinguallibrispeech-mls3678",55],
       ["es-mozillacommonvoice170-cv17ed772e2a213692f9",56,{"speed":1.34}]
     ],
     "male": [
-      ["es-fleurs-12045647535568017467",42],
-      ["es-fleurs-18251544358446811373",43,{"speed":0.8}],
       ["es-mozillacommonvoice170-cv170ad95f8f148599fb",44],
-      ["es-facebookmultilinguallibrispeech-mls11670",45],
       ["es-mozillacommonvoice170-cv17979f27ff811021e9",46],
       ["es-mozillacommonvoice170-cv177e82100501479f45",47,{"speed":1.38}],
-      ["es-facebookmultilinguallibrispeech-mls676",48],
       ["es-mozillacommonvoice170-cv172dce971f77e68f95",49],
       ["es-mozillacommonvoice170-cv174082fdf3815700b5",50],
       ["es-mozillacommonvoice170-cv178d9f481baf687bfd",51,{"speed":1.35}],
-      ["es-facebookmultilinguallibrispeech-mls10667",52],
-      ["es-facebookmultilinguallibrispeech-mls2767",53,{"speed":1.31}],
-      ["es-facebookmultilinguallibrispeech-mls8630",54],
-      ["es-mozillacommonvoice170-cv173e89c774e8e97b05",55,{"speed":1.22}],
-      ["es-facebookmultilinguallibrispeech-mls3796",56]
+      ["es-mozillacommonvoice170-cv173e89c774e8e97b05",55,{"speed":1.22}]
     ]
   },
   "arb": {
     "female": [
-      ["arb-fleurs-11377639173527219760",46],
-      ["arb-fleurs-8186407691083146504",44],
-      ["arb-fleurs-3945668032287991628",44],
-      ["arb-fleurs-109279187682362191",43],
-      ["arb-fleurs-493414764195109158",42],
-      ["arb-fleurs-2698104714176064247",43],
-      ["arb-fleurs-16342901787689534471",45],
-      ["arb-fleurs-18168527999289604587",46],
-      ["arb-fleurs-9450218816802216588",48],
       ["arb-mozillacommonvoice170-cv176842e5350f8b4cd8",51],
       ["arb-mozillacommonvoice170-cv173f7b339332006770",52,{"speed":1.2}],
       ["arb-mozillacommonvoice170-cv1747de3f652f5cc3ea",53,{"speed":1.36}],
@@ -844,12 +662,6 @@ const VOICES = {
       ["arb-mozillacommonvoice170-cv17b6f0d391da8c4bee",57,{"speed":1.26}]
     ],
     "male": [
-      ["arb-fleurs-2745007563715528699",42],
-      ["arb-fleurs-906383894880443872",43,{"speed":0.84}],
-      ["arb-fleurs-1087240325690340980",44],
-      ["arb-fleurs-15218720000774429696",45,{"speed":0.8}],
-      ["arb-fleurs-15548063977471409614",46],
-      ["arb-fleurs-10261499515171376874",47,{"speed":0.82}],
       ["arb-mozillacommonvoice170-cv17f0be2a0188aaa0b0",48,{"speed":1.21}],
       ["arb-mozillacommonvoice170-cv17def4dac9a8f446da",49,{"speed":1.3}],
       ["arb-mozillacommonvoice170-cv17e041779682dc927f",50],
@@ -881,9 +693,7 @@ const VOICES = {
       ["sv-kthnst-nstsv507",66]
     ],
     "male": [
-      ["sv-fleurs-7252979148094063766",47],
       ["sv-kthnst-nstsv695",42,{"speed":0.8}],
-      ["sv-fleurs-12896282192839363387",43,{"speed":0.82}],
       ["sv-kthnst-nstsv502",44,{"speed":0.8}],
       ["sv-kthnst-nstsv284",45,{"speed":0.8}],
       ["sv-kthnst-nstsv98",46,{"speed":0.8}],
@@ -898,9 +708,6 @@ const VOICES = {
   },
   "th": {
     "female": [
-      ["th-fleurs-1960510244848091975",43],
-      ["th-fleurs-17826968370277331888",47],
-      ["th-fleurs-10381131750139081815",42],
       ["th-mozillacommonvoice170-cv175fffcbe922a4bb4d",45,{"speed":1.4}],
       ["th-mozillacommonvoice170-cv17d0b1efab35a81689",46],
       ["th-mozillacommonvoice170-cv17284241b53cfc2ec6",47,{"speed":1.37}],
@@ -911,7 +718,6 @@ const VOICES = {
       ["th-mozillacommonvoice170-cv1750fe31ff00cc865d",52,{"speed":1.2}]
     ],
     "male": [
-      ["th-fleurs-212465866973365058",42],
       ["th-mozillacommonvoice170-cv1764e3dc0fe1442083",43,{"speed":1.19}],
       ["th-mozillacommonvoice170-cv1750e46c2013f7232c",44,{"speed":1.25}],
       ["th-mozillacommonvoice170-cv171e51d0427693dda4",45,{"speed":1.23}],
@@ -924,9 +730,6 @@ const VOICES = {
   },
   "tr": {
     "female": [
-      ["tr-fleurs-8502550917947831594",44],
-      ["tr-fleurs-7973387065796830240",46],
-      ["tr-fleurs-1629747865345824313",42],
       ["tr-mozillacommonvoice170-cv177a580e00bb2b6526",45,{"speed":1.17}],
       ["tr-mozillacommonvoice170-cv17bfcd5bc7980d2fac",46],
       ["tr-mozillacommonvoice170-cv1756d9b7c5e6fbd877",47],
@@ -940,11 +743,6 @@ const VOICES = {
       ["tr-mozillacommonvoice170-cv17c47a89c04643a530",55,{"speed":1.16}]
     ],
     "male": [
-      ["tr-fleurs-3453892295047654520",42],
-      ["tr-fleurs-18177158396695138300",43,{"speed":0.8}],
-      ["tr-fleurs-14796887750463013094",44],
-      ["tr-fleurs-13756773484612826257",45,{"speed":0.8}],
-      ["tr-fleurs-16815101562003916865",46,{"speed":0.8}],
       ["tr-mozillacommonvoice170-cv1743b675740e9bec24",47],
       ["tr-mozillacommonvoice170-cv17a0baa7dface4ad4b",48],
       ["tr-mozillacommonvoice170-cv1782abeba23da6f0bf",49,{"speed":1.26}],
@@ -960,8 +758,6 @@ const VOICES = {
   },
   "uk": {
     "female": [
-      ["uk-fleurs-1119632784883659109",42],
-      ["uk-fleurs-12040201449560760724",43,{"speed":1.19}],
       ["uk-mozillacommonvoice170-cv17badd149784c1dd5b",44],
       ["uk-mozillacommonvoice170-cv17a20cdff6823fb79c",45],
       ["uk-mozillacommonvoice170-cv17ab2420b25f48cb71",46],
@@ -977,9 +773,6 @@ const VOICES = {
       ["uk-mozillacommonvoice170-cv1745c145a646cda537",56]
     ],
     "male": [
-      ["uk-fleurs-9129276566877533987",42],
-      ["uk-fleurs-10365615187430983684",43],
-      ["uk-fleurs-1011344222873955036",44,{"speed":0.8}],
       ["uk-mozillacommonvoice170-cv179cab349e508a2a0a",45,{"speed":1.35}],
       ["uk-mozillacommonvoice170-cv179dbedbaa1934b2d1",46],
       ["uk-mozillacommonvoice170-cv17b88743c65870fef7",47,{"speed":1.2}],
@@ -996,10 +789,6 @@ const VOICES = {
   },
   "vi": {
     "female": [
-      ["vi-fleurs-5338999475502328533",42],
-      ["vi-fleurs-13713826470786909935",43],
-      ["vi-fleurs-12564360435113141825",44],
-      ["vi-fleurs-10025740871826837649",45],
       ["vi-mozillacommonvoice170-cv17262a0d9b3b69874f",46,{"speed":1.19}],
       ["vi-mozillacommonvoice170-cv17a9107d7d652c2f02",47],
       ["vi-mozillacommonvoice170-cv172d41fe68b31d388a",48],
@@ -1011,9 +800,6 @@ const VOICES = {
       ["vi-mozillacommonvoice170-cv17fddf12295d00a635",54,{"speed":1.39}]
     ],
     "male": [
-      ["vi-fleurs-15177297317172860682",43],
-      ["vi-fleurs-6824701957620616831",46],
-      ["vi-fleurs-6819045416529315380",42,{"speed":0.8}],
       ["vi-mozillacommonvoice170-cv17790bfccf475d84e5",45],
       ["vi-mozillacommonvoice170-cv1710130c82827316b5",46,{"speed":1.2}],
       ["vi-mozillacommonvoice170-cv17e3e2b2e16592c532",47],
@@ -1030,38 +816,38 @@ const VOICES = {
 // v1.0.4 saved {gender, variation}; variation N points at this list position (-1: that voice no longer ships).
 /** @type {Record<string, Record<'female'|'male', number[]>>} */
 const LEGACY_VARIATIONS = {
-  "bg": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,0,-1,-1,-1,-1,-1,-1]},
-  "yue": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,0,-1,-1,-1,-1,-1,-1,-1,-1]},
-  "zh": {"female":[-1,-1,-1,-1,-1,-1,-1,0,-1,-1],"male":[-1,-1,-1,-1,-1,0,-1,-1,-1,-1]},
-  "cs": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,0,-1,-1,-1,-1,-1,-1,-1]},
+  "bg": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
+  "yue": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
+  "zh": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
+  "cs": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
   "da": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
   "nl": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
-  "en": {"female":[3,0,2,5,1,7,-1,4,8,6],"male":[-1,1,0,3,2,-1,4,6,-1,5]},
+  "en": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
   "fi": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
-  "fr": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,0,-1,-1,-1,-1]},
+  "fr": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
   "de": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
   "el": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
-  "he": {"female":[-1,0,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,0,-1]},
+  "he": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
   "hi": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
-  "hu": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,0,1,-1,-1,-1,-1]},
-  "is": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,0,-1,-1,-1,-1,1,-1,-1,-1]},
-  "id": {"female":[0,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[1,0,-1,2,-1,-1,-1,-1,3,-1]},
-  "it": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,0,-1,-1,-1,-1,-1]},
-  "ja": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,0,2,-1,-1,-1,1,-1]},
+  "hu": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
+  "is": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
+  "id": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
+  "it": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
+  "ja": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
   "ko": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
   "no": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
   "pl": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
-  "pt": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[0,-1,-1,-1,-1,-1,1,-1,-1,-1]},
-  "ro": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,0,-1,-1,-1,1,-1,-1,-1]},
+  "pt": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
+  "ro": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
   "ru": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
   "sk": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
   "es": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
-  "arb": {"female":[-1,-1,2,-1,-1,-1,0,-1,1,3],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
-  "sv": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,0,-1,-1,-1,-1,-1,-1]},
-  "th": {"female":[-1,-1,-1,-1,0,1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
-  "tr": {"female":[-1,-1,0,-1,-1,-1,-1,-1,-1,1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
-  "uk": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,0,-1,-1,-1,-1,-1,-1,-1,-1]},
-  "vi": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,1,-1,-1,0,-1,-1]}
+  "arb": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
+  "sv": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
+  "th": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
+  "tr": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
+  "uk": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]},
+  "vi": {"female":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],"male":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]}
 };
 
 /** @typedef {{id:string,lang:string,gender:'female'|'male',seed:number,numStep:number,genderCue:boolean,guidanceScale:number,speed:number,pronunciationVariant:string|null}} OmniVoicePreset */

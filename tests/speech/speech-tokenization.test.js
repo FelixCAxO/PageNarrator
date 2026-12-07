@@ -6,6 +6,18 @@ import {
   tokenizeSpokenWords,
 } from '../../src/lib/speech-tokenization.js';
 
+describe('spoken punctuation', () => {
+  it.each([
+    ['Kapitel..............3', 'Kapitel…3'],
+    ['المقدمة . . . . . . ١٢', 'المقدمة ١٢'],
+    ['はじめに・・・・・・・・３', 'はじめに…３'],
+    ['……待って……', '……待って……'],
+    ['Wait... 3.14', 'Wait... 3.14'],
+  ])('bounds decorative dot runs in %s before sentence splitting', (text, expected) => {
+    expect(stripNonSpokenTokens(text)).toBe(expected);
+  });
+});
+
 describe('speech tokenization', () => {
   it('keeps French elisions as single highlight units', () => {
     const tokens = tokenizeSpeechText(

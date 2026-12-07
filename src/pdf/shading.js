@@ -12,7 +12,7 @@ async function shadingColorDescriptor(space, loadAsset) {
   if (space.name === 'DeviceN' || space.name === 'Separation') return { name: space.name, components: space.components, tintTransform: space.tintTransform,
     alternate: await shadingColorDescriptor(space.alternate, loadAsset) };
   let profileBytes = space.profileBytes || null;
-  if (space.name === 'DeviceCMYK') profileBytes = await loadAsset('iccs/CGATS001Compat-v2-micro.icc');
+  if (space.name === 'DeviceCMYK') profileBytes = await loadAsset('iccs/PageNarratorCMYK.icc');
   if (!profileBytes && !['DeviceRGB', 'DeviceGray'].includes(space.name)) throw new PdfEngineError(`PDF shading color space ${space.name} is not implemented yet.`);
   return { name: space.name, profileBytes };
 }

@@ -6,13 +6,15 @@ Accuracy depends on scan quality, typography, lighting, perspective, and layout.
 
 ## Pipeline
 
-Packaged PP-OCRv6 ONNX models run through PageNarrator's WebGPU executor or C++ / WebAssembly fallback. A separate English LSTM model checks bounded source crops. No executable runtime is downloaded.
+PageNarrator's own ONNX models run through its WebGPU executor or C++ / WebAssembly fallback. A second, separately trained line reader checks bounded source crops. No executable runtime is downloaded.
+
+All four models are original and were trained from scratch on synthetic pages; see [original OCR models](original-ocr-models.md) for how, how they were measured and what was not tested.
 
 | Module in `src/lib/` | Job |
 | --- | --- |
 | `pdf-ocr.js` | Render regions and own resources. |
 | `pdf-ocr-detector.js` | Locate text lines. |
-| `pdf-ocr-unwarp.js` | Apply eligible UVDoc correction. |
+| `pdf-ocr-unwarp.js` | Apply eligible page-unwarp correction. |
 | `pdf-ocr-neural-batch.js` | Validate output and decode text. |
 | `pdf-ocr-grid.js` | Map geometry to the source page. |
 | `pdf-ocr-lines.js` | Order lines and columns. |
@@ -25,7 +27,7 @@ Automatic reading can skip compact symbolic numeric matrices. Nearby prose remai
 
 ## Models and checks
 
-`extension/public/assets/ocr/models.json` records sources, licenses, and SHA-256 hashes. `tooling/scripts/build-ocr-recognizer.mjs` rebuilds the graph from its pinned source. Private test documents and browser profiles stay out of packages.
+`extension/public/assets/ocr/models.json` records each model's hash, purpose and training script. `tooling/scripts/pin-ocr-models.mjs` rewrites that record and the runtime pins after a model changes. Private test documents and browser profiles stay out of packages.
 
 Run `npm run test:pdf` and the packaged `tests/e2e/pdf-ocr.e2e.js` journeys. `tests/pdf/native-ocr.test.js` checks native preprocessing. Browser tests cover recognition, order, word geometry, selection, zoom, and rerendering. They do not qualify unseen documents, pronunciation, or physical hardware.
 

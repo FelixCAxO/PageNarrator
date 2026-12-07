@@ -6,15 +6,15 @@ Free text-to-speech (TTS) extension for Chrome and desktop Chromium browsers, wi
 >
 > The suggested 8 GB+ VRAM and 8 GB+ system RAM setup is provisional, not a tested minimum. See [hardware recommendations](docs/requirements-hardware.md) for CPU guidance and compatibility details.
 
-[Download v1.0.5](https://github.com/FelixCAxO/PageNarrator/releases/download/v1.0.5/pagenarrator-1.0.5.zip) · [Source ZIP](https://github.com/FelixCAxO/PageNarrator/releases/download/v1.0.5/pagenarrator-1.0.5-source.zip) · [Website](https://pagenarrator.com) · [Support](https://pagenarrator.com/support)
+[Download v1.0.6](https://github.com/FelixCAxO/PageNarrator/releases/download/v1.0.6/pagenarrator-1.0.6.zip) · [Source ZIP](https://github.com/FelixCAxO/PageNarrator/releases/download/v1.0.6/pagenarrator-1.0.6-source.zip) · [Website](https://pagenarrator.com) · [Support](https://pagenarrator.com/support)
 
-Independent listening reviews and physical hardware tests were not performed for v1.0.5. The maintainer waived these two checks; listening quality and hardware performance remain unverified. [Verification report](https://github.com/FelixCAxO/PageNarrator/releases/download/v1.0.5/pagenarrator-1.0.5-verification.md)
+Independent listening reviews and physical hardware tests were not performed for v1.0.6. The maintainer waived these two checks; listening quality and hardware performance remain unverified. Kokoro audio is equivalent to v1.0.5 but not bit-identical; its numerical reference-parity check is an accepted limitation. [Verification report](https://github.com/FelixCAxO/PageNarrator/releases/download/v1.0.6/pagenarrator-1.0.6-verification.md)
 
 - **Private and offline:** narration stays on your device. Cached voices work offline until the cache is cleared or evicted.
 - **Free without quotas:** no account, subscription, or usage quota.
 - **Read along and resume:** synchronized word highlights, transcript navigation, saved positions, and 0.5×–3× speed. Playback continues when you close the popup.
 - **PDFs, including scans:** read online and local PDFs. Scans use local English OCR; accuracy depends on scan quality and layout.
-- **Voice choice:** 831 OmniVoice voices in 32 languages, ten English Kokoro voices, and local voice cloning.
+- **Voice choice:** 617 OmniVoice voices in 32 languages, ten English Kokoro voices, and local voice cloning.
 
 ![PageNarrator text-to-speech player reading a webpage with synchronized highlighting](docs/cws-listing/screenshot-02-toolbar-player-reading.png)
 
@@ -37,7 +37,7 @@ Kokoro supports WebGPU and a slower CPU fallback. OmniVoice requires WebGPU with
 
 ## Privacy
 
-Voice downloads send Hugging Face your IP address and file requests. Narration and resume data stay local. Online PDFs load from their host. PageNarrator does not request always-on website access. [Privacy policy](https://pagenarrator.com/privacy) · [Security](docs/SECURITY.md).
+Voice downloads send Hugging Face your IP address and file requests. Kokoro pronunciation dictionaries, and Adobe character data that some PDFs need, download once from GitHub, which receives the same. Narration and resume data stay local. Online PDFs load from their host. PageNarrator does not request always-on website access. [Privacy policy](https://pagenarrator.com/privacy) · [Security](docs/SECURITY.md).
 
 ## Repository map
 
@@ -72,7 +72,7 @@ Load `dist/` as an unpacked extension.
 | `npm run build:website` | Regenerate localized pages and stage the site |
 | `npm run package` | Build the extension and matching source ZIPs |
 
-See [contributing and tests](docs/CONTRIBUTING.md), [architecture](docs/project-architecture.md), and [release notes](https://github.com/FelixCAxO/PageNarrator/releases/tag/v1.0.5).
+See [contributing and tests](docs/CONTRIBUTING.md), [architecture](docs/project-architecture.md), and [release notes](https://github.com/FelixCAxO/PageNarrator/releases/tag/v1.0.6).
 
 ## Licenses and redistribution
 
